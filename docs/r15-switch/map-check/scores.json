@@ -1,0 +1,240 @@
+{
+ "--effect=Water Skill": {
+  "label": "Water Skill",
+  "blown": 0.065,
+  "colour": 0.31,
+  "visible": {
+   "bright": 4384,
+   "dark": 4616
+  },
+  "contrast": {
+   "bright": 0.11,
+   "dark": 0.48
+  },
+  "saturation": {
+   "bright": 0.166,
+   "dark": 0.536
+  },
+  "twin": true,
+  "sheet": "map-check/Water-Skill.png"
+ },
+ "--effect=Water Skill (dark twin)": {
+  "label": "Water Skill (dark twin)",
+  "blown": 0,
+  "colour": 0.635,
+  "visible": {
+   "bright": 3870,
+   "dark": 3919
+  },
+  "contrast": {
+   "bright": 0.277,
+   "dark": 0.2
+  },
+  "saturation": {
+   "bright": 0.604,
+   "dark": 0.951
+  },
+  "twin": false,
+  "sheet": "map-check/Water-Skill-dark-twin.png"
+ },
+ "skill kit day 4": {
+  "label": "skill kit day 4",
+  "blown": 0.012,
+  "colour": 0.63,
+  "visible": {
+   "bright": 339,
+   "dark": 384
+  },
+  "contrast": {
+   "bright": 0.157,
+   "dark": 0.287
+  },
+  "saturation": {
+   "bright": 0.28,
+   "dark": 0.445
+  },
+  "twin": false,
+  "sheet": "map-check/skill-kit-day-4.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "skill kit day 3": {
+  "label": "skill kit day 3",
+  "blown": 0,
+  "colour": 0.671,
+  "visible": {
+   "bright": 603,
+   "dark": 604
+  },
+  "contrast": {
+   "bright": 0.189,
+   "dark": 0.347
+  },
+  "saturation": {
+   "bright": 0.301,
+   "dark": 0.449
+  },
+  "twin": false,
+  "sheet": "map-check/skill-kit-day-3.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "sol badguy": {
+  "label": "sol badguy",
+  "blown": 0.002,
+  "colour": 0.538,
+  "visible": {
+   "bright": 10867,
+   "dark": 6991
+  },
+  "contrast": {
+   "bright": 0.196,
+   "dark": 0.299
+  },
+  "saturation": {
+   "bright": 0.296,
+   "dark": 0.551
+  },
+  "twin": true,
+  "sheet": "map-check/sol-badguy.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "skill kit day 2": {
+  "label": "skill kit day 2",
+  "blown": 0,
+  "colour": 0.503,
+  "visible": {
+   "bright": 1198,
+   "dark": 1837
+  },
+  "contrast": {
+   "bright": 0.102,
+   "dark": 0.532
+  },
+  "saturation": {
+   "bright": 0.349,
+   "dark": 0.695
+  },
+  "twin": true,
+  "sheet": "map-check/skill-kit-day-2.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "raiden": {
+  "label": "raiden",
+  "blown": 0,
+  "colour": 0.107,
+  "visible": {
+   "bright": 21290,
+   "dark": 1862
+  },
+  "contrast": {
+   "bright": 0.576,
+   "dark": 0.196
+  },
+  "saturation": {
+   "bright": 0.014,
+   "dark": 0.13
+  },
+  "twin": true,
+  "sheet": "map-check/raiden.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "fancy slash": {
+  "label": "fancy slash",
+  "blown": 0.064,
+  "colour": 0.684,
+  "visible": {
+   "bright": 4694,
+   "dark": 5073
+  },
+  "contrast": {
+   "bright": 0.296,
+   "dark": 0.36
+  },
+  "saturation": {
+   "bright": 0.02,
+   "dark": 0.029
+  },
+  "twin": false,
+  "sheet": "map-check/fancy-slash.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "jaxelos cosmo": {
+  "label": "jaxelos cosmo",
+  "blown": 0.047,
+  "colour": 0.328,
+  "visible": {
+   "bright": 37000,
+   "dark": 23327
+  },
+  "contrast": {
+   "bright": 0.171,
+   "dark": 0.596
+  },
+  "saturation": {
+   "bright": 0.241,
+   "dark": 0.737
+  },
+  "twin": true,
+  "sheet": "map-check/jaxelos-cosmo.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "lotus slash": {
+  "label": "lotus slash",
+  "blown": 0.048,
+  "colour": 0.622,
+  "visible": {
+   "bright": 7011,
+   "dark": 5103
+  },
+  "contrast": {
+   "bright": 0.331,
+   "dark": 0.47
+  },
+  "saturation": {
+   "bright": 0.211,
+   "dark": 0.34
+  },
+  "twin": false,
+  "sheet": "map-check/lotus-slash.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "slashboom": {
+  "label": "slashboom",
+  "blown": 0.075,
+  "colour": 0.484,
+  "visible": {
+   "bright": 3462,
+   "dark": 3293
+  },
+  "contrast": {
+   "bright": 0.281,
+   "dark": 0.496
+  },
+  "saturation": {
+   "bright": 0.256,
+   "dark": 0.529
+  },
+  "twin": true,
+  "sheet": "map-check/slashboom.png",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ "skill kit day 1": {
+  "label": "skill kit day 1",
+  "blown": 0.011,
+  "colour": 0.732,
+  "visible": {
+   "bright": 181,
+   "dark": 192
+  },
+  "contrast": {
+   "bright": 0.28,
+   "dark": 0.333
+  },
+  "saturation": {
+   "bright": 0.389,
+   "dark": 0.532
+  },
+  "twin": false,
+  "sheet": "map-check/skill-kit-day-1.png",
+  "clean": "Baseplate,Terrain,Camera"
+ }
+}

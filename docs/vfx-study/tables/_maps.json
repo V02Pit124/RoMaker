@@ -1,0 +1,99 @@
+{
+ "Archipelago.rbxl": {
+  "parts": 4305,
+  "meshParts": 4008,
+  "lights": 0,
+  "scripts": 9,
+  "fx": [
+   "ParticleEmitter:ParticleEmitter",
+   "SunRaysEffect:SunRays",
+   "Atmosphere:Atmosphere",
+   "BloomEffect:Bloom",
+   "ColorCorrectionEffect:ColorCorrection",
+   "Sky:Sky"
+  ],
+  "fxCount": 31
+ },
+ "Church Ceiling.rbxl": {
+  "parts": 523,
+  "meshParts": 425,
+  "lights": 72,
+  "scripts": 0,
+  "fx": [
+   "Sky:Sky",
+   "SunRaysEffect:SunRays",
+   "Atmosphere:Atmosphere",
+   "BloomEffect:Bloom",
+   "DepthOfFieldEffect:DepthOfField"
+  ],
+  "fxCount": 5
+ },
+ "Corinthian Pillar.rbxm": {
+  "parts": 2,
+  "meshParts": 2,
+  "lights": 1,
+  "scripts": 0,
+  "fx": [],
+  "fxCount": 0
+ },
+ "Hallways.rbxl": {
+  "parts": 20468,
+  "meshParts": 1,
+  "lights": 76,
+  "scripts": 0,
+  "fx": [
+   "Sky:Sky",
+   "SunRaysEffect:SunRays",
+   "BloomEffect:Bloom",
+   "Atmosphere:Atmosphere",
+   "ColorCorrectionEffect:ColorCorrection"
+  ],
+  "fxCount": 5
+ },
+ "Horror Assets.rbxl": {
+  "parts": 39,
+  "meshParts": 26,
+  "lights": 0,
+  "scripts": 0,
+  "fx": [
+   "Sky:Sky",
+   "SunRaysEffect:SunRays",
+   "Atmosphere:Atmosphere",
+   "BloomEffect:Bloom",
+   "DepthOfFieldEffect:DepthOfField",
+   "ColorCorrectionEffect:ColorCorrection"
+  ],
+  "fxCount": 6
+ },
+ "Little Nightmares Assets and Environment.rbxl": {
+  "parts": 377,
+  "meshParts": 345,
+  "lights": 16,
+  "scripts": 4,
+  "fx": [
+   "Beam:Beam7",
+   "ParticleEmitter:specs",
+   "SunRaysEffect:SunRays",
+   "DepthOfFieldEffect:DepthOfField",
+   "BloomEffect:Bloom",
+   "ColorCorrectionEffect:ColorCorrection",
+   "Sky:Sky",
+   "Atmosphere:Atmosphere"
+  ],
+  "fxCount": 15
+ },
+ "Windy Sakura Tree.rbxl": {
+  "parts": 155,
+  "meshParts": 144,
+  "lights": 5,
+  "scripts": 35,
+  "fx": [
+   "SunRaysEffect:SunRays",
+   "Atmosphere:Atmosphere",
+   "BloomEffect:Bloom",
+   "DepthOfFieldEffect:DepthOfField",
+   "Sky:Sky"
+  ],
+  "fxCount": 5
+ }
+}

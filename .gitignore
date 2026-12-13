@@ -1,0 +1,62 @@
+node_modules
+dist
+shots
+RoMaker.lnk
+library/.romaker/
+data/
+workspace/
+
+# Big library assets live only on disk (the owner chose: track code, skills, animations and docs).
+library/models/
+library/packs/
+library/icons/
+library/references/*
+!library/references/stud-animals/
+library/references/stud-animals/pack-v*/
+library/knowledge/
+library/vfx/
+library/**/*.glb
+library/**/*.blend
+
+# Each game's private and fast-changing data (chats, playtest runs, Claude's frame sheets, removed games).
+games/*/chats/
+games/*/playtests.jsonl
+games/*/playtests/
+games/*/animations/.sheets/
+games/.removed/
+
+# Working notes of Claude sessions.
+.superpowers/
+
+# Third-party Claude Code plugins (cloned; see library/plugins/README.md).
+library/plugins/*/
+
+# Per-game uploads and reference images are big binaries (kept on disk like library assets).
+games/*/upload/
+games/*/references/
+
+# Claude Code runtime files.
+.claude/scheduled_tasks.lock
+
+# Prompt packs are rebuilt from library/references; keep only the prompt text.
+docs/prompts/*.zip
+docs/prompts/references/
+
+# Downloaded packs (docs/imports): originals and unpacked files stay on disk; manifests, analyses and dumps are tracked.
+# Paid or no-redistribution packs get their own ".gitignore" with "*" in every folder they touch.
+library/imports/**/original.*
+library/imports/**/files/
+library/maps/**/original.*
+library/maps/**/files/
+library/sounds/
+# Store download records carry the owner's account name and id: never commit them
+**/BUILTBYBIT-DOWNLOAD-RECORD.txt
+
+# unsafe kit, 5 MB: the original stays on this PC (analysis and dump are tracked)
+library/ui-kits/vehicle-dealership/original.rbxl
+
+# Exported zips are rebuilt on demand and are too big for git
+exports/
+
+# Built installers and asset zips (scripts/release).
+/release/

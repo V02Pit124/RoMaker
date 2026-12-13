@@ -1,0 +1,356 @@
+{
+  "measuredAt": "2026-12-10",
+  "packs": [
+    {
+      "slug": "blocky-pet-sim",
+      "title": "Blocky Pet Sim Pack",
+      "items": 106,
+      "uniqueMeshes": 0,
+      "cachedMeshes": 0,
+      "missingMeshes": 0,
+      "tris": 36252,
+      "complete": true,
+      "medianItemTris": 276,
+      "heaviest": [
+        "Workspace/SandBiome/Eggs/FossilEgg 1428",
+        "Workspace/SandBiome/Ingredients/GoldCoins 1056",
+        "Workspace/SandBiome/Eggs/CactusEgg 972",
+        "Workspace/Pets/FossilEgg/SkeletonTRex 840",
+        "Workspace/Cauldrons/HalloweenBucketCauldron 744"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "asmr-props",
+      "title": "ASMR Props Pack",
+      "items": 10,
+      "uniqueMeshes": 4,
+      "cachedMeshes": 0,
+      "missingMeshes": 4,
+      "tris": 24,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "ASMR Kit/Keyboard 12",
+        "ASMR Kit/Bubble 12",
+        "ASMR Kit/SquishBalls/SquishBall 0",
+        "ASMR Kit/SquishBalls/SquishBall 0",
+        "ASMR Kit/SquishBalls/SquishBall 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "simple-vehicles",
+      "title": "Simple Vehicle Pack",
+      "items": 1,
+      "uniqueMeshes": 260,
+      "cachedMeshes": 0,
+      "missingMeshes": 260,
+      "tris": 0,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "Simple Vehicle Pack 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "multi-era-tools",
+      "title": "Multi Era Tools Pack",
+      "items": 14,
+      "uniqueMeshes": 35,
+      "cachedMeshes": 0,
+      "missingMeshes": 35,
+      "tris": 0,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "Workspace/Sword2 0",
+        "Workspace/Sickle 0",
+        "Workspace/Hammer 0",
+        "Workspace/GoldenSpear 0",
+        "Workspace/Sword 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "axe-pack",
+      "title": "Axe Pack",
+      "items": 10,
+      "uniqueMeshes": 22,
+      "cachedMeshes": 0,
+      "missingMeshes": 22,
+      "tris": 0,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "CRYSTALL 0",
+        "ice 0",
+        "demonic axe 0",
+        "gold axe 0",
+        "QQ 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "animal-pack-3",
+      "title": "Animal Pack 3",
+      "items": 451,
+      "uniqueMeshes": 97,
+      "cachedMeshes": 0,
+      "missingMeshes": 97,
+      "tris": 12,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "Workspace/Baseplate 12",
+        "Workspace/DiamondAnimals/MICRORAPTOR 0",
+        "Workspace/DiamondAnimals/Pony 0",
+        "Workspace/DiamondAnimals/Guinea Pig 0",
+        "Workspace/DiamondAnimals/CHIREMA 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "gym-pack",
+      "title": "Gym Pack",
+      "items": 11,
+      "uniqueMeshes": 50,
+      "cachedMeshes": 0,
+      "missingMeshes": 50,
+      "tris": 12,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "Workspace/Baseplate 12",
+        "Workspace/BaseDumbells 0",
+        "Workspace/BaseTreadmills 0",
+        "Workspace/GoldDumbells 0",
+        "Workspace/EmeraldTreadmills 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "bat-tools",
+      "title": "Bat Tools",
+      "items": 9,
+      "uniqueMeshes": 23,
+      "cachedMeshes": 0,
+      "missingMeshes": 23,
+      "tris": 96,
+      "complete": false,
+      "medianItemTris": 12,
+      "heaviest": [
+        "Tools/LakeBat 24",
+        "Tools/FrostBat 24",
+        "Tools/BlossomBat 12",
+        "Tools/LavaBat 12",
+        "Tools/TreeBat 12"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "pickaxes-studs-1",
+      "title": "Pickaxe Pack Studs 1",
+      "items": 26,
+      "uniqueMeshes": 11,
+      "cachedMeshes": 0,
+      "missingMeshes": 11,
+      "tris": 1032,
+      "complete": false,
+      "medianItemTris": 12,
+      "heaviest": [
+        "Pickaxes/Ruby Pickaxe 588",
+        "Pickaxes/Yin Yang Pickaxe 108",
+        "Pickaxes/Angel Pickaxe 60",
+        "Pickaxes/Acid Pickaxe 12",
+        "Pickaxes/Astra Pickaxe 12"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "pickaxes-studs-2",
+      "title": "Pickaxe Pack Studs 2",
+      "items": 18,
+      "uniqueMeshes": 18,
+      "cachedMeshes": 0,
+      "missingMeshes": 18,
+      "tris": 0,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "Pickaxes/1: Wooden Pickaxe 0",
+        "Pickaxes/2: Stone Pickaxe 0",
+        "Pickaxes/6: Strawberry Pickaxe 0",
+        "Pickaxes/5: Diamond Pickaxe 0",
+        "Pickaxes/17: Galaxy Pickaxe 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "cars",
+      "title": "Cars",
+      "items": 95,
+      "uniqueMeshes": 300,
+      "cachedMeshes": 0,
+      "missingMeshes": 300,
+      "tris": 1200,
+      "complete": false,
+      "medianItemTris": 12,
+      "heaviest": [
+        "Items/Normal/Spali 24",
+        "Items/Golden/Spali 24",
+        "Items/Diamond/Spali 24",
+        "Items/Ruby/Spali 24",
+        "Items/Neon/Spali 24"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "vehicle-pack",
+      "title": "Vehicle Pack",
+      "items": 104,
+      "uniqueMeshes": 495,
+      "cachedMeshes": 0,
+      "missingMeshes": 495,
+      "tris": 0,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "VehiclePack/Boats/Lesath 0",
+        "VehiclePack/Boats/Hapi 0",
+        "VehiclePack/Boats/Eurybia 0",
+        "VehiclePack/Boats/Elpis 0",
+        "VehiclePack/Boats/Cyrene 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "lucky-blocks",
+      "title": "Lucky Blocks",
+      "items": 5,
+      "uniqueMeshes": 0,
+      "cachedMeshes": 0,
+      "missingMeshes": 0,
+      "tris": 96,
+      "complete": true,
+      "medianItemTris": 12,
+      "heaviest": [
+        "LuckyBlocks/Model 48",
+        "LuckyBlocks/Red 12",
+        "LuckyBlocks/Yellow 12",
+        "LuckyBlocks/Blue 12",
+        "LuckyBlocks/Green 12"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "asset-pack",
+      "title": "Asset Pack",
+      "items": 140,
+      "uniqueMeshes": 2,
+      "cachedMeshes": 0,
+      "missingMeshes": 2,
+      "tris": 13680,
+      "complete": false,
+      "medianItemTris": 72,
+      "heaviest": [
+        "Workspace/ShowCase/Model/Model 300",
+        "Workspace/Drink/Model 300",
+        "Workspace/Bed's/Model 228",
+        "Workspace/Bed's/Model 216",
+        "Workspace/Beryy's/Pink Berry 192"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "brainrot-pack",
+      "title": "Brainrot Pack",
+      "items": 64,
+      "uniqueMeshes": 64,
+      "cachedMeshes": 0,
+      "missingMeshes": 64,
+      "tris": 0,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "Brainrot Pack!/CocofantoElefanto 0",
+        "Brainrot Pack!/BombardiniCrocodilo 0",
+        "Brainrot Pack!/OrangutiniAnanasini 0",
+        "Brainrot Pack!/UdinDinDinDun 0",
+        "Brainrot Pack!/CameloniMeleloni 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "fish-pack-20",
+      "title": "Fish Pack 20",
+      "items": 20,
+      "uniqueMeshes": 185,
+      "cachedMeshes": 0,
+      "missingMeshes": 185,
+      "tris": 0,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "fish/fish_04_megalodon 0",
+        "fish/fish_06_blue_tang 0",
+        "fish/fish_19_piranha 0",
+        "fish/fish_13_orca 0",
+        "fish/fish_09_anglerfish 0"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "small-studs-assets",
+      "title": "Small Studs Assets",
+      "items": 32,
+      "uniqueMeshes": 1,
+      "cachedMeshes": 0,
+      "missingMeshes": 1,
+      "tris": 4008,
+      "complete": false,
+      "medianItemTris": 72,
+      "heaviest": [
+        "Small_Assets_Pack_V1.1/Trees/Tree2 972",
+        "Small_Assets_Pack_V1.1/Miscs/Shop 360",
+        "Small_Assets_Pack_V1.1/Miscs/Index 312",
+        "Small_Assets_Pack_V1.1/Trees/Tree3 216",
+        "Small_Assets_Pack_V1.1/Gifts/Gifts/Model 192"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "classic-stud-eggs",
+      "title": "Classic Stud Eggs",
+      "items": 281,
+      "uniqueMeshes": 246,
+      "cachedMeshes": 0,
+      "missingMeshes": 246,
+      "tris": 7548,
+      "complete": false,
+      "medianItemTris": 0,
+      "heaviest": [
+        "Classic Stud Eggs/Decoration/DemonEgg 336",
+        "Classic Stud Eggs/Models/DemonEgg 336",
+        "Classic Stud Eggs/Decoration/BoneDragonEgg 312",
+        "Classic Stud Eggs/Models/HyperEgg 312",
+        "Classic Stud Eggs/Models/BoneDragonEgg 312"
+      ],
+      "duplicateOf": null
+    },
+    {
+      "slug": "lihfolk-fish",
+      "title": "LihFolk Fish Pack",
+      "items": 0,
+      "uniqueMeshes": 0,
+      "cachedMeshes": 0,
+      "missingMeshes": 0,
+      "tris": 0,
+      "complete": true,
+      "medianItemTris": 0,
+      "heaviest": [],
+      "duplicateOf": null
+    }
+  ]
+}

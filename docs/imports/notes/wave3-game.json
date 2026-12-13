@@ -1,0 +1,810 @@
+{
+  "npc-dialogue": {
+    "author": null,
+    "category": "npc",
+    "what": "Client-side NPC talk system. Each NPC gets a 'Talk to NPC' ProximityPrompt; triggering it zooms the camera in, typewrites a greeting in a billboard over the NPC's head and pops numbered answer buttons bottom-right. Picking one runs a callback (usually a typed reply). Two sample R6 NPCs: The Wanderer and Rurik the Blacksmith.",
+    "how": [
+      "Client only: LocalScript StarterPlayerScripts/NPCSetup builds NPCs with NPC.new(model, options, greeting, name); names and greetings in its child module NPCSettings.",
+      "ReplicatedStorage/Modules/NPC: ProximityPrompt on Torso (RequiresLineOfSight false), Highlight cloned on PromptShown and removed on PromptHidden, FOV 70 -> 55 over 0.75 s, typewriter 0.025 s per letter.",
+      "Options clone DialogueOptionTemplate and pop in one after another (UIScale 0 -> 1 in 0.2 s). The Button module scales to 1.05 on hover and 0.8 on press (0.2 s tweens) and waits 0.15 s before running the callback.",
+      "BindableEvent ReplicatedStorage/Events/DialogueEnded: after a choice the FOV returns to 70 in 0.2 s, the billboard is removed 1 s later and the prompt is re-enabled.",
+      "No RemoteEvents, no server script, nothing saved."
+    ],
+    "parts": [
+      "Workspace/NPCs: NPC1 and NPC2 (R6 rigs)",
+      "ReplicatedStorage/Modules (Types, Button, NPC), Objects (NPCOverhead BillboardGui, NPCHighlight), Events/DialogueEnded",
+      "StarterGui/UI/Misc (DialogueList, DialogueOptionTemplate with a TextButton, DiaTemplate1, BlackFrame)",
+      "StarterPlayerScripts/NPCSetup + NPCSettings"
+    ],
+    "install": [
+      {"from": "Workspace/NPCs", "to": "Workspace"},
+      {"from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Objects", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Events", "to": "ReplicatedStorage"},
+      {"from": "StarterGui/UI", "to": "StarterGui"},
+      {"from": "StarterPlayer/StarterPlayerScripts/NPCSetup", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "Nothing external (FredokaOne font, no uploaded assets).",
+      "NPC models need a Torso and a Head: the code waits for 'Torso', so R15 NPCs hang."
+    ],
+    "risks": [
+      "Callbacks run on the client. A shop, reward or quest action needs a server remote with checks; nothing here does that.",
+      "One shared DialogueEnded event fires the handlers of every NPC.",
+      "If you click very quickly (within about 0.4 s), the remaining options are still added after the dialogue has closed.",
+      "FindFirstChildOfClass(\"TextButton\" or \"ImageButton\") only ever looks for a TextButton; the [1]/[2] labels are not bound to number keys.",
+      "Overlap: RoMaker has no NPC or dialogue system; Tutorial is the nearest."
+    ],
+    "licence": "No licence text in the pack (the notes file only holds a copy of NPCSetup).",
+    "safety": "clean - client UI only: no remotes, no outside calls, no hidden admins.",
+    "decision": "rewrite - RoMaker has no NPC dialogue, and a one-prompt game needs talkable NPCs, so build a data-driven dialogue module with server-validated actions, using this pack's look and timing.",
+    "lessons": [
+      "Talk focus: tween FOV 70 -> 55 over 0.75 s on talk and back over 0.2 s; add a Highlight while the prompt is shown.",
+      "Typewriter at 0.025 s per letter in a billboard above the NPC's head.",
+      "Answer buttons pop in one by one (UIScale 0 -> 1, 0.2 s each); hover 1.05, press 0.8, with a 0.15 s delay before acting so the press animation can be seen.",
+      "Disable the prompt during a conversation and re-enable it 1 s after the last line."
+    ]
+  },
+  "quest-system": {
+    "author": null,
+    "category": "quests",
+    "what": "Two NPC fetch quests ('Retrieve hat quest', 'Pet rock quest') that reuse the NPC dialogue UI. The answer text changes between ACCEPT QUEST, ..., COMPLETE QUEST and [COMPLETED QUEST]. Players pick up a Top Hat or Rock with a ProximityPrompt, and a 'Current Quests:' list shows active quests. Progress is saved with ProfileStore.",
+    "how": [
+      "Server Script Data: ProfileStore store 'sdfjkdkljfg', key Player_<UserId>, template {Inventory, OngoingQuests, CompletedQuests}; Reconcile; kicks the player if the session ends or loading fails.",
+      "Server Script Items: the item's ProximityPrompt adds its name to Inventory once and plays the Collect sound.",
+      "DataManager (ReplicatedStorage/ProfileStore/DataManager) handles three Packet events (Suphi's Packet v1.5 over one RemoteEvent): AddToInventory(string), AcceptQuest(string), CompletedQuest(string).",
+      "RemoteFunction ReplicatedStorage/ReturnData sends the whole profile.Data to the client, which calls it several times per dialogue line.",
+      "Client LocalScript NPCS: NPCService (typewriter 0.025 s plus a Typewrite sound per letter; option text can be a function) and QuestService, which decides on the client that a quest is complete and fires CompletedQuest."
+    ],
+    "parts": [
+      "Workspace/NPCs (Quest1, Quest2 R6 with Top Hat), Workspace/Items (Top Hat, Rock with prompts and Collect sounds)",
+      "ReplicatedStorage/ProfileStore (+Template, DataManager), Packets (+Packet library), RemoteFunction ReturnData",
+      "ServerScriptService/Items, Data",
+      "StarterGui Quests and NPC ScreenGuis; StarterPlayerScripts/NPCS (Events, Modules, Objects with sounds)"
+    ],
+    "install": [
+      {"from": "Ungroup In Folders/Workspace/NPCs", "to": "Workspace"},
+      {"from": "Ungroup In Folders/Workspace/Items", "to": "Workspace"},
+      {"from": "Ungroup In Folders/ReplicatedStorage/ProfileStore", "to": "ReplicatedStorage"},
+      {"from": "Ungroup In Folders/ReplicatedStorage/Packets", "to": "ReplicatedStorage"},
+      {"from": "Ungroup In Folders/ReplicatedStorage/ReturnData", "to": "ReplicatedStorage"},
+      {"from": "Ungroup In Folders/ServerScriptService/Items", "to": "ServerScriptService"},
+      {"from": "Ungroup In Folders/ServerScriptService/Data", "to": "ServerScriptService"},
+      {"from": "Ungroup In Folders/StarterGUI/Quests", "to": "StarterGui"},
+      {"from": "Ungroup In Folders/StarterGUI/NPC", "to": "StarterGui"},
+      {"from": "Ungroup In Folders/StarterPlayerScripts/NPCS", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "DataStore access (a published place, or Studio API access).",
+      "Sounds 17426290567 (collect), 218057428, 9120299506.",
+      "ProfileStore (loleris) and Packet are included."
+    ],
+    "risks": [
+      "Client-trusted: AddToInventory lets any client add any string, without limit, so the inventory and the save can grow without end.",
+      "CompletedQuest accepts any quest name without checking that the quest was accepted or the item is owned, so quest completion is decided by the client. There are no rewards yet, but any reward added here would be free to exploit.",
+      "ReturnData has no rate limit and can print the save on request.",
+      "The store name is the same in Studio and live (GetStoreName is unused), so Studio tests write live data.",
+      "ProfileStore sits in ReplicatedStorage; quest names are hard-coded in three places.",
+      "Overlap: RoMaker Quests (server events, daily and permanent chains) already covers quest state safely."
+    ],
+    "licence": "No licence text in the pack; the ProfileStore header credits MAD STUDIO (loleris).",
+    "safety": "review - no backdoor, and the kicks are normal ProfileStore data-safety kicks, but inventory and quest completion are trusted from the client.",
+    "decision": "study-only - RoMaker Quests already stores progress on the server; take only the NPC-giver idea (quest-state answer labels) into the NPC dialogue rewrite.",
+    "lessons": [
+      "Dialogue answers worked out from quest state: ACCEPT QUEST -> '...' while active -> COMPLETE QUEST when the item is held -> [COMPLETED QUEST].",
+      "Typewriter with a short tick sound per letter (0.025 s).",
+      "ProfileStore pattern: StartSessionAsync with Cancel when the player left, AddUserId, Reconcile, kick on OnSessionEnd.",
+      "One-time pickups: check the inventory before adding, and play the pickup sound only on success."
+    ]
+  },
+  "lobby-system": {
+    "author": null,
+    "category": "lobby",
+    "what": "Matchmaking queue pads. Four glowing pads (max 1, 2, 3 and 4 players) show 'Players x/y' and a countdown. Walking into a pad snaps you onto it and shows a LEAVE button. When the 15 s countdown ends, everyone on the pad is teleported together to a new reserved private server.",
+    "how": [
+      "Server Script ServerScriptService/PadManagers: Touched on each Pad.Hitbox; attributes on the pad model (Countdown 15, MaxPlayers, Players); attributes InPad and Teleporting on the character; table PlayersPads.",
+      "Each join restarts the countdown (the old one is cancelled with a flag). At 0 it calls TeleportService:ReserveServer(PlaceID), then TeleportToPrivateServer(PlaceID, code, players), both in pcall. PlaceID is hard-coded as 109398262182269.",
+      "Leave: Packet 'Leave' (no arguments) moves the character to the pad's Out part, lowers the count, cancels the countdown and resets it to 15.",
+      "Billboard texts update through GetAttributeChangedSignal('Players'/'Countdown'). The client LocalScript UI fires Leave from LobbyGui.Leave."
+    ],
+    "parts": [
+      "Workspace/Pads: 4 Pad models (Pad part with beams, particles and a BillboardAttachment, Hitbox union, Out part)",
+      "StarterGui/LobbyGui (Leave button), StarterPlayerScripts/UI",
+      "ReplicatedStorage/Modules/Packets (+Packet v1.5)",
+      "ServerScriptService/PadManagers"
+    ],
+    "install": [
+      {"from": "Workspace/Pads", "to": "Workspace"},
+      {"from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/PadManagers", "to": "ServerScriptService"},
+      {"from": "StarterGui/LobbyGui", "to": "StarterGui"},
+      {"from": "StarterPlayer/StarterPlayerScripts/UI", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "A published universe with a separate match place: replace PlaceID with your own place id (ReserveServer only works inside your universe).",
+      "Packet module (included)."
+    ],
+    "risks": [
+      "The hard-coded PlaceID belongs to the author; it must be replaced.",
+      "Uses the legacy TeleportToPrivateServer (current: TeleportAsync with TeleportOptions.ShouldReserveServer); no TeleportInitFailed retry.",
+      "The player count is not lowered when a player leaves the game, dies or resets, so pads fill up with ghosts.",
+      "When one player presses Leave, the countdown is reset but not restarted for the players still on the pad.",
+      "No minimum player count: a 4-player pad launches with 1. The reset always uses a literal 15.",
+      "Overlap: RoMaker Rounds runs matches inside one server; there is no lobby or teleport queue."
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "review - the teleport goes to the hard-coded place 109398262182269 (the author's, not yours); nothing malicious otherwise.",
+    "decision": "rewrite - multi-place games need a server-authoritative queue module (pads, min/max players, countdown, TeleportAsync to a reserved server with retries and teleport data) that RoMaker's Rounds does not cover.",
+    "lessons": [
+      "Keep pad state in attributes (Players, MaxPlayers, Countdown) and drive the billboards from GetAttributeChangedSignal.",
+      "Use a cancel token to restart the countdown when someone joins.",
+      "Snap the HumanoidRootPart onto the pad on join and to an Out part on leave, so it is clear who is queued.",
+      "pcall(ReserveServer), then teleport the whole group in one call, resetting the pad on failure."
+    ]
+  },
+  "region-system": {
+    "author": null,
+    "category": "zones",
+    "what": "Zone entry banners. Touching a zone part ('Main City', 'Underwater') fades in that zone's image at the top of the screen for a few seconds and changes Lighting.Atmosphere colour and haze for the zone.",
+    "how": [
+      "Client only: LocalScript Regions (StarterCharacterScripts) connects Touched on every BasePart in Workspace.Regions and calls RegionService:EnteredRegion(name).",
+      "RegionService: an IsPlaying lock; ImageTransparency tweens to 0 over 1 s, holds 4 s, then fades out over 1 s.",
+      "AtmosphereChange is hard-coded by name: Main City white with Haze 1.94; Underwater rgb(0,0,127) with Haze 4.",
+      "Zones are 20x20x20 anchored, non-colliding parts (Transparency 0.7, with textures)."
+    ],
+    "parts": [
+      "StarterGui/Regions (ImageLabels named like the zones)",
+      "StarterCharacterScripts/Regions + RegionService",
+      "Workspace/Regions (zone parts)"
+    ],
+    "install": [
+      {"from": "Ungroup In Folders/StarterGui/Regions", "to": "StarterGui"},
+      {"from": "Ungroup In Folders/StarterCharacterScripts/Regions", "to": "StarterCharacterScripts"},
+      {"from": "Ungroup In Folders/Workspace/Regions", "to": "Workspace"}
+    ],
+    "needs": [
+      "Lighting must contain an Atmosphere, or the script errors.",
+      "Uploaded banner images; zone parts named exactly like their labels."
+    ],
+    "risks": [
+      "Touched fires for any humanoid, so another player walking into a zone shows YOUR banner and changes YOUR atmosphere.",
+      "There is no exit detection: the atmosphere stays until another zone is touched.",
+      "Atmosphere values are hard-coded in the code, not stored on the zones; the banner repeats on every touch after it finishes.",
+      "Zone parts are visible (Transparency 0.7); Touched is unreliable for players standing still or moving fast.",
+      "Overlap: none; RoMaker has no zones system."
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "clean - two small client scripts.",
+    "decision": "rewrite - RoMaker needs a clean client Zones module (point-in-box or GetPartBoundsInBox checks at 4-10 Hz on the local character only, enter and exit events, per-zone attributes for banner, music and lighting).",
+    "lessons": [
+      "Banner timing: fade in 1 s, hold 4 s, fade out 1 s, locked while it plays.",
+      "Per-zone mood: Atmosphere Color and Haze (1.94 normal, 4 underwater).",
+      "Map the zone name to the UI label name to keep it data-driven; better still, put the settings in attributes on the zone part."
+    ]
+  },
+  "afk-system": {
+    "author": null,
+    "category": "social",
+    "what": "AFK marker. When a player's Roblox window loses focus, their character turns 75% transparent and an 'AFK' billboard with an mm:ss timer appears above their head; focusing the window again restores them.",
+    "how": [
+      "LocalScript AFK (StarterCharacterScripts) fires its child RemoteEvent Update with 'AFK' on UserInputService.WindowFocusReleased and 'Active' on WindowFocused.",
+      "A server Script, AFKService, is parented under that RemoteEvent, so it runs inside each character (legacy RunContext). It clones ReplicatedStorage/AFK/AFKTag onto Head and updates the counter every 1 s with string.format('%02d:%02d').",
+      "Every part except the HumanoidRootPart is set to Transparency 0.75, and back to 0 when the player returns."
+    ],
+    "parts": [
+      "ReplicatedStorage/AFK/AFKTag (BillboardGui: Counter label + icon)",
+      "StarterCharacterScripts/AFK (LocalScript > RemoteEvent Update > Script AFKService)"
+    ],
+    "install": [
+      {"from": "Ungroup In Folders/ReplicatedStorage/AFK", "to": "ReplicatedStorage"},
+      {"from": "Ungroup In Folders/StarterCharacterScripts/AFK", "to": "StarterCharacterScripts"}
+    ],
+    "needs": [
+      "An AFK icon image; nothing else."
+    ],
+    "risks": [
+      "Sending 'AFK' repeatedly (from an exploit, or from focus loss while already AFK) stacks extra tags and counter loops, because the old loop's flag is set back to true.",
+      "'Active' sets every part to Transparency 0, which reveals parts meant to stay invisible.",
+      "Only window focus counts, not idle input; on mobile the focus events rarely fire.",
+      "A server Script living inside a character is a fragile pattern; the code references a 'Bubble' object that does not exist.",
+      "Overlap: none; RoMaker Rounds could use an AFK flag to skip idle players."
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "clean - a cosmetic remote that only marks the caller as AFK.",
+    "decision": "rewrite - a tiny server-owned AFK module (IsAFK player attribute, rate-limited remote, idle timer plus focus loss, billboard) is useful by itself and lets Rounds and rewards ignore idle players.",
+    "lessons": [
+      "Use WindowFocusReleased/WindowFocused as a cheap AFK signal; add an idle-input timer (for example 120 s) for mobile.",
+      "Ghost look: 0.75 transparency on body parts, skipping the HumanoidRootPart; store the original transparency instead of resetting to 0.",
+      "Show an mm:ss AFK timer in a head billboard."
+    ]
+  },
+  "emote-wheel": {
+    "author": null,
+    "category": "avatar",
+    "what": "Press B to open an emote panel with 4 dance slots (Kazotsky Kick, Aero Step, Clean Groove and one more), each with a looping 3D preview dummy. Clicking one plays the dance with music, pulls the camera close (zoom 10-12) with depth of field and sets the slot's walk speed; clicking or jumping stops it.",
+    "how": [
+      "All client: LocalScript StarterGui/emote/frame/main toggles the frame on KeyCode.B and binds each slot's ImageButton.",
+      "Per-slot Configuration: Animation danceAnim, danceAnimSpeed 1-1.2, LoopAnim, Sound danceSong (volume 0.5), Walkspeed 16 or 10.",
+      "It plays the dance with Humanoid:LoadAnimation and clones the song into the HumanoidRootPart. DepthOfField is set to FarIntensity 0.5 and InFocusRadius 50, and the player's zoom is limited to 10-12.",
+      "A cloned 'function' LocalScript moves Humanoid.CameraOffset toward the head every RenderStepped (lerp 0.25), so the camera follows the dancing body.",
+      "Each slot's maineffect script loops its ViewportFrame/WorldModel dummy from TimePosition 2. BoolValue StarterCharacterScripts/value/emoting blocks double emotes."
+    ],
+    "parts": [
+      "StarterGui/emote (frame, tip/slots/slot1-4 with Configuration, viewport, button, maineffect)",
+      "StarterCharacterScripts/value/emoting",
+      "Workspace/READ ME (setup note), camPart"
+    ],
+    "install": [
+      {"from": "StarterGui/emote", "to": "StarterGui"},
+      {"from": "StarterPlayer/StarterCharacterScripts/value", "to": "StarterCharacterScripts"}
+    ],
+    "needs": [
+      "A DepthOfFieldEffect in Lighting: without one, no emote button is ever connected.",
+      "Animations 105615806404161, 114127013482578, 114438793622953, 131645994841418 were uploaded by someone else and will not play in your game; re-upload or swap them.",
+      "Songs 1845622705, 1847417189, 1839931391 (Roblox library music) and 125793633964645."
+    ],
+    "risks": [
+      "uis.InputBegan:Disconnect(...) is not valid and errors on death; Changed and InputBegan connections leak with every emote.",
+      "Deprecated Humanoid:LoadAnimation and wait(); four never-ending while-true loops for the previews.",
+      "The song is created on the client, so only the dancer hears it (the dance itself replicates).",
+      "Opens with the B key only: no mobile or gamepad button. It is a grid, not a wheel.",
+      "Walk speed is forced back to 16, overriding other speed systems.",
+      "Overlap: RoMaker CharacterAnims plays server-side actions; RoMaker has emote and dance clip libraries."
+    ],
+    "licence": "No licence text; the only in-file note is setup instructions.",
+    "safety": "clean - client only; no remotes or outside calls.",
+    "decision": "study-only - an emote picker belongs in RoMaker's UI kits with RoMaker's own clips; take the viewport preview and camera-follow ideas, not the code.",
+    "lessons": [
+      "Preview each emote on a ViewportFrame + WorldModel dummy, looped from TimePosition 2 so it shows the action rather than the start pose.",
+      "While emoting, lerp Humanoid.CameraOffset toward the head (0.25 per frame) so the camera follows the dancing body.",
+      "Stop the emote on click or jump; keep per-emote settings (speed, loop, song, walk speed) next to the clip.",
+      "Camera: limit zoom to 10-12 and add soft depth of field during emotes for a showcase feel."
+    ]
+  },
+  "spin-wheel-claytonio": {
+    "title": "Spin Wheel (claytonio)",
+    "author": "claytonio",
+    "category": "monetization",
+    "what": "Prize wheel UI. A rotating icon opens a blurred panel with a 7-slice wheel (+25/+50/+250/+1k Cash, +25/+50/+250 Gems), a SPIN! button, a 'Spin : N (mm:ss)' timer and three Robux spin packs (+1 for 9 R$, +3 for 29 R$, +10 for 89 R$).",
+    "how": [
+      "ReplicatedStorage/SpinModule: weights 34/25/17/15/5/3/1 (total 100), SpinTime 5 turns, SpinTimeForReward 300 s.",
+      "The client SpinScript picks the reward itself (getRandomReward), tweens wheel Rotation to 360*5 + slice angle over 5 s, then FireServer(rewardName) on ReplicatedStorage/Events/Spin.",
+      "Server SpinData takes 1 spin and adds the Amount of the reward the client named to leaderstats Cash or Gems.",
+      "SpinData also creates leaderstats and PlayerStats (SpinTime, Spin) and loads and saves 3 keys (Cash<UserId>, Gems<UserId>, Spin<UserId>) in DataStore 'CVNXAN' with unprotected GetAsync/SetAsync; a wait(1) timer loop runs per player.",
+      "ProductSpin sets ProcessReceipt for products 1758610448 (+1), 1758610447 (+3), 1758610444 (+10)."
+    ],
+    "parts": [
+      "StarterGui/SPIN (SpinOpen button, Spin frame with the wheel, ProductSpin buttons with NumberValue IDs, SpinScript, Product)",
+      "ReplicatedStorage/SpinModule, ReplicatedStorage/Events/Spin",
+      "ServerScriptService/SpinData, ProductSpin"
+    ],
+    "install": [
+      {"from": "StarterGui/SPIN", "to": "StarterGui"},
+      {"from": "ReplicatedStorage/SpinModule", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Events", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/SpinData", "to": "ServerScriptService"},
+      {"from": "ServerScriptService/ProductSpin", "to": "ServerScriptService"}
+    ],
+    "needs": [
+      "DataStore access.",
+      "Three developer products of your own (the ids in the file are the author's).",
+      "leaderstats named Cash and Gems; wheel artwork."
+    ],
+    "risks": [
+      "CRITICAL client trust: the client chooses the prize, so an exploiter can claim Reward7 (250 Gems) on every spin.",
+      "The free-spin timer stops at 0 forever: the check is '> 0' or '< 0', and 0 matches neither, so no free spin is ever given. SpinTime is not saved.",
+      "DataStore calls have no pcall and no session lock, and BindToClose only waits 0.7 s, so data can be lost.",
+      "ProcessReceipt returns PurchaseGranted even when PlayerStats is missing (the handler returns nil inside a successful pcall), so Robux is taken and nothing is given. It also replaces any other ProcessReceipt.",
+      "Deprecated spawn/wait and Instance.new with a parent argument; comments are in Turkish.",
+      "Overlap: RoMaker SpinWheel already does this on the server (server-picked index, free spin every N hours, addSpins for paid spins)."
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "unsafe - the server grants whatever prize the client names (free currency), and the purchase prompts use the author's product ids.",
+    "decision": "exclude - RoMaker SpinWheel already covers this safely; the useful animation numbers are kept in lessons.",
+    "lessons": [
+      "Wheel feel: Rotation to 360*5 + slice angle over 5 s, show the prize, hold 1 s, then ease back to 0 over 1 s.",
+      "Keep a slice-angle table per reward; the server must pick the index and send it to the client for the animation.",
+      "Opening the panel: Size 0 -> 1 in 0.2 s, FOV 70 -> 85 and a Blur of size 24; reverse on close.",
+      "Prize toast: grow in 0.3 s, hold 1 s, shrink in 0.2 s, coloured by currency."
+    ]
+  },
+  "spin-a-card": {
+    "title": "Spin a Card - brainrot card-pack tycoon (whole game)",
+    "author": null,
+    "category": "framework",
+    "what": "A complete pack-opening tycoon with brainrot meme cards (Pipe Man, Tung Tung Tung Sahur...). There are 8 plots. Players buy Bronze and higher packs from a shop that restocks every 300 s and open them for weighted card drops, sometimes with a Golden or Diamond mutation. Cards placed on base pads earn cash every second, collected by touching the pad's button. Also included: selling, upgrades, rebirths, daily rewards, codes, a card index that pays gems, quests, a gem shop, Robux packs, 5 game passes, leaderboards and a throne showing the richest player's avatar.",
+    "how": [
+      "Server ServerScriptService/GameServer (951 lines) creates 23 remotes in ReplicatedStorage/Remotes (BuyPack, OpenPack, PlaceItem, PickupItem, SellCards, ClaimDaily, RedeemCode, BuyUpgrade, DoRebirth, ClaimIndex, BuyGem, Sync*...). Remotes take keys only; prices and odds come from ReplicatedStorage/Config.",
+      "The server rolls drops with Random.new and weights (Bronze: 50/50/20/20/8/8/2/2/0.5/0.5). Mutations: Golden 5% x3, Diamond 1% x10. Each card is a Tool, with a cap of 60.",
+      "Pad income loop every 1 s: Income x (1 + (CashBoost + CashUpgrade + FriendBoost)/100) x CashMult, stored in the pad attribute StoredCash.",
+      "Upgrades +10% per level, base price 100,000 x 1.6 per level. Rebirths need 500k, 2M, 10M and give +50% cash and +1 pad (4 free pads). Daily rewards every 86,400 s.",
+      "ProcessReceipt handler table; throne built with Players:CreateHumanoidModelFromUserId; LeaderboardRefresher every 10 s.",
+      "No DataStore at all: playersData lives only in memory.",
+      "About 43 client LocalScripts (GameClient 1,537 lines, TutorialClient 1,307, GemShopClient 1,119...) plus Satchel and TopbarPlus 3.4.0."
+    ],
+    "parts": [
+      "Workspace/Plots (8 plots: Floor1/Floor2, pads, shop, PlayerSign, SpawnLocation), Workspace/Map/Fcts (leaderboards, Throne)",
+      "ReplicatedStorage: Config (14 modules), Modules (Format, Notify, SFX, RobuxButton), Items (card models), Mutations folders, Remotes, SellTemplates, BindableEvent PlayReveal",
+      "ServerScriptService/GameServer, LeaderboardRefresher",
+      "StarterGui/GUI (HUD + Frames: Shop, Index, Rebirth, Daily...), StarterPlayerScripts (about 43 clients, SatchelLoader)",
+      "SoundService (BackgroundMusic, SFXPool); 12,610 instances in total"
+    ],
+    "install": [
+      {"from": "Workspace/Plots", "to": "Workspace"},
+      {"from": "Workspace/Map", "to": "Workspace"},
+      {"from": "ReplicatedStorage/Config", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Items", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Mutations", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Remotes", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/GameServer", "to": "ServerScriptService"},
+      {"from": "ServerScriptService/LeaderboardRefresher", "to": "ServerScriptService"},
+      {"from": "StarterGui/GUI", "to": "StarterGui"},
+      {"from": "StarterPlayer/StarterPlayerScripts", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "Saving would have to be added (no DataStore code).",
+      "11 developer products (3710615824-3710616206) and 5 game passes (1963135437, 1963345434, 1963351455, 1965661419, 1966321167) belong to the original creator.",
+      "86 image ids, 98 sounds, card models."
+    ],
+    "risks": [
+      "No saving: all progress is lost when a player leaves.",
+      "64 of 92 scripts carry decompiler markers ('-- line:', '-- upvalues:'), so the client code was decompiled from a published game and the server was rebuilt. It is probably someone else's game, and ownership is unclear.",
+      "Config/Codes in ReplicatedStorage includes TEST = 100,000,000 cash. Any player can read it and redeem it.",
+      "The 2x Cash, AutoCollect, AutoSkip and AutoEquip passes are sold but never applied on the server, and pass ownership is not checked again on join.",
+      "ShopPacks receipts call grantItemsFromPack (scoped inside grantCash) and an undefined ShopPackResult, so those purchases fail and are retried forever. Unknown product ids return PurchaseGranted. A daily 'Pack' reward pays 1 cash.",
+      "SellCards with an empty list sells every card; the Sync* remotes have no rate limit.",
+      "Overlap: RoMaker Shop, Pets (eggs = packs), Codes, DailyRewards, Rebirth, Quests, Leaderboard and Monetization already cover each piece safely."
+    ],
+    "licence": "No licence text in the pack; the notes file only copies TutorialClient. The decompiled client suggests it was taken from someone else's game.",
+    "safety": "review - no backdoors, outside calls or hidden admins, but it ships a public 100M-cash code, sells unimplemented passes with the creator's ids, and has broken receipts.",
+    "decision": "study-only - an excellent config-driven reference for a 'card-pack tycoon' genre plan built from RoMaker's own systems, but it has no saving, its code probably belongs to someone else, and its monetisation is broken.",
+    "lessons": [
+      "Pack shop economy: prices 100/2,500/25,000, restock every 300 s, weighted drops with very rare 0.5-weight top cards, mutation chances 5% x3 and 1% x10.",
+      "Idle income stored on the pad (StoredCash attribute, +income every 1 s) and collected by touching a CashPart. Players must walk back, which keeps the loop active.",
+      "Upgrade cost = base x 1.6^level (+10% per level); rebirth at 500k/2M/10M gives +50% cash and +1 pad.",
+      "Throne for the richest player: Players:CreateHumanoidModelFromUserId, anchored, with a crown billboard; refresh boards every 10 s.",
+      "Codes must live on the server (never in ReplicatedStorage), and passes must be checked with UserOwnsGamePassAsync on join."
+    ]
+  },
+  "server-message": {
+    "author": null,
+    "category": "admin",
+    "what": "A small draggable command bar (bottom-left), shown only to listed usernames. Typing ':sm <text>' broadcasts a typewritten banner at the top of every player's screen for 5 s.",
+    "how": [
+      "Client LocalScript Commands: Permitted = {'Player1', 'zen7600', 'Player3'}, checked against Player.Name on the client only; 1 s debounce.",
+      "Packet SendServerMessage(String) goes to server Script ServerScriptService/ServerMessage, which loops over all players and fires MessageClient(String).",
+      "The client clones ReplicatedStorage/UI/Message into the ServerMessage frame. TypeWriter types 0.03 s per letter and pauses 0.75 s after . ! ? and ,; Debris removes the banner after 5 s."
+    ],
+    "parts": [
+      "StarterGui/Command (TextBox, UIDragDetector), StarterGui/ServerMessage",
+      "ReplicatedStorage/UI/Message, Modules/Network/Packets (+Packet), Modules/TypeWriter (+Write sound)",
+      "ServerScriptService/ServerMessage, StarterPlayerScripts/Commands"
+    ],
+    "install": [
+      {"from": "StarterGui/Command", "to": "StarterGui"},
+      {"from": "StarterGui/ServerMessage", "to": "StarterGui"},
+      {"from": "ReplicatedStorage/UI", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/ServerMessage", "to": "ServerScriptService"},
+      {"from": "StarterPlayer/StarterPlayerScripts/Commands", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "Nothing external (Packet included; typewriter sound 9120299506)."
+    ],
+    "risks": [
+      "CRITICAL: the permission check exists only on the client. The server broadcasts any string from ANY client to everyone, so an exploiter can put any text on every screen.",
+      "The text is never passed through TextService filtering. Roblox requires filtering of user text shown to others, so this is a moderation risk for the game.",
+      "The hard-coded username 'zen7600' (probably the author) gets the command bar in your game; usernames can change, UserIds cannot.",
+      "The comma wait uses the punctuation wait (_commaWait is unused); banners have no queue or limit.",
+      "Overlap: Vantage Admin has filtered-free but permission-checked announcements; RoMaker has no announcement helper."
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "unsafe - the server trusts every client and broadcasts unfiltered text to all players, and an outside username is whitelisted.",
+    "decision": "exclude - broken by design; a server announcement needs server-side permission and text filtering, which belongs in an admin tool, and the only part worth keeping is the typewriter banner.",
+    "lessons": [
+      "Typewriter banner: 0.03 s per letter, a 0.75 s pause after . ! ?, auto-removed after 5 s.",
+      "UIDragDetector makes a panel draggable without code.",
+      "Broadcast text must be checked on the server (UserId allowlist) and filtered with TextService:FilterStringAsync + GetNonChatStringForBroadcastAsync before FireAllClients."
+    ]
+  },
+  "custom-cursor": {
+    "author": null,
+    "category": "ui-effect",
+    "what": "Replaces the mouse pointer with a 32x32 custom arrow image that turns into a hand over buttons. It hides itself and brings back the system cursor while a TextBox (such as chat) is focused.",
+    "how": [
+      "One LocalScript: UserInputService.MouseIconEnabled = false. A ScreenGui (DisplayOrder 10000, IgnoreGuiInset, ResetOnSpawn false) holds an ImageLabel moved to UserInputService:GetMouseLocation() every RenderStepped.",
+      "A hover counter over MouseEnter/MouseLeave of every GuiButton or Active GuiObject in PlayerGui, including new ones (DescendantAdded), switches between the arrow and hand images.",
+      "TextBoxFocused/TextBoxFocusReleased toggle between the custom and system cursor."
+    ],
+    "parts": [
+      "UnGroup in StarterPlayerScript/CustomCursor (LocalScript)"
+    ],
+    "install": [
+      {"from": "UnGroup in StarterPlayerScript/CustomCursor", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "Arrow image 96922007376793 and hand image 135268518606837 (the author's uploads; replace with your own)."
+    ],
+    "risks": [
+      "If a hovered button is destroyed, the counter can stay above 0 and the cursor stays a hand.",
+      "No change over 3D ClickDetectors or ProximityPrompts; it does nothing useful on touch or gamepad.",
+      "Updates every frame even when the mouse is still (cheap).",
+      "Overlap: none; it fits RoMaker's UI kits."
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "clean - one cosmetic LocalScript.",
+    "decision": "use-as-is - tiny, safe and self-contained; swap in your own two images (or copy it into a RoMaker UI kit).",
+    "lessons": [
+      "Custom cursor: MouseIconEnabled false, plus an ImageLabel at GetMouseLocation in an IgnoreGuiInset ScreenGui with DisplayOrder 10000.",
+      "Hover state via a counter over MouseEnter/MouseLeave across all buttons, watching DescendantAdded.",
+      "Bring back the system cursor while typing (TextBoxFocused).",
+      "If no hover state is needed, UserInputService.MouseIcon does the same with one line."
+    ]
+  },
+  "purchase-effect": {
+    "title": "PurchaseFX Free Template (purchase prompt effects)",
+    "author": "HEYOKZ",
+    "category": "monetization",
+    "what": "Purchase polish. A right-side HUD Starter Pack button reads its price live. While any purchase prompt is open, the camera FOV widens and the world blurs. A purchase shows a success toast, a success sound and fireworks around the player; a cancel shows an error toast. Also includes hover and click scaling and ripple effects on all buttons, and UIStroke thickness scaled to screen size.",
+    "how": [
+      "Client GamepassButtons (StarterGui/Main/Hud/Main/Right) prompts the dev product GameConfig.Monetization.RightDevProducts.StarterPack (3572305061) and sets the player attribute PurchasePromptRequestedAt.",
+      "PurchaseEffect module: on MarketplaceService Prompt*PurchaseRequested, FOV goes up by 12 and a Blur grows 0 -> 14 over 0.2 s (Quad); restored on Prompt*Finished. An open-prompt counter handles overlapping prompts.",
+      "Fireworks: 3-5 invisible parts rise 4-7 studs in 0.8-1.1 s with a Trail, then a ParticleEmitter Emit(20) in a random colour (RGB 80-255); Debris 3 s.",
+      "ButtonTweener on every button in PlayerGui: hover 1.05 over 0.15 s, press 0.95 over 0.07 s via UIScale (attributes HoverScale/ClickScale override). UIStrokeScaler scales strokes relative to 1080 px height. NotificationSystem shows toasts; Audio plays SoundService.Game.SFX.",
+      "Server: DevProductReceiptService sets MarketplaceService.ProcessReceipt."
+    ],
+    "parts": [
+      "StarterGui/Main (Hud/Main/Right/StarterPack button, Frames/Notifications/Notif1)",
+      "StarterPlayerScripts/Systems (Notifications/NotificationSystem; UI: RippleEffect, ButtonTweener, UIStrokeScaler, PurchasePromptVisualGuard)",
+      "ReplicatedStorage/Modules (GameConfig, Gamepasses, Monetization, Audio, Notifications, Effects, Fireworks, PurchaseEffect, Ripple), Network/Events (ShopNotify, ShopSFX, GamepassClaim), Particles",
+      "SoundService/Game/SFX (Click, Hover, Error, Success, Fireworks), ServerScriptService/DevProductReceiptService, Workspace/Readme/Howto"
+    ],
+    "install": [
+      {"from": "StarterGui/Main", "to": "StarterGui"},
+      {"from": "StarterPlayer/StarterPlayerScripts/Systems", "to": "StarterPlayerScripts"},
+      {"from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Network", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Particles", "to": "ReplicatedStorage"},
+      {"from": "SoundService/Game", "to": "SoundService"}
+    ],
+    "needs": [
+      "Your own developer product id (3572305061 is the author's).",
+      "Sounds 139800881181209, 15675059323, 137885861041143, 111472572948875, 71678662450895."
+    ],
+    "risks": [
+      "The shipped ProcessReceipt returns PurchaseGranted for EVERY product without granting anything (both branches), so players pay and get nothing. It also silently replaces any other ProcessReceipt (for example RoMaker Monetization). Never install that script.",
+      "Success effects come from the client's PromptProductPurchaseFinished: fine for visuals, never for granting.",
+      "ShopNotify/ShopSFX/GamepassClaim are never fired by any server code; the Effects module is empty stubs.",
+      "ButtonTweener hooks every button in PlayerGui and can fight buttons that have their own tweens.",
+      "Overlap: RoMaker Monetization owns ProcessReceipt and grants; this pack only adds client polish."
+    ],
+    "licence": "Howto script: 'MADE BY HEYOKZ', 'PURCHASEFX FREE TEMPLATE'; no terms given.",
+    "safety": "review - no backdoor, but its receipt handler takes Robux and grants nothing, and the product id belongs to the author.",
+    "decision": "study-only - copy the client polish (prompt focus effect, fireworks, toasts, button feel) into RoMaker's Monetization UI and romaker-ui, and drop the receipt script.",
+    "lessons": [
+      "Prompt focus: FOV +12 and Blur 0 -> 14 over 0.2 s Quad while a purchase prompt is open, with an open-prompt counter.",
+      "Purchase celebration: 3-5 rockets rising 4-7 studs in 0.8-1.1 s, Emit(20) in a random bright colour, success sound and toast.",
+      "Button feel: hover 1.05 over 0.15 s, press 0.95 over 0.07 s via UIScale, adjustable per button with attributes.",
+      "Show the real Robux price with GetProductInfo(id, Enum.InfoType.Product).PriceInRobux and hide buttons whose id is not set.",
+      "Scale UIStroke thickness with viewport height / 1080 so outlines look the same on phones."
+    ]
+  },
+  "keyboard-system": {
+    "title": "Keyboard Training System (walkable giant keyboard)",
+    "author": "Veylo Studios",
+    "category": "input",
+    "what": "A giant walkable keyboard of 684 lettered key models. Keys sink smoothly under players, click and light up, and everyone sees the same thing; keys even start to press as you run toward them. An optional script mutes default footsteps. Comes as separate rbxm files plus a demo place.",
+    "how": [
+      "Server KeyboardSystemServer scans Workspace.KeyboardKeys. It builds invisible per-key hitboxes (CanQuery only, model size +1.25 studs, 1.7 studs tall) and one invisible walk plane over the keyboard so characters don't jitter on moving keys.",
+      "Heartbeat loop: for each grounded character, keys are scored point-in-hitbox (ellipse x^2+z^2). Up to 2 keys per player: the second key needs a score of 0.82 or less and a gap of 0.34 or more, and presses at depth x0.82.",
+      "Early press: predicts 0.13 s ahead within 3.25 studs at speeds of 8 or more (depth x0.38). Press depth 1.05, release grace 0.085 s, minimum hold 0.045 s, sound cooldown 0.07 s.",
+      "The server only sends target offsets with FireAllClients on RemoteEvent KeyboardSystemRemote (created at runtime). There is no client-to-server traffic.",
+      "Client KeyboardSystemClient tweens keys, colours them and plays sound 115149219803599 (an optional random list). MuteFootSteps sets footstep sounds to volume 0."
+    ],
+    "parts": [
+      "Workspace/KeyboardKeys (684 models using one mesh, 77374536181109, each with a SurfaceGui letter)",
+      "ServerScriptService/KeyboardSystemServer, StarterPlayerScripts/KeyboardSystemClient, StarterCharacterScripts/MuteFootSteps",
+      "Keyboard System Place.rbxl demo, README.rtf/README.txt"
+    ],
+    "install": [
+      {"from": "System/Workspace/KeyboardKeys.rbxm: KeyboardKeys", "to": "Workspace"},
+      {"from": "System/ServerScriptService/KeyboardSystemServer.rbxm: KeyboardSystemServer", "to": "ServerScriptService"},
+      {"from": "System/StarterPlayerScripts/KeyboardSystemClient.rbxm: KeyboardSystemClient", "to": "StarterPlayerScripts"},
+      {"from": "System/StarterCharacterScripts/MuteFootSteps.rbxm: MuteFootSteps", "to": "StarterCharacterScripts"}
+    ],
+    "needs": [
+      "The folder must be named exactly KeyboardKeys.",
+      "Key mesh 77374536181109 and press sound 115149219803599 (the seller's uploads; the sound may be private in other games)."
+    ],
+    "risks": [
+      "Server cost grows with players x 684 keys, checked every Heartbeat (60 Hz), plus one FireAllClients per key change: heavy with 20 or more players (a spatial grid would fix it).",
+      "684 SurfaceGuis are costly on mobile.",
+      "MuteFootSteps mutes any character sound named Run/Walk/Step..., not only footsteps.",
+      "A sold product: keep it local.",
+      "Overlap: none; it is a showpiece prop, not a game system."
+    ],
+    "licence": "README: 'Thank you for using the Keyboard Training System by Veylo Studios.' No terms stated.",
+    "safety": "clean - server-to-client remote only; no outside calls, no client input trusted.",
+    "decision": "study-only - a niche prop; the 'server decides, client animates' split and the press-feel numbers are worth learning, but it is not a general system to install.",
+    "lessons": [
+      "Hybrid sync: the server detects and sends only target offsets; clients tween and play sounds, so motion is smooth and identical for everyone.",
+      "Put an invisible static walk plane over animated floor pieces to stop character jitter.",
+      "Choose the best 1-2 contacts with a normalised ellipse score instead of Touched.",
+      "Juice: start pressing 0.13 s early when running at 8 or more studs per second; play the click only when depth passes 70%, with a 0.07 s cooldown."
+    ]
+  },
+  "character-customization": {
+    "author": null,
+    "category": "avatar",
+    "what": "A fantasy RPG character creator with save slots: a menu of up to 5 slots (1 free, more for Robux) and a creator. The camera focuses on the head or body while players pick hair, facial hair, hats, shirts, pants, back items, eyes, mouth and nose, skin (10) and hair (12) colours, and a first and last name. Race (Human 40, Dwarf 25, Elf 20, Demon 10, Beast 5) and class (Warrior 35, Knight 30, Mage 20, Priest 15) are rolled with spins.",
+    "how": [
+      "Server ServerScriptService/Server + ServerModules: ProfileService store 'GameData', key Player_<UserId>. DefaultData has MaxSlots 1, Spins 999 and Slot1 defaults. DataLoader kicks the player on release or failed load.",
+      "Remotes in ReplicatedStorage/SystemAA/Events: RemoteEvent SystemEvent (GetSlots, SaveCharacter(slot, table), LoadCharacter(slot)) and RemoteFunctions RollRace/RollClass (weighted roll on the server, 1 spin each).",
+      "AssetLoader (shared) dresses the character on the server: BodyColors from palette indices, face decals by index, clothing, and accessories welded to R6 limbs from ReplicatedStorage/SystemAA/Assets.",
+      "Client StarterGui/Main/Main (792 lines) runs the UI with viewport previews and UIEffects; SlotHandler prompts SlotDevProduct; ProcessReceipt adds a slot.",
+      "Config: FOV 70 in the menu and 60 in the creator, MaxPossibleSlots 5, name lists for random names."
+    ],
+    "parts": [
+      "ReplicatedStorage/SystemAA (Modules: GameConfig, AssetLoader, SlotHandler, UIEffects; Events; Assets: Races, Hair, Hats, Eyes/Mouth/Nose, Shirts, Pants...)",
+      "ServerScriptService/Server, ServerModules (ProfileService, DataLoader, DefaultData)",
+      "StarterGui/Main, StarterPlayer/StarterCharacter (R6 with Animate)",
+      "Workspace: Rig, Cameras, CreatorSpawns, an inn scene; MaterialService texture packs (2013L, SteaveTech, Vern PBR)"
+    ],
+    "install": [
+      {"from": "ReplicatedStorage/SystemAA", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/Server", "to": "ServerScriptService"},
+      {"from": "ServerScriptService/ServerModules", "to": "ServerScriptService"},
+      {"from": "StarterGui/Main", "to": "StarterGui"},
+      {"from": "StarterPlayer/StarterCharacter", "to": "StarterPlayer"},
+      {"from": "Workspace/Rig", "to": "Workspace"},
+      {"from": "Workspace/Cameras", "to": "Workspace"},
+      {"from": "Workspace/CreatorSpawns", "to": "Workspace"}
+    ],
+    "needs": [
+      "DataStore access.",
+      "Your own slot developer product (Config.Products.SlotDevProduct = 123456789 is a placeholder).",
+      "An R6 game (it forces an R6 StarterCharacter); dummy animations 113263623311221 and 129756179162689 are the author's uploads."
+    ],
+    "risks": [
+      "SaveCharacter saves the client's table as it is: no list of allowed keys or values and no size limit, so the profile can bloat.",
+      "On an empty slot (for example a newly bought one) the client-sent Race and Class are kept, so rare races (Beast 5%) can be picked without rolling.",
+      "The slot number is not checked to be a whole number of 1 or more (keys like Slot0, Slot-1, Slot1.5 are possible).",
+      "DefaultData Spins = 999 is a test value. Spins are only restored on GetSlots, because PlayerAdded reads the profile before it has loaded, and players already in game at start are skipped.",
+      "ProcessReceipt replaces any other handler and returns NotProcessedYet for every other product. It uses the older ProfileService (ProfileStore is current).",
+      "Overlap: RoMaker PlayerData could hold the slots; RoMaker has no character creator."
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "review - no backdoor and the kicks are normal data-safety kicks, but the client can store arbitrary slot data and set race/class on fresh slots.",
+    "decision": "rewrite - RPG and roleplay genres need a character creator; an R15 RoMaker version with server allowlists of option ids, slots in PlayerData and server-only rolls is worth building.",
+    "lessons": [
+      "Weighted race and class tables, each with a Chance, colour and stats blurb, rolled on the server for a spin.",
+      "Camera focus per category (head or body) with FOV 70 in the menu and 60 in the creator.",
+      "Save indices into palettes (10 skin, 12 hair colours) and face-part numbers, not Color3s or asset ids.",
+      "Slots: MaxSlots in the save, more unlocked with a developer product up to MaxPossibleSlots 5; offer random first and last names."
+    ]
+  },
+  "cash-grab": {
+    "title": "Cash Grab Framework (tall-tower climb template)",
+    "author": null,
+    "category": "framework",
+    "what": "A template for 'climb the giant tower' games. A map over 2,000 studs tall with truss climbing. A side bar shows every player's headshot at their height. Includes a skydive pose with wider FOV when falling, an auto-climb button, pushing (ragdolling) other players with a ProximityPrompt, a Wins leaderstat with 'HAS WON' name tags, invite buttons and a time-played board, decorated with free-model fair rides (carousel, Ferris wheel).",
+    "how": [
+      "Server ServerScriptService/Scripts: PlayerData (DataStore 'Data', key UserId, only Wins; AddWin is empty), TrackHeight (FireAllClients(name, height) every 0.1 s per player), NameTag (overhead text from Wins), RagdollPlayer (RemoteEvent Ragdoll swaps Motor6Ds for BallSocketConstraints for 2 s).",
+      "Client: Main (height bar from MinHeight -200 to MaxHeight 2063, headshot markers via GetUserThumbnailAsync tweened 0.5 s Quad, click ripple circles); Client + ClientController (SkyDive: Freefall above Y 30 plays FreeFall and sets FOV 82, Landed returns to 70).",
+      "Also client: PushClient (prompts on other players' UpperTorso), AutoClimb (sets Velocity.Y = WalkSpeed x 3 while climbing), InvitePlayer (SocialService).",
+      "Knit and sleitnick packages (Comm, Promise, Trove, Signal, Input...) are included but unused."
+    ],
+    "parts": [
+      "Workspace/Map (tower, ladders, TimePlayedLeaderboard with only Settings + PlayAnimationInRig), EndPoint, Interactable, Players folder, Ferris Wheel, Carousel Ride, Fountain, rainbow staircase",
+      "ReplicatedStorage: Modules (Data/PlayerData, Controllers, Shared, Core/HeightSettings), Assets (NameTag, ProximityPrompt, Animations), Remotes (Ragdoll, UpdateHeightEvent, RemoveMarkerEvent), Packages",
+      "ServerScriptService/Scripts, StarterGui/ScreenGui, StarterPlayerScripts (Client, PushClient), StarterCharacterScripts/Animate, ReplicatedFirst/preload"
+    ],
+    "install": [
+      {"from": "Workspace/Map", "to": "Workspace"},
+      {"from": "Workspace/Players", "to": "Workspace"},
+      {"from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Assets", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/Remotes", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/Scripts", "to": "ServerScriptService"},
+      {"from": "StarterGui/ScreenGui", "to": "StarterGui"},
+      {"from": "StarterPlayer/StarterPlayerScripts", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "DataStore access; R15 characters (UpperTorso).",
+      "12 animation objects (the author's uploads; may not play).",
+      "The time-played leaderboard's main script is missing: only Settings (DATA_STORE 'TopTimePlayed') and the avatar module are in the file."
+    ],
+    "risks": [
+      "The Ragdoll remote trusts the client: any client can ragdoll ANY character (or pass any instance) at any distance, without limit, so an exploiter can loop-ragdoll the whole server.",
+      "The ragdoll cleanup destroys every Attachment in the character, which breaks accessories and R15 rig attachments.",
+      "TrackHeight starts a new 10 Hz loop on every respawn and the old loop never stops, so broadcast traffic grows with each death.",
+      "Wins never go up (AddWin is empty and EndPoint has no script); PushClient only adds prompts to players who were present at join.",
+      "Free-model ride scripts use deprecated APIs (:connect, :remove, MakeJoints, wait), and anyone can spam the carousel regen button; AutoClimb writes the deprecated Velocity on the client; SetAsync has no session lock.",
+      "Overlap: RoMaker Checkpoints, Leaderboard, PlayerData and CharacterAnims cover the core safely."
+    ],
+    "licence": "No licence; in-file credits 'RenanMSV :)' (leaderboard), PixleStuff (ride control), dark886 (regen).",
+    "safety": "review - no backdoors or outside calls (free-model ride scripts checked), but the Ragdoll remote is an open griefing tool.",
+    "decision": "study-only - RoMaker's systems already cover saving, checkpoints and boards; the height bar, skydive and push ideas belong in a clean 'tower climb' genre plan.",
+    "lessons": [
+      "Height race bar: map Y between -200 and 2063 to 0-1, show headshot markers, tween 0.5 s Quad.",
+      "Skydive: in Freefall above Y 30, loop a dive animation and set FOV 82; on Landed or Swimming, stop it and set FOV 70.",
+      "Simple ragdoll: swap Motor6D for a BallSocketConstraint with attachments at C0/C1, then restore after 2 s (validate on the server: distance, cooldown, target is a player).",
+      "Invite button: SocialService:CanSendGameInviteAsync, then PromptGameInvite.",
+      "Click ripple: a white circle growing 0 -> 100 px over 1 s and fading out over 0.45 s."
+    ]
+  },
+  "vantage-admin": {
+    "title": "Vantage Admin Framework (AdminFramework 1.0.0)",
+    "author": null,
+    "category": "admin",
+    "what": "A large server-authoritative admin console (77 scripts, about 27k lines). It opens a windowed in-game panel: Admin Hub, Player Manager and Inspector, Ban Manager, Server Browser and Manager, Security Centre, Log Viewer, Analytics, Role Manager, Configuration, Ticket Centre and a Command Palette. Players get a support-ticket form via /ticket or /support.",
+    "how": [
+      "The Installer Script (keep the package in ServerScriptService) moves ReplicatedStorage/AdminFramework, StarterPlayerScripts/AdminClient and ServerScriptService/AdminFramework into place and enables Bootstrap. Bootstrap creates one RemoteFunction gateway and one server-to-client RemoteEvent.",
+      "Who is admin (PermissionService.Resolve): Config.Owners (empty), the game creator if the place is user-owned (GameOwnerIsOwner true; group owners are not covered despite the comment), Config.Access.Users (empty), DataStore role assignments (can never grant the immutable Owner role), Config.Group rank map (GroupId 0 = off), and Studio 'Elevate' only when RunService:IsStudio() (default policy 'Owner'). No UserIds are hard-coded.",
+      "Every request passes, in order: engine identity, shape, structure guard, live role, action registry, token-bucket rate limit, explicit permission, schema, target hierarchy, Validate, xpcall Execute, audit. Non-admins can only call 6 public actions (Session.Bootstrap, Tickets.Describe/Submit/Mine/View/Reply); any other call raises a HIGH security event. Max 4 calls in flight per player.",
+      "67 actions, including Players.Kick/Ban/Mute/Bring/Goto/GiveTool (tools only from ServerStorage or ReplicatedStorage/Tools), Server.Shutdown/Restart/Lock/KickAll/Announce/AnnounceGlobal/TeleportPlayers (admin-chosen PlaceId), Roles.Assign and Config.Set.",
+      "Storage: DataStores AdminFramework_{Bans,Moderation,Audit,Tickets,Roles,Settings}_v1; a MemoryStore server registry (heartbeat 20 s, TTL 65 s); MessagingService topics for cross-server commands (dedupe 120 s, 30 per minute). Soft shutdown reserves a holding server, then returns players.",
+      "Security: suspicion score decays 3 per minute; incident at 25, restriction at 45, auto-kick at 70, auto-ban off. Anti-exploit samples every 0.5 s (speed tolerance x1.6, teleport 120 studs, flight 6 s). A honeypot remote is included."
+    ],
+    "parts": [
+      "AdminFrameworkPackage/Installer, README",
+      "AdminFrameworkPackage/ReplicatedStorage/AdminFramework/Shared (Constants, Permissions, Validator, Util, Theme, Types...)",
+      "AdminFrameworkPackage/ServerScriptService/AdminFramework (Bootstrap disabled, Config, API, Actions, Services, Docs)",
+      "AdminFrameworkPackage/StarterPlayerScripts/AdminClient (Core, Controllers, Components, Windows)"
+    ],
+    "install": [
+      {"from": "AdminFrameworkPackage", "to": "ServerScriptService"}
+    ],
+    "needs": [
+      "Your UserId in Config.Owners, or a group rank map.",
+      "A published place, or Studio API access, for DataStore, MemoryStore and MessagingService.",
+      "Optional: ServerStorage/AdminTools for GiveTool; Admin.RegisterPlayerDataProvider to show game data in the inspector."
+    ],
+    "risks": [
+      "No TextService filtering anywhere: announcements (including global ones), private Players.Message, ticket text and replies, and kick reasons reach other users unfiltered. Roblox requires filtering, so it must be added before use.",
+      "Anti-exploit auto-kick at score 70 may hit real players in games with speed boosts, launch pads or teleports unless the game uses the exemption API.",
+      "Config.Set lets Developer/Owner turn off Logging.Persist (audit persistence) at runtime.",
+      "On arrival, soft shutdown trusts TeleportData.PlaceId, which can be spoofed, but it only moves that same player.",
+      "Very heavy for small games; no author or licence; mobile layout not verified.",
+      "Overlap: none; RoMaker has no admin or moderation system."
+    ],
+    "licence": "No licence or author in the pack; the notes file only repeats the README.",
+    "safety": "clean - the offline 'review' flags are its real kick, ban and teleport features. There are no hard-coded admin UserIds, no require(id), no loadstring (it appears only in a comment) and no HTTP calls; HttpService is used only for GenerateGUID. Non-admin clients are refused on the server for every admin action.",
+    "decision": "study-only - the best-engineered pack in this wave and the model for RoMaker's remote handling, but too large and unfiltered to auto-install in generated games; offer it only as an optional add-on after text filtering is added.",
+    "lessons": [
+      "One RemoteFunction gateway with a fixed check order and generic failure messages, so attackers learn nothing from which check failed.",
+      "Per-category token buckets (for example Moderation burst 8, refill 0.75 per second; global 60/18), with 8 strikes in 10 s before a refusal counts as suspicious.",
+      "Cap in-flight RemoteFunction calls at 4 per player so callers can't tie up server threads.",
+      "Use capability strings for permissions, with rank only for hierarchy (who may act on whom); owners immutable; fail closed on DataStore read errors.",
+      "Live server list: MemoryStore sorted map with a 20 s heartbeat and 65 s TTL; MessagingService commands with ids deduplicated for 120 s."
+    ]
+  },
+  "sound-system-v3": {
+    "title": "RBLX Essentials Sound System 3.2.2",
+    "author": "RBLX Essentials (RBLXE)",
+    "category": "audio",
+    "what": "A sound and music pack: 30+ named SFX (Money, Buy, Code_Redeem, Level_Up, Roulette, Break, explosions, swishes) in an SFX SoundGroup, and a 15-track lofi playlist in a Music SoundGroup with a music player HUD (play/mute, volume steps). It runs on the seller's 'Kernel' loader, which their other packs share.",
+    "how": [
+      "Kernel: ServerScriptService/RBLXEssentials/Kernel (the only Script) keeps StarterGui.RBLXEssentials across respawns, picks UI 'pieces' (overrides go in Interface), boots packs through Loader with schema-checked Config and publishes a JSON boot report as an attribute. KernelClient boots the client side.",
+      "SoundSystem server module: assigns each Sound (including later ones) to its group and sets group volumes from config (defaults SFX 0.3, Music 0.2, loudness target -35 dB with per-sound RBLXE_LoudnessDb attributes). SFXEnabled attribute is a live on/off switch. API PlayAt/PlayAtForPlayer goes server-to-client only; demo parts are tagged SoundSystem_Demo.",
+      "Client: MusicSystem starts on a random track and moves to the next one frame after Ended. OneShots allows at most 8 voices (Debris after 8 s), Loops at most 2. VolumeHandlers uses a 9-step ladder from 0.04 to 1.0; MusicPlayerHUD shows controls.",
+      "Migrations from 2.x check source hashes. The 'long line' flag in Migrations/Keep is a table of hashes, not minified code."
+    ],
+    "parts": [
+      "RBLXE_Pack/ReplicatedStorage (RBLXEssentials/Kernel, Packs/SoundSystem)",
+      "RBLXE_Pack/ServerScriptService (Kernel, Packs/SoundSystem), StarterPlayerScripts/KernelClient",
+      "StarterGui/RBLXEssentials (MusicPlayerGUI), SoundService/RBLXEssentials/SoundSystem (SFX, Music groups), Workspace demo parts"
+    ],
+    "install": [
+      {"from": "RBLXE_Pack/ReplicatedStorage", "to": "ReplicatedStorage"},
+      {"from": "RBLXE_Pack/ServerScriptService", "to": "ServerScriptService"},
+      {"from": "RBLXE_Pack/StarterPlayerScripts", "to": "StarterPlayerScripts"},
+      {"from": "RBLXE_Pack/StarterGui", "to": "StarterGui"},
+      {"from": "RBLXE_Pack/SoundService", "to": "SoundService"},
+      {"from": "RBLXE_Pack/Workspace", "to": "Workspace"}
+    ],
+    "needs": [
+      "Its sound ids: CC0-tagged SFX and Roblox library music such as 1840383931, 1846271044, 9044702906. Some sounds uploaded by others may be private in your game.",
+      "The Kernel is shared with other RBLXE packs; on install, the higher kernel version wins."
+    ],
+    "risks": [
+      "A heavy framework (the Kernel is about 4k lines) for what is mostly a sound list; kernel version clashes if mixed with other RBLXE packs.",
+      "Volume settings are not saved (they reset each session).",
+      "Very long comments; a sold product with unknown licence terms.",
+      "Overlap: RoMaker SoundFX already does named SFX, SoundGroups, playlist, ambience and saved mute."
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "clean - HttpService only for JSONEncode/Decode, no client-to-server remotes, and the long line is migration hash data.",
+    "decision": "study-only - RoMaker SoundFX already covers this; adopt its loudness normalisation, voice caps and volume steps.",
+    "lessons": [
+      "Loudness normalisation: measure each sound's loudness (dB), aim the group at -35 dB and set each Volume from that, so no SFX is suddenly too loud.",
+      "Voice caps: at most 8 one-shots and 2 loops, with a Debris 8 s safety cleanup for clones.",
+      "Perceptual 9-step volume ladder {0.04, 0.10, 0.19, 0.30, 0.42, 0.54, 0.68, 0.84, 1.0}, snapping to the nearest step.",
+      "Playlist: random first track; start the next track one frame after Ended (Roblox ignores Play called inside Ended)."
+    ]
+  },
+  "virtualvogue-a": {
+    "title": "VirtualVogue Ragdoll System",
+    "author": "VirtualVogue",
+    "category": "avatar",
+    "what": "Server-side ragdoll for R6 and R15. On death the character falls limp, colliding with the world, for 1.5 s before dying properly. Optionally, pressing R (or gamepad A) makes your own character fall backwards into a ragdoll, and pressing it again stands it up.",
+    "how": [
+      "Server Script RagdollServerScript + ApplyRagdoll: disables the Motor6Ds listed in RagdollData (15 R15 joints, 5 R6 joints) and adds BallSocketConstraints at preset attachment CFrames. Neck: upper angle 45, twist +-70; limbs: upper 70, twist +-45; friction 50.",
+      "Each limb gets an invisible collider part (limb size / 1.7, WeldConstraint) that only starts colliding after 0.1 s.",
+      "Ragdoll state: velocities zeroed, Humanoid PlatformStand on, state Physics, GettingUp and Jumping disabled. Self-ragdoll pushes the torso back with an impulse of 200.",
+      "Unragdoll: removes the constraints, resets Motor6D.Transform, stands the HumanoidRootPart upright facing its flat look direction, then ChangeState GettingUp.",
+      "Death: BreakJointsOnDeath false, RequiresNeck false, Health -1, ragdoll, then after 1.5 s the neck is destroyed and Health set to 0.",
+      "Client RagdollLocalScript (StarterCharacterScripts) fires RemoteEvent RagdollEvent(bool) on the keybind. EditableVariables: RagdollOnDeath 1, RagdollKeybind 1, keys R and ButtonA. API: ragdoll(player, status) / unragdoll(player)."
+    ],
+    "parts": [
+      "ReplicatedStorage/RagdollFolder (EditableVariables, RagdollEvent)",
+      "ServerScriptService/RagdollServerScript (+ApplyRagdoll, RagdollData)",
+      "StarterCharacterScripts/RagdollLocalScript; 'Instructions (Read Me)' script"
+    ],
+    "install": [
+      {"from": "VirtualVogue - Ragdoll System/ReplicatedStorage/RagdollFolder", "to": "ReplicatedStorage"},
+      {"from": "VirtualVogue - Ragdoll System/ServerScriptService/RagdollServerScript", "to": "ServerScriptService"},
+      {"from": "VirtualVogue - Ragdoll System/StarterCharacterScripts/RagdollLocalScript", "to": "StarterCharacterScripts"}
+    ],
+    "needs": [
+      "Nothing external."
+    ],
+    "risks": [
+      "Gamepad ButtonA is also the jump button, so on a controller every jump toggles the ragdoll.",
+      "The remote has no cooldown. It only affects the caller's own character, but spamming rebuilds constraints on the server each time.",
+      "The API takes only a Player (no NPCs); players who joined before the script started are not set up.",
+      "The LocalScript ends in an empty endless loop; the attribute name is misspelled 'RagdllDead'.",
+      "Overlap: RoMaker Combat has knockback but no ragdoll; cash-grab has a weaker ragdoll."
+    ],
+    "licence": "The Read Me thanks the buyer and links a support Discord; RagdollData credits 'Liam DERKINGIMRING112' for the table idea. No terms.",
+    "safety": "clean - the remote only ragdolls the caller's own living character; the Discord link is plain text.",
+    "decision": "rewrite - port it into RoMaker Combat as a ragdoll helper that works on any humanoid model (players and NPCs), with server-only triggers; its joint-limit table is a good reference.",
+    "lessons": [
+      "R15 joint limits: neck upper 45 with twist +-70; shoulders, hips and other limbs upper 70 with twist +-45; MaxFrictionTorque 50, Restitution 0.",
+      "Invisible collider parts (limb size / 1.7) that only collide after 0.1 s stop the ragdoll from exploding when it starts.",
+      "Zero all assembly velocities before switching to physics; a death ragdoll needs BreakJointsOnDeath false and RequiresNeck false, with the kill 1.5 s later.",
+      "Getting up: destroy the constraints, reset Motor6D.Transform, put the HumanoidRootPart upright along its flat look direction, then ChangeState(GettingUp)."
+    ]
+  },
+  "virtualvogue-b": {
+    "title": "VirtualVogue Head Movement System",
+    "author": "VirtualVogue",
+    "category": "avatar",
+    "what": "Characters' heads, and slightly their upper bodies, turn toward where each player's camera is looking, and everyone sees it. Supports R6, R15 and Avatar Joint Upgrade (AnimationConstraint) rigs.",
+    "how": [
+      "Client LocalHeadManager, every 0.05 s: takes the camera's look direction relative to the HumanoidRootPart; pitch = asin(y) clamped to +-40 degrees, yaw = asin(x) clamped to +-65. Sends {pitch, yaw} on UnreliableRemoteEvent TiltToServerEvent.",
+      "Every Heartbeat the client lerps Neck C0 (and the R15 waist with weights pitch 0.15, yaw 0.25) with frame-rate-independent alpha = 1 - (1 - 0.2)^(dt*60). Joints and original C0s are cached in weak tables. Characters beyond 100 studs are skipped and their joints reset.",
+      "Server ServerHeadReplicationManager checks each value is a real number (not NaN or infinity), clamps it, keeps the latest value per player and every 0.1 s sends FireAllClients a table of only the players that changed (threshold 0.002 rad) on UnreliableRemoteEvent ServerTiltEvent.",
+      "PlayerOnly = 1 turns off all networking (you only see your own head move)."
+    ],
+    "parts": [
+      "ReplicatedStorage/HeadFolder (EditableVariables, TiltToServerEvent, ServerTiltEvent)",
+      "ServerScriptService/ServerHeadReplicationManager",
+      "StarterPlayerScripts/LocalHeadManager; 'Instructions (Read Me)' script"
+    ],
+    "install": [
+      {"from": "VirtualVogue - Head Movement System/ReplicatedStorage/HeadFolder", "to": "ReplicatedStorage"},
+      {"from": "VirtualVogue - Head Movement System/ServerScriptService/ServerHeadReplicationManager", "to": "ServerScriptService"},
+      {"from": "VirtualVogue - Head Movement System/StarterPlayerScripts/LocalHeadManager", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "Nothing external."
+    ],
+    "risks": [
+      "The client sends 20 packets a second even when nothing changed (it could send only on change).",
+      "No per-player rate limit on the server; the cost is small because only the latest value is kept.",
+      "It does not pause during emotes, sitting or ragdoll, so the head can twist oddly during those.",
+      "Overlap: RoMaker CharacterAnims sets up movement animations; it has no head look."
+    ],
+    "licence": "The Read Me only gives setup steps and a support Discord link; no terms.",
+    "safety": "clean - inputs are type-checked and clamped on the server, and remotes are unreliable and cosmetic.",
+    "decision": "use-as-is - small, clean and well-built polish for any RoMaker game (or fold it into CharacterAnims later).",
+    "lessons": [
+      "Use UnreliableRemoteEvent for cosmetic streams; reject NaN and infinity and clamp on the server before relaying.",
+      "Broadcast at 10 Hz and only for players that changed by more than 0.002 rad.",
+      "Frame-rate-independent smoothing: alpha = 1 - (1 - k)^(dt*60) with k = 0.2.",
+      "Skip characters beyond 100 studs (resetting their joints), and cache joints in weak tables keyed by character."
+    ]
+  }
+}

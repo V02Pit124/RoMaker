@@ -1,0 +1,56 @@
+[
+ {
+  "name": "Punch",
+  "length": 0.7,
+  "built": "built 5 keyframes",
+  "aim": "aimed",
+  "server": "playing tracks 1",
+  "video": "video/Punch.mp4",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ {
+  "name": "Jump Land",
+  "length": 0.566,
+  "built": "built 18 keyframes",
+  "aim": "aimed",
+  "server": "playing tracks 1",
+  "video": "video/Jump-Land.mp4",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ {
+  "name": "Wave",
+  "length": 2,
+  "built": "built 61 keyframes",
+  "aim": "aimed",
+  "server": "playing tracks 1",
+  "video": "video/Wave.mp4",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ {
+  "name": "Punch Combo",
+  "length": 1.667,
+  "built": "built 51 keyframes",
+  "aim": "aimed",
+  "server": "playing tracks 1",
+  "video": "video/Punch-Combo.mp4",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ {
+  "name": "Walk",
+  "length": 1,
+  "built": "built 31 keyframes",
+  "aim": "aimed",
+  "server": "playing tracks 1",
+  "video": "video/Walk.mp4",
+  "clean": "Baseplate,Terrain,Camera"
+ },
+ {
+  "name": "Sword Combo",
+  "length": 2.134,
+  "built": "built 65 keyframes",
+  "aim": "aimed",
+  "server": "playing tracks 1",
+  "video": "video/Sword-Combo.mp4",
+  "clean": "Baseplate,Terrain,Camera"
+ }
+]

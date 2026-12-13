@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Mesh Flip",
+    "element": ["other"],
+    "skillType": "technique demo (asset pack: mesh-flipbook templates)",
+    "description": "Six blank meshes for the decal mesh-flipbook technique by narchiest: sphere, solid cylinder, two wind rings, a 360° slash ring and a 180° slash arc.",
+    "tags": ["mesh", "mesh flipbook", "template", "slash mesh", "wind ring", "sphere", "technique", "asset pack"],
+    "bestTrick": "Flat slash meshes only 1.2-2 studs tall (180 arc 9.7 x 1.2 x 12.5, 360 ring 21 x 2 x 21) carry a decal flipbook through their UVs, so one mesh serves many 12-24-frame slash animations.",
+    "score": 2,
+    "weak": "Geometry only: no textures, no frames, no settings; Plastic and opaque by default; tutorial is external."
+  },
+  {
+    "name": "Mesh Flipbook",
+    "element": ["dark", "beam"],
+    "skillType": "technique demo (charge then pillar AoE)",
+    "description": "Demo of the decal mesh-flipbook trick (VFX Forge): a 24-frame animated charge sphere grows for 1.3 s, a red Highlight flash and ground ring warn at 0.8 s, then two 16-frame pillar flipbooks and 228-stud/s streaks erupt at 1.3 s.",
+    "tags": ["mesh flipbook", "decal flipbook", "vfx forge", "charge", "pillar", "beam", "pink", "technique", "highlight flash", "shockwave"],
+    "bestTrick": "Decal on a FileMesh swapped through 16-24 frame ids at 12-18 fps, with the pillar collapsing on X/Z by easeInExpo (cubic-bezier 0.95,0.05,0.795,0.035) over 1 s so it holds, then snaps thin.",
+    "score": 4,
+    "weak": "Needs the VFX Forge runtime; 56 decal frame ids to upload; PointLight Brightness 5000; meshes up to 121 studs."
+  },
+  {
+    "name": "Spiral Trail",
+    "element": ["other"],
+    "skillType": "technique demo (buff / rising spiral)",
+    "description": "Six blue trail ribbons orbiting at radius 10 while rising 20 studs/s at one turn per second: a helix made with nested part-emitters and trails (life 0.3, width taper 0.48 to 0).",
+    "tags": ["trail", "spiral", "helix", "buff", "aura", "blue", "technique", "part particles", "level up"],
+    "bestTrick": "Trail on a part welded 10 studs out from a carrier that spins 360 deg/s and rises 20 studs/s; trail life 0.3 s shows a 108-degree arc per strand, so 6 strands never blur together.",
+    "score": 3,
+    "weak": "Depends on a part-particle plugin runtime not in the file; untextured flat ribbons; random (not even) strand phases."
+  },
+  {
+    "name": "Star Mesh",
+    "element": ["star"],
+    "skillType": "technique demo (asset: one mesh)",
+    "description": "One flat Neon star mesh (1 x 0.1 x 1 studs) for 3D sparkle and hit-confirm stars that stay solid from every angle.",
+    "tags": ["star", "mesh", "sparkle", "neon", "hit confirm", "asset", "cartoon"],
+    "bestTrick": "A Neon star mesh only 0.1 studs thick keeps a hard star silhouette edge-on, which a camera-facing star sprite cannot.",
+    "score": 1,
+    "weak": "Only geometry: default grey colour, no animation, no texture; mesh id may need re-upload."
+  },
+  {
+    "name": "Mesh Pack",
+    "element": ["other"],
+    "skillType": "technique demo (asset pack: VFX meshes)",
+    "description": "25 unnamed white Neon VFX meshes (spheres, spiky shells, rings, pillars) at transparency 0.9 - the shared mesh kit reused by Red Cube, Jaxelos Explosion, Pure Love Beam and Clorinde Skill.",
+    "tags": ["mesh", "neon", "shockwave ring", "pillar", "shell", "impact", "asset pack", "library"],
+    "bestTrick": "White Neon shells at Transparency 0.9 tinted by Color give soft glowing 3D shapes; 22 of these 25 ids are the meshes behind Red Cube.",
+    "score": 3,
+    "weak": "All named 'Mesh' so shapes are unknown until opened; 25 hardcoded ids; stacking Neon shells whites out with bloom."
+  },
+  {
+    "name": "Number Pack",
+    "element": ["other"],
+    "skillType": "technique demo (R6 fight cutscene with camera)",
+    "description": "Moon Animator 2 R6 fight cutscene (10.8 s, 60 fps): two fighters, three hits, a 3 s frozen tension shot with a slow push-in, a 2-frame FOV punch to 88 and a 1-frame camera whip; no VFX and no numbers despite the name.",
+    "tags": ["cutscene", "moon animator", "r6", "fight", "camera", "fov punch", "camera shake", "choreography", "animation reference"],
+    "bestTrick": "FOV punch +40 degrees (48.6 to 88) in 2 frames at 60 fps, held 1.2 s, then a hit shake of one 6.3-stud/19-degree frame decaying over 3 frames of 4-9 degrees.",
+    "score": 3,
+    "weak": "Mislabelled (no numbers, no VFX); root motion and IK leg offsets baked in; all 29 exports set Loop = true."
+  },
+  {
+    "name": "Stuff Pack",
+    "element": ["other"],
+    "skillType": "technique demo (R6 fight cutscene with camera)",
+    "description": "Moon Animator 2 R6 fight cutscene export (8.9 s): two fighters and a camera rig with impact-frame freezes, pose snaps hidden on camera cuts, a 4-frame shake and a +22 degree FOV punch on the main hit; no VFX inside despite the name.",
+    "tags": ["cutscene", "moon animator", "r6", "fight", "camera", "fov punch", "camera shake", "impact frame", "animation reference"],
+    "bestTrick": "Main hit at 2.0 s: 4-6 frame body burst plus a 4-frame camera shake of 13, 25, 18, 9 degrees and FOV 39 to 61, then the fighters freeze for 1.5 s and the next pose change is hidden on a camera cut.",
+    "score": 3,
+    "weak": "Mislabelled (no VFX); 56 studs of root motion in the Torso; Loop = true; speeds up to 162 deg/frame only work as cutscene smears."
+  },
+  {
+    "name": "Force and Reactor Presets",
+    "element": ["impact", "wind", "lightning"],
+    "skillType": "technique demo (destruction and knockback presets)",
+    "description": "Preset place for a part-physics plugin: impulse and vortex Force emitters, Reactor targets that shatter into shards or blocks and fade or rebuild, and a blue electric burst whose particles freeze for 0.1 s then rush at 1.7x.",
+    "tags": ["physics", "destruction", "debris", "shards", "knockback", "vortex", "hit-stop", "electric", "presets", "technique"],
+    "bestTrick": "Hit-stop baked into the world: the impulse's Timescale curve runs 1.43x until 0.25 s, drops to 0.01-0.03x from 0.42 to 0.6 s, and is back to 0.93x by 0.83 s, so flying debris freezes on the impact frame.",
+    "score": 3,
+    "weak": "Useless without the plugin runtime; 100-150 unanchored pieces per target (MaxPieces 800) and 150-300 stud ranges would lag a real game."
+  },
+  {
+    "name": "Shape and Value Practice",
+    "element": ["fire", "impact", "beam"],
+    "skillType": "technique demo (projectile to impact, ground AoE)",
+    "description": "VFX practice sheet showing the shape-and-value method: a curved projectile with a wavy-beam body that explodes in blue with orange flecks, and a fire ground eruption with a 3-frame pre-flash and a 32-stud collapsing fire pillar; every layer is a dark copy plus a bright copy.",
+    "tags": ["technique", "shape and value", "explosion", "projectile", "bezier", "fire", "pillar", "impact", "blue", "orange"],
+    "bestTrick": "Every emitter is duplicated: a white copy at Brightness 0 for shape and a coloured copy at Brightness 15-50 for value (e.g. glowing dark rock #ffffff Br 0 + #ff5c1c Br 50), with a pre-flash (EmitCount 20, LE -3, Br 50) 0.05 s before the 1.0 s eruption.",
+    "score": 4,
+    "weak": "Explosion exists 3 times (~70 particles each) and the projectile has 32 wavy beams of 50 segments; Brightness up to 156; needs VFX Forge."
+  },
+  {
+    "name": "Animation Pack",
+    "element": ["other"],
+    "skillType": "technique demo (two-character R6 combat animation, unexported)",
+    "description": "Moon Animator 2 save (not exported) of an R6 fight, 5.3 s at 60 fps: Jim lands a two-hit flurry, an overhead hit and a spinning-kick finisher on Bob, who reacts 1-2 frames after each hit and is knocked 30 studs; no KeyframeSequence, no ids, no scripts.",
+    "tags": ["animation", "r6", "moon animator", "fight", "combat", "two characters", "knockback", "choreography", "unexported"],
+    "bestTrick": "The target reacts 1-2 frames (60 fps) after the attacker's fastest frame on all three exchanges, and its root travels 30 studs, so the hit sells through the victim.",
+    "score": 2,
+    "weak": "Only a baked Moon save (3,156 CFrameValues): nothing playable without Moon Animator 2 or a converter; 1.5 s anticipation; Torso ~94 deg per 30-fps frame."
+  },
+  {
+    "name": "Cool Slash Animation",
+    "element": ["slash"],
+    "skillType": "melee slash (R6 animation reference)",
+    "description": "R6 two-spin sword combo with a sheathe (2.57 s, baked from Moon Animator 2): 24-frame anticipation and coil, a 196 degree spin slash in 8 frames, an 8-frame hold, a 234 degree counter-spin in 12 frames and a fast scabbard snap; uses extra Handle motors for sword and scabbard.",
+    "tags": ["animation", "r6", "sword", "slash", "spin", "combo", "sheathe", "moon animator", "melee", "reference"],
+    "bestTrick": "Turn away first (+55 deg in 5 f), coil to -105 deg and hold ~8 f, then unwind 196 deg in 8 frames (Torso peak 43 deg/frame, legs 49-58) with a 4 deg overshoot, while the head counter-turns ~80 deg to keep the target.",
+    "score": 4,
+    "weak": "Linear baked keys; extra Handle motors a normal R6 player lacks; ends tilted (roll -48) not near idle; IK leg offsets up to 1.45 studs."
+  }
+]

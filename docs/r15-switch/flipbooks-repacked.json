@@ -1,0 +1,164 @@
+[
+ {
+  "source": "Blob Outline_5x4.png",
+  "file": "Blob Outline 4x4.png",
+  "layout": "Grid4x4",
+  "frames": 16,
+  "sourceFrames": 16,
+  "ends": 1,
+  "created": true
+ },
+ {
+  "source": "Bubble Pop_5x5.png",
+  "file": "Bubble Pop 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 25,
+  "sourceFrames": 25,
+  "ends": 0.390625,
+  "created": true
+ },
+ {
+  "source": "Crescent Wave_5x5.png",
+  "file": "Crescent Wave 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 18,
+  "sourceFrames": 18,
+  "ends": 0.28125,
+  "created": true
+ },
+ {
+  "source": "Cyan Crescent Slash_3x4.png",
+  "file": "Cyan Crescent Slash 4x4.png",
+  "layout": "Grid4x4",
+  "frames": 12,
+  "sourceFrames": 12,
+  "ends": 0.75,
+  "created": true
+ },
+ {
+  "source": "Fire Crown A_4x8.png",
+  "file": "Fire Crown A 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 28,
+  "sourceFrames": 28,
+  "ends": 0.4375,
+  "created": true
+ },
+ {
+  "source": "Fire Crown B_4x8.png",
+  "file": "Fire Crown B 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 28,
+  "sourceFrames": 28,
+  "ends": 0.4375,
+  "created": true
+ },
+ {
+  "source": "Glitch Fire_6x5.png",
+  "file": "Glitch Fire 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 30,
+  "sourceFrames": 30,
+  "ends": 0.46875,
+  "created": true
+ },
+ {
+  "source": "Ink Dissolve_5x5.png",
+  "file": "Ink Dissolve 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 22,
+  "sourceFrames": 22,
+  "ends": 0.34375,
+  "created": true
+ },
+ {
+  "source": "Ink Flame_5x7.png",
+  "file": "Ink Flame 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 29,
+  "sourceFrames": 29,
+  "ends": 0.453125,
+  "created": true
+ },
+ {
+  "source": "Ink Splat_5x7.png",
+  "file": "Ink Splat 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 34,
+  "sourceFrames": 34,
+  "ends": 0.53125,
+  "created": true
+ },
+ {
+  "source": "Mesh Slash Frames_5x5.png",
+  "file": "Mesh Slash Frames 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 23,
+  "sourceFrames": 23,
+  "ends": 0.359375,
+  "created": true
+ },
+ {
+  "source": "Soft Flame_5x7.png",
+  "file": "Soft Flame 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 34,
+  "sourceFrames": 34,
+  "ends": 0.53125,
+  "created": true
+ },
+ {
+  "source": "Stylized Wind Var1_6x5.png",
+  "file": "Stylized Wind Var1 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 30,
+  "sourceFrames": 30,
+  "ends": 0.46875,
+  "created": true
+ },
+ {
+  "source": "Stylized Wind Var2_6x5.png",
+  "file": "Stylized Wind Var2 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 30,
+  "sourceFrames": 30,
+  "ends": 0.46875,
+  "created": true
+ },
+ {
+  "source": "Stylized Wind Var3_6x5.png",
+  "file": "Stylized Wind Var3 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 30,
+  "sourceFrames": 30,
+  "ends": 0.46875,
+  "created": true
+ },
+ {
+  "source": "Stylized Wind_6x5.png",
+  "file": "Stylized Wind 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 25,
+  "sourceFrames": 25,
+  "ends": 0.390625,
+  "created": true
+ },
+ {
+  "source": "Violet Crescent Slash_6x6.png",
+  "file": "Violet Crescent Slash 8x8.png",
+  "layout": "Grid8x8",
+  "frames": 36,
+  "sourceFrames": 36,
+  "ends": 0.5625,
+  "created": true
+ },
+ {
+  "source": "Water Crescent_3x4.png",
+  "file": "Water Crescent 4x4.png",
+  "layout": "Grid4x4",
+  "frames": 12,
+  "sourceFrames": 12,
+  "ends": 0.75,
+  "created": true
+ }
+]

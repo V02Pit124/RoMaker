@@ -1,0 +1,14 @@
+{
+ "element": "water",
+ "at": "2026-12-05T00:01:40.430Z",
+ "before": "no preview folder",
+ "sent": "Water Skill",
+ "sentTwin": "Water Skill (dark twin)",
+ "built": "kits 2, keyframes 31",
+ "aim": "aimed",
+ "server": "target health after the hit 90 (reset to 100 before each cast), casts at 1796428913.245553",
+ "video": "skill-proof/water-skill.mp4",
+ "strip": "skill-proof/water-skill-strip.png",
+ "mapCheck": "kits in workspace",
+ "clean": "Baseplate,Terrain,Camera,Water Skill,Water Skill (dark twin) | RS: "
+}

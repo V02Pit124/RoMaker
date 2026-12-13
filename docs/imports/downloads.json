@@ -1,0 +1,1199 @@
+{
+ "source": "<downloads>",
+ "added": "2026-12-05",
+ "note": "One line per downloaded pack. kind decides the destination (see scripts/imports/import.mjs). paid packs stay local only. Wave 7 (2026-12-10): 51 new packs; 10 more files were byte-identical to packs already imported.",
+ "items": [
+  {
+   "file": "3D-Game-Menu-UI-Free.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "3d-game-menu",
+   "title": "3D Game Menu"
+  },
+  {
+   "file": "Vehicle-Dealership-GUI-Free.rbxl",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "vehicle-dealership",
+   "title": "Vehicle Dealership"
+  },
+  {
+   "file": "Ui Pack Version 6 By Zxgly.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "zxgly-ui-pack-6",
+   "title": "Zxgly UI Pack v6"
+  },
+  {
+   "file": "UI-Templates.rbxl",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "ui-templates",
+   "title": "UI Templates"
+  },
+  {
+   "file": "YourUiPack!.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "your-ui-pack",
+   "title": "Your UI Pack"
+  },
+  {
+   "file": "ultrauipack.rbxl",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "ultra-ui-pack",
+   "title": "Ultra UI Pack"
+  },
+  {
+   "file": "StudPacks.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "stud-packs",
+   "title": "Stud Packs"
+  },
+  {
+   "file": "YourTradeUI!.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "your-trade-ui",
+   "title": "Your Trade UI"
+  },
+  {
+   "file": "YourUpgradesUI!.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "your-upgrades-ui",
+   "title": "Your Upgrades UI"
+  },
+  {
+   "file": "YourRewardsUI!.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "your-rewards-ui",
+   "title": "Your Rewards UI"
+  },
+  {
+   "file": "CheckUIPack.rbxl",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "check-ui-pack",
+   "title": "Check UI Pack"
+  },
+  {
+   "file": "rebirthgui.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "rebirth-gui",
+   "title": "Rebirth GUI"
+  },
+  {
+   "file": "HealthBarUIV1.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "health-bar",
+   "title": "Health Bar"
+  },
+  {
+   "file": "Spooky_UI.rbxl",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "spooky-ui",
+   "title": "Spooky UI"
+  },
+  {
+   "file": "NotificationsSystem-v3-3-3.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "notifications-v3",
+   "title": "Notifications v3"
+  },
+  {
+   "file": "Notification System V2.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "notifications-v2",
+   "title": "Notifications v2"
+  },
+  {
+   "file": "CodesSystem_V1.0.rbxm",
+   "wave": 1,
+   "kind": "ui-kit",
+   "slug": "codes-system",
+   "title": "Codes System"
+  },
+  {
+   "file": "20Free_WithOutline_Icons.zip",
+   "wave": 1,
+   "kind": "icons",
+   "slug": "outline-icons-20",
+   "title": "Outline Icons 20"
+  },
+  {
+   "file": "FreeNaroIconPack (1).zip",
+   "wave": 1,
+   "kind": "icons",
+   "slug": "naro-icon-pack",
+   "title": "Naro Icon Pack"
+  },
+  {
+   "file": "FREE_Icons (1).zip",
+   "wave": 1,
+   "kind": "icons",
+   "slug": "free-icons-20",
+   "title": "Free Icons 20"
+  },
+  {
+   "file": "CartoonUI_IconPack_Vol1.zip",
+   "wave": 1,
+   "kind": "icons",
+   "slug": "cartoon-ui-icons-1",
+   "title": "Cartoon UI Icons Vol 1"
+  },
+  {
+   "file": "Timer Overlays v1.0.zip",
+   "wave": 1,
+   "kind": "icons",
+   "slug": "timer-overlays",
+   "title": "Timer Overlays"
+  },
+  {
+   "file": "Ultimate RPG Animation Pack R6 - BuiltByBit.zip",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "ultimate-rpg-r6",
+   "title": "Ultimate RPG R6",
+   "paid": true
+  },
+  {
+   "file": "Monster Slayer Animation Pack R6 - BuiltByBit.zip",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "monster-slayer-r6",
+   "title": "Monster Slayer R6",
+   "paid": true
+  },
+  {
+   "file": "Soul Sword Combat Pack - R6.zip",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "soul-sword-r6",
+   "title": "Soul Sword R6"
+  },
+  {
+   "file": "R6 Emote Pack.rbxm",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "r6-emote-pack",
+   "title": "R6 Emote Pack"
+  },
+  {
+   "file": "32+ Emote Animation Pack (R15+R6).rbxm",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "emote-pack-32",
+   "title": "Emote Pack 32"
+  },
+  {
+   "file": "Hammer and Greatsword R15 - BuiltByBit.zip",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "hammer-greatsword-r15",
+   "title": "Hammer and Greatsword R15",
+   "paid": true
+  },
+  {
+   "file": "Boss Fight Starter Pack R15 - BuiltByBit.zip",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "boss-fight-r15",
+   "title": "Boss Fight R15",
+   "paid": true
+  },
+  {
+   "file": "200 DANCE ANIMATION.rbxl",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "dance-200",
+   "title": "200 Dances"
+  },
+  {
+   "file": "Magic Casting Animation Pack R15 - BuiltByBit.zip",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "magic-casting-r15",
+   "title": "Magic Casting R15",
+   "paid": true
+  },
+  {
+   "file": "Anime Energy Combat Animation Pack R15 - BuiltByBit.zip",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "anime-energy-r15",
+   "title": "Anime Energy Combat R15",
+   "paid": true
+  },
+  {
+   "file": "Weapon Locomotion Animation Pack - R15.zip",
+   "wave": 2,
+   "kind": "animations",
+   "slug": "weapon-locomotion-r15",
+   "title": "Weapon Locomotion R15"
+  },
+  {
+   "file": "DirectionalWalkRUndem.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "directional-walk",
+   "title": "Directional Walk"
+  },
+  {
+   "file": "FREE R15 Flight System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "flight-r15",
+   "title": "Flight R15"
+  },
+  {
+   "file": "R6 Flight System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "flight-r6",
+   "title": "Flight R6"
+  },
+  {
+   "file": "Sprint System With Stamina Bar.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "sprint-stamina",
+   "title": "Sprint with Stamina"
+  },
+  {
+   "file": "CTRL TO SPRINT.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "ctrl-sprint",
+   "title": "Ctrl to Sprint"
+  },
+  {
+   "file": "FREE R6 Wall Run.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "wall-run-r6",
+   "title": "Wall Run R6"
+  },
+  {
+   "file": "Free Advanced R15 Wall Climb System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "wall-climb-r15",
+   "title": "Wall Climb R15"
+  },
+  {
+   "file": "WallWalkNarutoV1.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "wall-walk",
+   "title": "Wall Walk"
+  },
+  {
+   "file": "FREE Swim System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "swim",
+   "title": "Swim"
+  },
+  {
+   "file": "Glider System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "glider",
+   "title": "Glider"
+  },
+  {
+   "file": "Free_Hoverboard_System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "hoverboard",
+   "title": "Hoverboard"
+  },
+  {
+   "file": "Lxstrzg Zipline System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "zipline",
+   "title": "Zipline"
+  },
+  {
+   "file": "Free Mounting System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "mounting",
+   "title": "Mounting"
+  },
+  {
+   "file": "ApexStudiosMovementSystem.zip",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "apex-movement",
+   "title": "Apex Movement"
+  },
+  {
+   "file": "headmovement-uuhcyj.zip",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "head-movement",
+   "title": "Head Movement"
+  },
+  {
+   "file": "HeadTrack.Rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "head-track",
+   "title": "NPC Head Track"
+  },
+  {
+   "file": "CustomLockOnSystemV2.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "lock-on-v2",
+   "title": "Lock-On v2"
+  },
+  {
+   "file": "LockIn.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "movement",
+   "slug": "lock-in",
+   "title": "Lock In"
+  },
+  {
+   "file": "First-Person Gun System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "fps-guns",
+   "title": "First-Person Guns"
+  },
+  {
+   "file": "OTS_Guns.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "ots-guns",
+   "title": "Over-the-Shoulder Guns"
+  },
+  {
+   "file": "XSFNoLicense.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "xsf-guns",
+   "title": "XSF Guns (no licence)"
+  },
+  {
+   "file": "Free Bow & Arrow System SKATER STUDIOS.zip",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "bow-arrow",
+   "title": "Bow and Arrow"
+  },
+  {
+   "file": "Open Source Spears Skill.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "spears-skill",
+   "title": "Spears Skill"
+  },
+  {
+   "file": "[R15 & R6] Custom Murder Mystery Knife and Revolver System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "murder-mystery",
+   "title": "Murder Mystery Knife and Revolver"
+  },
+  {
+   "file": "BoogieWoogieV1.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "boogie-woogie",
+   "title": "Boogie Woogie Swap"
+  },
+  {
+   "file": "Realistic Flashlight System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "flashlight",
+   "title": "Flashlight"
+  },
+  {
+   "file": "Lantern System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "combat",
+   "slug": "lantern",
+   "title": "Lantern"
+  },
+  {
+   "file": "NPC Dialouge System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "npc-dialogue",
+   "title": "NPC Dialogue"
+  },
+  {
+   "file": "Quest System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "quest-system",
+   "title": "Quest System"
+  },
+  {
+   "file": "Lobby System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "lobby-system",
+   "title": "Lobby System"
+  },
+  {
+   "file": "Region System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "region-system",
+   "title": "Region System"
+  },
+  {
+   "file": "AFK System.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "afk-system",
+   "title": "AFK System"
+  },
+  {
+   "file": "Emote Wheel System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "emote-wheel",
+   "title": "Emote Wheel"
+  },
+  {
+   "file": "spin wheel system by claytonio.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "spin-wheel-claytonio",
+   "title": "Spin Wheel (claytonio)"
+  },
+  {
+   "file": "Spin a Card.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "spin-a-card",
+   "title": "Spin a Card"
+  },
+  {
+   "file": "Server Message System.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "server-message",
+   "title": "Server Message"
+  },
+  {
+   "file": "CustomCursor.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "custom-cursor",
+   "title": "Custom Cursor"
+  },
+  {
+   "file": "Purchase Effect.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "purchase-effect",
+   "title": "Purchase Effect"
+  },
+  {
+   "file": "KeyBoard System.zip",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "keyboard-system",
+   "title": "Keyboard System"
+  },
+  {
+   "file": "Character Customization.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "character-customization",
+   "title": "Character Customization"
+  },
+  {
+   "file": "Cash Grab Game Framework.rbxl",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "cash-grab",
+   "title": "Cash Grab Framework"
+  },
+  {
+   "file": "Vantage Admin Framework.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "vantage-admin",
+   "title": "Vantage Admin"
+  },
+  {
+   "file": "SoundSystem-v3-2-2.rbxm",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "sound-system-v3",
+   "title": "Sound System v3"
+  },
+  {
+   "file": "VirtualVogue Product.zip",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "virtualvogue-a",
+   "title": "VirtualVogue Product A"
+  },
+  {
+   "file": "VirtualVogue Product (1).zip",
+   "wave": 3,
+   "kind": "system",
+   "group": "game",
+   "slug": "virtualvogue-b",
+   "title": "VirtualVogue Product B"
+  },
+  {
+   "file": "Handguns.rbxm",
+   "wave": 4,
+   "kind": "model",
+   "slug": "handguns",
+   "title": "Handguns"
+  },
+  {
+   "file": "Gun meshes.rbxl",
+   "wave": 4,
+   "kind": "model",
+   "slug": "gun-meshes",
+   "title": "Gun Meshes"
+  },
+  {
+   "file": "free katana.rbxm",
+   "wave": 4,
+   "kind": "model",
+   "slug": "free-katana",
+   "title": "Free Katana"
+  },
+  {
+   "file": "Medieval Maces.rbxm",
+   "wave": 4,
+   "kind": "model",
+   "slug": "medieval-maces",
+   "title": "Medieval Maces"
+  },
+  {
+   "file": "LowPolyMegaPack400.rbxl",
+   "wave": 4,
+   "kind": "model",
+   "slug": "low-poly-mega-400",
+   "title": "Low Poly Mega Pack 400"
+  },
+  {
+   "file": "Free Low Poly Assets (1).rbxl",
+   "wave": 4,
+   "kind": "model",
+   "slug": "free-low-poly-assets",
+   "title": "Free Low Poly Assets"
+  },
+  {
+   "file": "Customizable Cartoon Asset Pack (1).rbxl",
+   "wave": 4,
+   "kind": "model",
+   "slug": "customizable-cartoon",
+   "title": "Customizable Cartoon Assets"
+  },
+  {
+   "file": "Voxel Stud Egg Pack (1).rbxl",
+   "wave": 4,
+   "kind": "model",
+   "slug": "voxel-stud-eggs",
+   "title": "Voxel Stud Eggs"
+  },
+  {
+   "file": "NatureAssets.rbxm",
+   "wave": 4,
+   "kind": "model",
+   "slug": "nature-assets",
+   "title": "Nature Assets"
+  },
+  {
+   "file": "SFX.zip",
+   "wave": 4,
+   "kind": "sounds",
+   "slug": "sfx-804",
+   "title": "SFX 804"
+  },
+  {
+   "file": "Music-kc6oib.zip",
+   "wave": 4,
+   "kind": "sounds",
+   "slug": "music-7",
+   "title": "Music 7"
+  },
+  {
+   "file": "ThrowAFoodForAnimals_MapPack.rbxm",
+   "wave": 5,
+   "kind": "map",
+   "slug": "throw-food-animals",
+   "title": "Throw Food for Animals"
+  },
+  {
+   "file": "map sell tds.rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "tds-map",
+   "title": "Tower Defense Map"
+  },
+  {
+   "file": "City Of Japan.rbxlx",
+   "wave": 5,
+   "kind": "map",
+   "slug": "city-of-japan",
+   "title": "City of Japan"
+  },
+  {
+   "file": "The Backrooms Map - bz1studios.com (1).rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "backrooms",
+   "title": "Backrooms"
+  },
+  {
+   "file": "Steal a ... Map (1).rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "steal-a-map",
+   "title": "Steal a ... Map"
+  },
+  {
+   "file": "simulator map.rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "simulator-map",
+   "title": "Simulator Map"
+  },
+  {
+   "file": "Steal a Brainrot Map.rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "steal-a-brainrot",
+   "title": "Steal a Brainrot Map"
+  },
+  {
+   "file": "Punch Simulator.rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "punch-simulator",
+   "title": "Punch Simulator",
+   "fullGame": true
+  },
+  {
+   "file": "Escape Water Keyboard.rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "escape-water-keyboard",
+   "title": "Escape Water Keyboard",
+   "fullGame": true
+  },
+  {
+   "file": "Free Ocean Keyboard V2.rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "ocean-keyboard-v2",
+   "title": "Ocean Keyboard v2",
+   "fullGame": true
+  },
+  {
+   "file": "Type or Die v1.1.zip",
+   "wave": 5,
+   "kind": "map",
+   "slug": "type-or-die",
+   "title": "Type or Die",
+   "fullGame": true
+  },
+  {
+   "file": "Money_sim.rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "money-sim",
+   "title": "Money Simulator",
+   "fullGame": true
+  },
+  {
+   "file": "Merge Your Pets.rbxl",
+   "wave": 5,
+   "kind": "map",
+   "slug": "merge-your-pets",
+   "title": "Merge Your Pets",
+   "fullGame": true
+  },
+  {
+   "file": "Anime-Character-Pack.rbxm",
+   "wave": 6,
+   "kind": "model",
+   "slug": "anime-characters",
+   "title": "Anime Characters"
+  },
+  {
+   "file": "Thunderstorm.rbxl",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "thunderstorm",
+   "title": "Thunderstorm"
+  },
+  {
+   "file": "Fireball.rbxl",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "fireball",
+   "title": "Fireball"
+  },
+  {
+   "file": "Juncturer-Aura.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "juncturer-aura",
+   "title": "Juncturer Aura"
+  },
+  {
+   "file": "Angel-Aura.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "angel-aura",
+   "title": "Angel Aura"
+  },
+  {
+   "file": "Void-Storm-Clouds.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "void-storm-clouds",
+   "title": "Void Storm Clouds"
+  },
+  {
+   "file": "Carnage-VFX.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "carnage-vfx",
+   "title": "Carnage VFX"
+  },
+  {
+   "file": "Zoltraak-Spell-VFX.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "zoltraak-spell",
+   "title": "Zoltraak Spell VFX"
+  },
+  {
+   "file": "Black-Hole-VFX.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "black-hole",
+   "title": "Black Hole VFX"
+  },
+  {
+   "file": "Slashing-Auras.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "slashing-auras",
+   "title": "Slashing Auras"
+  },
+  {
+   "file": "waterfall.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "waterfall",
+   "title": "Waterfall"
+  },
+  {
+   "file": "Magic Portal.rbxm",
+   "wave": 7,
+   "kind": "vfx",
+   "slug": "magic-portal",
+   "title": "Magic Portal"
+  },
+  {
+   "file": "M1-Combat-Animations.rbxm",
+   "wave": 7,
+   "kind": "animations",
+   "slug": "m1-combat-r6",
+   "title": "M1 Combat Animations"
+  },
+  {
+   "file": "Blocky Pet Sim Pack.rbxl",
+   "wave": 7,
+   "kind": "model",
+   "slug": "blocky-pet-sim",
+   "title": "Blocky Pet Sim Pack"
+  },
+  {
+   "file": "ASMR-Props-Pack.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "asmr-props",
+   "title": "ASMR Props Pack"
+  },
+  {
+   "file": "Simple-Vehicle-Pack.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "simple-vehicles",
+   "title": "Simple Vehicle Pack"
+  },
+  {
+   "file": "Multi-Era-Tools-Pack.rbxl",
+   "wave": 7,
+   "kind": "model",
+   "slug": "multi-era-tools",
+   "title": "Multi Era Tools Pack"
+  },
+  {
+   "file": "Axe-Pack.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "axe-pack",
+   "title": "Axe Pack"
+  },
+  {
+   "file": "Animal Pack 3 - 1.05.rbxl",
+   "wave": 7,
+   "kind": "model",
+   "slug": "animal-pack-3",
+   "title": "Animal Pack 3"
+  },
+  {
+   "file": "GymPack.rbxl",
+   "wave": 7,
+   "kind": "model",
+   "slug": "gym-pack",
+   "title": "Gym Pack"
+  },
+  {
+   "file": "BatTools.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "bat-tools",
+   "title": "Bat Tools"
+  },
+  {
+   "file": "PickaxePack_Studs.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "pickaxes-studs-1",
+   "title": "Pickaxe Pack Studs 1"
+  },
+  {
+   "file": "PickaxePack_Studs_2.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "pickaxes-studs-2",
+   "title": "Pickaxe Pack Studs 2"
+  },
+  {
+   "file": "cars.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "cars",
+   "title": "Cars"
+  },
+  {
+   "file": "VehiclePack.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "vehicle-pack",
+   "title": "Vehicle Pack"
+  },
+  {
+   "file": "LuckyBlocks.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "lucky-blocks",
+   "title": "Lucky Blocks"
+  },
+  {
+   "file": "AssetPack.rbxl",
+   "wave": 7,
+   "kind": "model",
+   "slug": "asset-pack",
+   "title": "Asset Pack"
+  },
+  {
+   "file": "Brainrot Pack.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "brainrot-pack",
+   "title": "Brainrot Pack"
+  },
+  {
+   "file": "Fish Pack - 20 Roblox Fish.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "fish-pack-20",
+   "title": "Fish Pack 20"
+  },
+  {
+   "file": "Small Studs Assets v1.1.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "small-studs-assets",
+   "title": "Small Studs Assets"
+  },
+  {
+   "file": "Classic Stud Eggs.rbxm",
+   "wave": 7,
+   "kind": "model",
+   "slug": "classic-stud-eggs",
+   "title": "Classic Stud Eggs"
+  },
+  {
+   "file": "LihFolk_FishPack.zip",
+   "wave": 7,
+   "kind": "model",
+   "slug": "lihfolk-fish",
+   "title": "LihFolk Fish Pack"
+  },
+  {
+   "file": "Forest-Area-Map-Pack.rbxm",
+   "wave": 7,
+   "kind": "map",
+   "slug": "forest-area",
+   "title": "Forest Area Map Pack"
+  },
+  {
+   "file": "Sakura-Map-Pack.rbxm",
+   "wave": 7,
+   "kind": "map",
+   "slug": "sakura-map",
+   "title": "Sakura Map Pack"
+  },
+  {
+   "file": "Volcano-Map-Pack.rbxm",
+   "wave": 7,
+   "kind": "map",
+   "slug": "volcano-map",
+   "title": "Volcano Map Pack"
+  },
+  {
+   "file": "Cutscene-Template.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "cutscene-template",
+   "title": "Cutscene Template",
+   "group": "game"
+  },
+  {
+   "file": "R15-and-R6-Wall-Climbing-System.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "wall-climb-r6-r15",
+   "title": "R15 and R6 Wall Climbing",
+   "group": "movement"
+  },
+  {
+   "file": "Advanced-Movement-System.rbxm",
+   "wave": 7,
+   "kind": "system",
+   "slug": "advanced-movement",
+   "title": "Advanced Movement System",
+   "group": "movement"
+  },
+  {
+   "file": "Kart-System.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "kart-system",
+   "title": "Kart System",
+   "group": "movement"
+  },
+  {
+   "file": "Pirate-Anime-Combat-Kit.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "pirate-combat-kit",
+   "title": "Pirate Anime Combat Kit",
+   "group": "combat"
+  },
+  {
+   "file": "Pirate-Anime-Starter-Pack.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "pirate-starter",
+   "title": "Pirate Anime Starter Pack",
+   "group": "game",
+   "fullGame": true
+  },
+  {
+   "file": "Slime-RPG-Kit.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "slime-rpg",
+   "title": "Slime RPG Kit",
+   "group": "game",
+   "fullGame": true
+  },
+  {
+   "file": "Complete-Fishing-System.rbxm",
+   "wave": 7,
+   "kind": "system",
+   "slug": "fishing-system",
+   "title": "Complete Fishing System",
+   "group": "game"
+  },
+  {
+   "file": "NPC-Dialogue-Quests.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "npc-dialogue-quests",
+   "title": "NPC Dialogue Quests",
+   "group": "game"
+  },
+  {
+   "file": "Admin-Panel.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "admin-panel",
+   "title": "Admin Panel",
+   "group": "game"
+  },
+  {
+   "file": "Treadmill Progression Pack.rbxl",
+   "wave": 7,
+   "kind": "system",
+   "slug": "treadmill-progression",
+   "title": "Treadmill Progression Pack",
+   "group": "game"
+  },
+  {
+   "file": "Zombie Keyboard Escape v6.zip",
+   "wave": 7,
+   "kind": "system",
+   "slug": "zombie-keyboard-escape",
+   "title": "Zombie Keyboard Escape",
+   "group": "game",
+   "fullGame": true
+  },
+  {
+   "file": "UIverse Supercar Shop Kit (1).rbxm",
+   "wave": 7,
+   "kind": "ui-kit",
+   "slug": "supercar-shop",
+   "title": "UIverse Supercar Shop"
+  },
+  {
+   "file": "Studs UI Pack 2 v1.4.rbxl",
+   "wave": 7,
+   "kind": "ui-kit",
+   "slug": "studs-ui-2",
+   "title": "Studs UI Pack 2"
+  },
+  {
+   "file": "UI-Icon-Pack.zip",
+   "wave": 7,
+   "kind": "icons",
+   "slug": "ui-icon-pack",
+   "title": "UI Icon Pack"
+  },
+  {
+   "file": "Text-Effects-Pack.zip",
+   "wave": 7,
+   "kind": "icons",
+   "slug": "text-effects",
+   "title": "Text Effects Pack"
+  },
+  {
+   "file": "Thumbnail-Template-Pack.zip",
+   "wave": 7,
+   "kind": "icons",
+   "slug": "thumbnail-template",
+   "title": "Thumbnail Template Pack"
+  },
+  {
+   "file": "Aura-Pack.rbxm",
+   "wave": 8,
+   "kind": "vfx",
+   "slug": "aura-pack",
+   "title": "Aura Pack"
+  },
+  {
+   "file": "Heathcliff extermination.rbxl",
+   "wave": 8,
+   "kind": "vfx",
+   "slug": "heathcliff-extermination",
+   "title": "Heathcliff Extermination"
+  },
+  {
+   "file": "TheSunEnvAffect.rbxl",
+   "wave": 8,
+   "kind": "vfx",
+   "slug": "sun-env-affect",
+   "title": "The Sun Env Affect"
+  },
+  {
+   "file": "3D-Portal-Pack.rbxm",
+   "wave": 8,
+   "kind": "vfx",
+   "slug": "3d-portal-pack",
+   "title": "3D Portal Pack"
+  },
+  {
+   "file": "Castle-Walls-Pack.rbxm",
+   "wave": 8,
+   "kind": "model",
+   "slug": "castle-walls",
+   "title": "Castle Walls Pack"
+  },
+  {
+   "file": "Heathcliff extermination.rbxl",
+   "wave": 8,
+   "kind": "animations",
+   "slug": "heathcliff-extermination-anims",
+   "title": "Heathcliff Extermination"
+  }
+ ]
+}

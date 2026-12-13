@@ -1,0 +1,11 @@
+# Keep the files as they are on disk (LF), also in worktrees.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.rbxm binary
+*.rbxl binary
+*.wav binary
+*.mp4 binary

@@ -1,0 +1,65 @@
+[
+ {
+  "row": 1,
+  "items": [
+   "Blob Outline_5x4.png (None)",
+   "Bubble Pop_5x5.png (None)",
+   "Crescent Wave_5x5.png (None)",
+   "Cyan Crescent Slash_3x4.png (None)",
+   "Fire Blob_4x4.png (Grid4x4)",
+   "Fire Crown A_4x8.png (None)",
+   "Fire Crown B_4x8.png (None)",
+   "Fire Puff_4x4.png (Grid4x4)",
+   "Glitch Fire_6x5.png (None)"
+  ],
+  "out": "ok",
+  "clean": "clean"
+ },
+ {
+  "row": 2,
+  "items": [
+   "Glitch Ring.png (None)",
+   "Glow Flame Ring.png (None)",
+   "Ink Dissolve_5x5.png (None)",
+   "Ink Flame_5x7.png (None)",
+   "Ink Shockwave Ring_4x4.png (Grid4x4)",
+   "Ink Splat_5x7.png (None)",
+   "Leaf Flame_4x4.png (Grid4x4)",
+   "Lens Streak.png (None)",
+   "Mesh Slash Frames_5x5.png (None)"
+  ],
+  "out": "ok",
+  "clean": "clean"
+ },
+ {
+  "row": 3,
+  "items": [
+   "Prism Burst A.png (None)",
+   "Prism Burst B.png (None)",
+   "Prism Burst C.png (None)",
+   "Rainbow Spikes.png (None)",
+   "Ring Wisps_4x4.png (Grid4x4)",
+   "Smoke Crescent.png (None)",
+   "Soft Flame_5x7.png (None)",
+   "Spikes.png (None)",
+   "Splash Curl_4x4.png (Grid4x4)"
+  ],
+  "out": "ok",
+  "clean": "clean"
+ },
+ {
+  "row": 4,
+  "items": [
+   "Star Burst_4x4.png (Grid4x4)",
+   "Stylized Wind Var1_6x5.png (None)",
+   "Stylized Wind Var2_6x5.png (None)",
+   "Stylized Wind Var3_6x5.png (None)",
+   "Stylized Wind_6x5.png (None)",
+   "Toon Flame_4x4.png (Grid4x4)",
+   "Violet Crescent Slash_6x6.png (None)",
+   "Water Crescent_3x4.png (None)"
+  ],
+  "out": "ok",
+  "clean": "clean"
+ }
+]

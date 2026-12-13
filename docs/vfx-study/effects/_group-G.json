@@ -1,0 +1,482 @@
+[
+  {
+    "name": "Blob Outline",
+    "element": ["impact/explosion", "other"],
+    "skillType": "flipbook texture (5x4, 16 frames)",
+    "description": "Solid white toon blob that pops from a dot, swells, then tears into a 4-point star and shrinks; 16 frames on a 5x4 sheet (1024x819), repacks exactly into a ParticleEmitter 4x4.",
+    "tags": ["flipbook", "toon", "pop", "blob", "impact", "hit", "white", "repack-4x4"],
+    "bestTrick": "Blob-to-star tear in frames 8-11 makes a cartoon hit read as a punch; at 30 fps the whole pop lasts 0.53 s.",
+    "score": 3,
+    "weak": "5x4 on 1024x819 is not playable by a ParticleEmitter until repacked to 4x4 1024x1024."
+  },
+  {
+    "name": "Bubble Pop",
+    "element": ["water", "other"],
+    "skillType": "flipbook texture (5x5, 25 frames)",
+    "description": "Semi-transparent grey bubble film with a thin black-and-white rim that tears into holes and shreds; 25 frames, good for water shield breaks, slime and bubble pops.",
+    "tags": ["flipbook", "bubble", "pop", "water", "slime", "dissolve", "outline", "residue"],
+    "bestTrick": "Half-alpha body (only 0.3 % opaque) with a black rim reads as a liquid film even on bright backgrounds when LightEmission is 0.",
+    "score": 3,
+    "weak": "5x5 grid: needs repack (every 2nd frame to 4x4, or 8x8 at 128 px)."
+  },
+  {
+    "name": "Crescent Wave",
+    "element": ["slash", "wind", "water"],
+    "skillType": "flipbook texture (5x5, 18 frames)",
+    "description": "Grey crescent smear that thins into a clean arc, rotates about 90 degrees and breaks into zig-zag shards; rendered from the VFX Forge 'strange slash project'.",
+    "tags": ["flipbook", "slash", "crescent", "smear", "zigzag", "wind", "water", "trail"],
+    "bestTrick": "Ending a slash by eroding the arc into zig-zag shards (flow-erode) instead of fading gives a stylised break-up in the last 6 of 18 frames.",
+    "score": 3,
+    "weak": "5x5 with 7 empty cells; not ParticleEmitter-ready without a repack."
+  },
+  {
+    "name": "Cyan Crescent Slash",
+    "element": ["slash", "water", "wind"],
+    "skillType": "flipbook texture (3x4, 12 frames, baked colour)",
+    "description": "Painted brush-stroke crescent with a white core and cyan to deep-blue bristle ends that sweeps about 90 degrees and thins out; 12 frames, colour baked in.",
+    "tags": ["flipbook", "slash", "crescent", "cyan", "blue", "brush", "color", "sword"],
+    "bestTrick": "White core with saturated cyan only at the bristle tips (sat 0.40 overall) keeps the slash readable while still coloured; play 12 frames in 0.3-0.4 s.",
+    "score": 4,
+    "weak": "3x4 on 768x1024: repack to a 4x4 1024x1024 sheet before a ParticleEmitter can use it."
+  },
+  {
+    "name": "Fire Blob",
+    "element": ["fire"],
+    "skillType": "flipbook texture (4x4, 10 frames)",
+    "description": "Toon fire burst with a grey gradient fill and crisp white outline that bulges and breaks apart; 10 of 16 cells used, plays directly on a ParticleEmitter.",
+    "tags": ["flipbook", "fire", "toon", "outline", "burst", "4x4", "particle-ready"],
+    "bestTrick": "Grey-to-white gradient inside a white outline gives a two-tone flame from one tint; OneShot Lifetime 1.0 s shows the 10 frames in 0.63 s at 16 fps.",
+    "score": 4,
+    "weak": "6 empty trailing cells: the particle vanishes at 62.5 % of its Lifetime."
+  },
+  {
+    "name": "Fire Crown A",
+    "element": ["fire"],
+    "skillType": "flipbook texture (4x8, 28 frames)",
+    "description": "Soft realistic flames rising inside a circular bowl mask and fading out; 28 frames at 128 px, for fire in a ring, crater or the top of a fire orb.",
+    "tags": ["flipbook", "fire", "flame", "bowl", "ring", "soft", "white", "low-res"],
+    "bestTrick": "Clean circle-arc bottom edge lets the flame sit inside a ring or crater mesh without a visible sprite edge.",
+    "score": 3,
+    "weak": "4x8 on 512x1024 with 128 px cells: low resolution and not ParticleEmitter-ready."
+  },
+  {
+    "name": "Fire Crown B",
+    "element": ["fire"],
+    "skillType": "flipbook texture (4x8, 28 frames)",
+    "description": "Near-duplicate of Fire Crown A (mean alpha difference 1.4/255, only side wisps differ); use it as an alternate frame set to break repetition.",
+    "tags": ["flipbook", "fire", "flame", "bowl", "ring", "variant", "white"],
+    "bestTrick": "Alternate A and B on two emitters so a looping fire ring does not repeat the same wisps.",
+    "score": 2,
+    "weak": "Almost identical to Fire Crown A; same 128 px / 4x8 limits."
+  },
+  {
+    "name": "Fire Puff",
+    "element": ["fire"],
+    "skillType": "flipbook texture (4x4, 13 frames)",
+    "description": "Toon flame puff with grey fill and white outline that spits blobs and thins into one tongue; 13 of 16 frames, ParticleEmitter-ready.",
+    "tags": ["flipbook", "fire", "toon", "puff", "outline", "4x4", "particle-ready", "trail"],
+    "bestTrick": "Emit 3-6 with Rotation +/-30 and Lifetime 0.6-0.8 s for a toon fire hit or fireball trail.",
+    "score": 4,
+    "weak": "3 empty trailing cells end the particle at 81 % of Lifetime."
+  },
+  {
+    "name": "Glitch Fire",
+    "element": ["fire", "dark/shadow", "other"],
+    "skillType": "flipbook texture (6x5, 30-frame loop)",
+    "description": "Looping band of pixel-sorted glitch fire with white and black opaque blocks and ragged tips; 30 full frames for corrupted, void or digital fire.",
+    "tags": ["flipbook", "fire", "glitch", "corrupted", "void", "loop", "dark", "black"],
+    "bestTrick": "Real black opaque blocks (38 % opaque) inside white fire make the 'corrupted' look; keep LightEmission 0 or the black vanishes.",
+    "score": 3,
+    "weak": "6x5 on 1024x853, and frames touch the cell borders (880 edge px), so UV stepping can bleed neighbour frames."
+  },
+  {
+    "name": "Glitch Ring",
+    "element": ["other", "impact/explosion"],
+    "skillType": "single texture",
+    "description": "Ring of horizontal glitch streaks around an empty centre with a soft outer falloff; a glitch shockwave or teleport ring.",
+    "tags": ["ring", "glitch", "shockwave", "digital", "teleport", "white", "single"],
+    "bestTrick": "Size 0 to 15-25 in 0.3-0.5 s with LightEmission 1 gives a digital shockwave from one static texture.",
+    "score": 3,
+    "weak": "Static only; needs size/transparency animation to feel alive."
+  },
+  {
+    "name": "Glow Flame Ring",
+    "element": ["fire", "buff/aura"],
+    "skillType": "single texture",
+    "description": "Bright ring of soft flame wisps spraying outward from an empty centre; fire nova, portal rim, sun corona or charge-up ring.",
+    "tags": ["ring", "fire", "glow", "nova", "portal", "corona", "white", "single"],
+    "bestTrick": "As a nova: Size 2 to 20 in 0.4 s, LightEmission 1, Brightness 2-4; as a charge ring: RotSpeed 30-90 deg/s over 1-2 s.",
+    "score": 4,
+    "weak": "No opaque pixels, so it needs a dark core layer to read on bright skies."
+  },
+  {
+    "name": "Ink Dissolve",
+    "element": ["ink", "dark/shadow"],
+    "skillType": "flipbook texture (5x5, 21 frames)",
+    "description": "White cloud puff with black ink strokes inside that erodes into black-and-white cell shreds; 21 frames, first cell empty.",
+    "tags": ["flipbook", "ink", "smoke", "dissolve", "sumi-e", "black-white", "impact"],
+    "bestTrick": "Mixed white and black opaque ink in one sheet gives a two-tone ink smoke without stacking two emitters.",
+    "score": 4,
+    "weak": "Cell 0 is empty (one-frame late start) and 5x5 needs a repack."
+  },
+  {
+    "name": "Ink Flame",
+    "element": ["ink", "fire", "dark/shadow"],
+    "skillType": "flipbook texture (5x7, 25 frames)",
+    "description": "Small grey ink-brush flame that sprouts, grows jagged and breaks into strands; 25 frames (rows 1-5), meant for an ink element set.",
+    "tags": ["flipbook", "ink", "flame", "fire", "brush", "small", "dark"],
+    "bestTrick": "Strand break-up at the end (frames 20-29) gives an ink flame a brush-stroke finish instead of a fade.",
+    "score": 2,
+    "weak": "Art fills only ~45 % of each 146 px cell (real res ~65 px) and rows 0 and 6 are empty; crop before repacking."
+  },
+  {
+    "name": "Ink Shockwave Ring",
+    "element": ["ink", "impact/explosion", "dark/shadow"],
+    "skillType": "flipbook texture (4x4, 14 frames)",
+    "description": "Toon shockwave ring filled black with a thin light rim that expands and splits into two arcs; ParticleEmitter-ready and shape-matched to Ring Wisps.",
+    "tags": ["flipbook", "ink", "shockwave", "ring", "impact", "dark", "4x4", "particle-ready"],
+    "bestTrick": "Stack it under Ring Wisps (same alpha shape, white fill) about 10 % bigger and 1-2 frames earlier for a two-tone ink ring; Lifetime 0.5-0.6 s.",
+    "score": 5,
+    "weak": "Mostly black (lum 87): with LightEmission 1 most of it disappears."
+  },
+  {
+    "name": "Ink Splat",
+    "element": ["ink", "dark/shadow", "impact/explosion"],
+    "skillType": "flipbook texture (5x7, 32 frames)",
+    "description": "Dark grey ink splat with vein-like edges and holes that grows from strands into a blob and fades; for ink, oil or corruption impacts.",
+    "tags": ["flipbook", "ink", "splat", "impact", "dark", "corruption", "oil"],
+    "bestTrick": "Low-alpha dark body (lum 76) with negative LightEmission becomes a dense ink stain on bright maps.",
+    "score": 3,
+    "weak": "5x7 on 732x1024, first 3 frames almost empty; not ParticleEmitter-ready."
+  },
+  {
+    "name": "Leaf Flame",
+    "element": ["fire", "other"],
+    "skillType": "flipbook texture (4x4, 16 frames)",
+    "description": "Single outlined toon flame or leaf tongue with a diagonal white-to-grey gradient that loses chunks and shrinks; all 16 cells used, ParticleEmitter-ready.",
+    "tags": ["flipbook", "fire", "flame", "leaf", "toon", "aura", "4x4", "particle-ready"],
+    "bestTrick": "Fills all 16 cells, so OneShot shows it for the full Lifetime; aura: Lifetime 0.5-0.8 s, Rate 10-20, Speed 2-5 up.",
+    "score": 4,
+    "weak": "One tongue only; needs many particles for a full flame."
+  },
+  {
+    "name": "Lens Streak",
+    "element": ["star/sparkle", "beam"],
+    "skillType": "single texture",
+    "description": "Hot white point with a long thin anamorphic horizontal streak and soft bow-tie glare; an impact flash, sword glint or beam start.",
+    "tags": ["flare", "streak", "glow", "flash", "glint", "anamorphic", "single"],
+    "bestTrick": "Lifetime 0.08-0.2 s, Size 6 to 12 to 0, LightEmission 1, Brightness 3-10 makes a one-frame impact flash.",
+    "score": 4,
+    "weak": "Pure glow (no opaque pixels): weak on white backgrounds."
+  },
+  {
+    "name": "Mesh Slash Frames",
+    "element": ["slash"],
+    "skillType": "mesh flipbook texture (5x5, 23 frames, 24 fps)",
+    "description": "UV-space texture for the Mesh Flipbook Slash mesh: a white blade with a grey #474747 underside band eaten bottom-up by cellular erosion; 23 frames at 24 fps.",
+    "tags": ["mesh flipbook", "slash", "texture", "erosion", "zvfx", "decal", "blade"],
+    "bestTrick": "A second copy of the shape filled #474747 and wiped 19 % gives the white blade a readable shadow underside at no cost.",
+    "score": 3,
+    "weak": "Only works on the slash mesh's UVs; needs per-frame Decal swaps or UVOffset stepping, not a ParticleEmitter."
+  },
+  {
+    "name": "Prism Burst A",
+    "element": ["star/sparkle", "other"],
+    "skillType": "single texture (baked colour)",
+    "description": "Chromatic radial burst of 8-10 broad rays, each a red-green-blue dispersion streak; a holy, crystal or prism hit flash.",
+    "tags": ["burst", "flare", "chromatic", "rainbow", "flash", "prism", "color", "single"],
+    "bestTrick": "Color white, LightEmission 1, Brightness 3-6 and random Rotation 0-360 with Lifetime 0.1-0.25 s turns it into a prism impact flash.",
+    "score": 3,
+    "weak": "Baked colour is dark (lum 81) and needs a strong Brightness boost."
+  },
+  {
+    "name": "Prism Burst B",
+    "element": ["star/sparkle", "other"],
+    "skillType": "single texture (baked colour)",
+    "description": "Chromatic burst with thinner, longer and more numerous dispersion rays than A; layer it rotated against A for a richer flare.",
+    "tags": ["burst", "flare", "chromatic", "rainbow", "flash", "rays", "color", "single"],
+    "bestTrick": "Most saturated of the set (sat 0.99): layer over Prism Burst A with opposite RotSpeed for a shimmering star flare.",
+    "score": 3,
+    "weak": "Darkest of the set (lum 68); invisible without additive boost."
+  },
+  {
+    "name": "Prism Burst C",
+    "element": ["star/sparkle", "other"],
+    "skillType": "single texture (baked colour)",
+    "description": "Sparse chromatic burst with two big fans and a few thin rays; an asymmetric prism glint.",
+    "tags": ["burst", "flare", "chromatic", "glint", "asymmetric", "color", "single"],
+    "bestTrick": "Asymmetric fans (brightest of the set, lum 112) with random Rotation stop repeated flashes from looking identical.",
+    "score": 3,
+    "weak": "Off-centre art; centre of the particle is mostly empty."
+  },
+  {
+    "name": "Rainbow Spikes",
+    "element": ["star/sparkle", "impact/explosion"],
+    "skillType": "single texture (baked colour)",
+    "description": "Two chromatic spiky star bursts, one with long tails and one with a swooping curved tail; rainbow crit glint or sparkle.",
+    "tags": ["spikes", "impact", "chromatic", "rainbow", "glint", "crit", "color", "single"],
+    "bestTrick": "Same alpha as Spikes (difference 0.00), so you can swap the rainbow and tintable versions without changing timing.",
+    "score": 3,
+    "weak": "Two stars on one sheet, not centred: crop one before using as a centred spark."
+  },
+  {
+    "name": "Ring Wisps",
+    "element": ["impact/explosion", "wind"],
+    "skillType": "flipbook texture (4x4, 14 frames)",
+    "description": "White-filled toon shockwave ring with dark dots that expands and splits into two arcs; the white twin of Ink Shockwave Ring, ParticleEmitter-ready.",
+    "tags": ["flipbook", "ring", "wisps", "shockwave", "toon", "landing", "4x4", "particle-ready"],
+    "bestTrick": "Use as the light layer over Ink Shockwave Ring (identical shape) for a two-tone ring; Lifetime 0.5 s, Size 8-20.",
+    "score": 4,
+    "weak": "2 empty trailing cells; flat white needs a dark partner layer on bright maps."
+  },
+  {
+    "name": "Smoke Crescent",
+    "element": ["other", "wind"],
+    "skillType": "single texture",
+    "description": "Fluffy shaded grey smoke cloud in a U/crescent shape in the lower half of the texture; ground dust swept by a slash, dash stop or landing.",
+    "tags": ["smoke", "crescent", "ground", "dust", "dash", "landing", "single"],
+    "bestTrick": "Volumetric shading baked in: Size 4 to 12 over 0.5-0.8 s with Transparency 0.2 to 1 and LightEmission 0 makes instant ground dust.",
+    "score": 3,
+    "weak": "Art sits in the lower half, so the particle pivot is off; best on a Beam or flat Decal."
+  },
+  {
+    "name": "Soft Flame",
+    "element": ["fire"],
+    "skillType": "flipbook texture (5x7, 34 frames)",
+    "description": "Flat grey flame with fine jagged tips that shreds from the top into thin strands; 34 frames for a soft torch flame burning out.",
+    "tags": ["flipbook", "fire", "flame", "soft", "burnout", "torch"],
+    "bestTrick": "First ~10 frames are near-stable, so they can loop as a torch before playing the burn-out tail.",
+    "score": 2,
+    "weak": "5x7 on 732x1024 and the art fills only ~45 % of each cell; crop and repack."
+  },
+  {
+    "name": "Spikes",
+    "element": ["star/sparkle", "impact/explosion"],
+    "skillType": "single texture",
+    "description": "Greyscale twin of Rainbow Spikes: two spiky star bursts with tails, tintable with the emitter Color.",
+    "tags": ["spikes", "impact", "glint", "star", "white", "tintable", "single"],
+    "bestTrick": "Lifetime 0.1-0.2 s, Size 4 to 8, LightEmission 1, tinted to the element colour for a quick hit glint.",
+    "score": 3,
+    "weak": "Two off-centre stars on one sheet."
+  },
+  {
+    "name": "Splash Curl",
+    "element": ["water"],
+    "skillType": "flipbook texture (4x4, 14 frames)",
+    "description": "Toon water splash with grey fill and white outline that rises into a hooked curl and breaks into drops; ParticleEmitter-ready.",
+    "tags": ["flipbook", "splash", "water", "curl", "toon", "outline", "4x4", "particle-ready"],
+    "bestTrick": "Emit 2-4 mirrored (Rotation 0/180) with Lifetime 0.6-0.7 s for a symmetrical toon water hit.",
+    "score": 4,
+    "weak": "2 empty trailing cells; one-sided curl looks repetitive if not mirrored."
+  },
+  {
+    "name": "Star Burst",
+    "element": ["star/sparkle", "impact/explosion"],
+    "skillType": "flipbook texture (4x4, 12 frames)",
+    "description": "4-point toon star flash whose centre burns out into a growing black spiky hole until only the tips remain; ParticleEmitter-ready hit flash.",
+    "tags": ["flipbook", "star", "burst", "impact", "hit", "flash", "toon", "4x4", "particle-ready"],
+    "bestTrick": "Black burn-out hole: LightEmission 0 shows it as ink, LightEmission 1 turns it into a clean hole; keep Lifetime 0.3-0.4 s.",
+    "score": 5,
+    "weak": "4 empty trailing cells (visible 75 % of Lifetime)."
+  },
+  {
+    "name": "Stylized Wind",
+    "element": ["wind"],
+    "skillType": "mesh flipbook texture (6x5, 30 frames, 30 fps)",
+    "description": "UV-space texture for the Stylized Wind ring mesh: a band of white streak noise eaten by Voronoi holes over 30 frames at 30 fps (26 used).",
+    "tags": ["wind", "stylized", "mesh flipbook", "voronoi", "erosion", "ring", "dash"],
+    "bestTrick": "Voronoi-hole erosion on a ring mesh that scales x1.64 and spins over 1 s reads as a wind burst without any particles.",
+    "score": 3,
+    "weak": "Mesh-UV only; frames bleed to the cell edges, and per-frame Decal playback needs 30 uploads."
+  },
+  {
+    "name": "Stylized Wind Var1",
+    "element": ["wind"],
+    "skillType": "mesh flipbook texture (6x5, 30 frames, 30 fps)",
+    "description": "Sparser, darker variant of the stylized wind ring texture (lum 107) with larger round holes; 30 frames at 30 fps.",
+    "tags": ["wind", "stylized", "mesh flipbook", "voronoi", "variant", "ring"],
+    "bestTrick": "Sparse variant layered over a fuller one on a second ring gives the swirl depth.",
+    "score": 3,
+    "weak": "Mesh-UV only; heaviest edge bleed of the set (2765 edge px)."
+  },
+  {
+    "name": "Stylized Wind Var2",
+    "element": ["wind"],
+    "skillType": "mesh flipbook texture (6x5, 30 frames, 30 fps)",
+    "description": "Brighter stylized wind ring texture with dense small holes that erode over 30 frames at 30 fps.",
+    "tags": ["wind", "stylized", "mesh flipbook", "voronoi", "variant", "ring"],
+    "bestTrick": "Mid-density variant: pairs with Var1 so two nested rings never erode in the same pattern.",
+    "score": 3,
+    "weak": "Mesh-UV only; needs the matching wind mesh."
+  },
+  {
+    "name": "Stylized Wind Var3",
+    "element": ["wind"],
+    "skillType": "mesh flipbook texture (6x5, 30 frames, 30 fps)",
+    "description": "Fullest stylized wind ring texture (31 % visible) with soft blurred holes, eroding over 30 frames at 30 fps.",
+    "tags": ["wind", "stylized", "mesh flipbook", "voronoi", "variant", "ring", "dense"],
+    "bestTrick": "Densest band lasts visibly longest (still 10 % coverage at frame 16), good as the main ring of a dash.",
+    "score": 3,
+    "weak": "Mesh-UV only; needs the matching wind mesh."
+  },
+  {
+    "name": "Toon Flame",
+    "element": ["fire"],
+    "skillType": "flipbook texture (4x4, 11 frames)",
+    "description": "Toon flame with a grey-to-white vertical gradient (no outline) whose three tongues split and shrink into one; ParticleEmitter-ready.",
+    "tags": ["flipbook", "fire", "flame", "toon", "aura", "torch", "4x4", "particle-ready"],
+    "bestTrick": "Two emitters of the same sheet, orange in front and a bigger red one behind (ZOffset -1), give a two-colour toon fire; Lifetime 0.6-0.8 s.",
+    "score": 4,
+    "weak": "5 empty trailing cells (visible 69 % of Lifetime)."
+  },
+  {
+    "name": "Violet Crescent Slash",
+    "element": ["slash", "dark/shadow"],
+    "skillType": "flipbook texture (6x6, 35 frames, baked colour)",
+    "description": "Purple-blue glowing crescent slash with white-hot edges, magenta inner streaks and a faint dark smoky arc; 4 wind-up frames, then the sweep and fade.",
+    "tags": ["flipbook", "slash", "crescent", "purple", "void", "arcane", "color", "sword"],
+    "bestTrick": "Built-in 4-frame wind-up wisp before the arc appears gives anticipation inside the texture itself; at 40 fps the peak lands about 0.25-0.4 s in.",
+    "score": 4,
+    "weak": "6x6: repack (drop wind-up and every 2nd frame to 16) before a ParticleEmitter can use it."
+  },
+  {
+    "name": "Water Crescent",
+    "element": ["water", "slash"],
+    "skillType": "flipbook texture (3x4, 12 frames, baked colour)",
+    "description": "Crisp toon water crescent with a white outline around blue and cyan bands and a splashy notched tail that sweeps and thins; 12 frames.",
+    "tags": ["flipbook", "water", "slash", "crescent", "blue", "toon", "outline", "color"],
+    "bestTrick": "Solid white outline around saturated blue bands keeps the slash readable on any background with LightEmission 0; 12 frames in 0.3-0.4 s.",
+    "score": 4,
+    "weak": "3x4 on 768x1024: repack to 4x4 1024x1024 first."
+  },
+  {
+    "name": "Mesh Flipbook Slash",
+    "element": ["slash"],
+    "skillType": "mesh (OBJ, 780 verts / 1344 tris)",
+    "description": "Two-sided 180-degree half-moon blade shell (1 x 2 x 0.89 units, 14x25 grid, pinched at both poles) exported from the ZVFX mesh slash project; UVs run along V for Mesh Slash Frames.",
+    "tags": ["mesh", "slash", "mesh flipbook", "obj", "crescent", "zvfx", "blade"],
+    "bestTrick": "Tapered 180-degree shell (taper 0.35, thickness 0.42) gives a 3D swing arc that a camera-facing sprite cannot; drive it with the 23-frame erosion texture.",
+    "score": 3,
+    "weak": "Only frame 1 of the mesh flipbook was exported, it has no material, and it needs an upload."
+  },
+  {
+    "name": "Stylized Wind Mesh 3",
+    "element": ["wind"],
+    "skillType": "mesh (FBX, 2 x 936 verts / 2 x 1750 tris)",
+    "description": "Flat hollow wind swirl ring about 95 x 95 x 25 cm (inner radius 23 cm) made of two offset 26x36 UV-grid layers; pair with the Stylized Wind sheet.",
+    "tags": ["mesh", "wind", "ring", "swirl", "fbx", "mesh flipbook", "dash"],
+    "bestTrick": "Two layers of the same band offset by up to 8.5 cm give the ring depth and parallax when it spins.",
+    "score": 3,
+    "weak": "Units are centimetres (UnitScaleFactor 100) and Z-up; needs an upload and rescaling in Studio."
+  },
+  {
+    "name": "Stylized Wind Mesh Var1",
+    "element": ["wind"],
+    "skillType": "mesh (FBX, 1872 verts / 3500 tris)",
+    "description": "Wider wind swirl ring variant (about 106 x 106 x 27 cm, radius 25-55 cm), two merged offset layers on a 26x36 UV grid.",
+    "tags": ["mesh", "wind", "ring", "swirl", "fbx", "variant", "mesh flipbook"],
+    "bestTrick": "Grow the part x1.64 over 1 s with a random Y start rotation (+/-360) as in the VFX Forge setup.",
+    "score": 3,
+    "weak": "3500 tris per ring: fine alone, heavy if spammed."
+  },
+  {
+    "name": "Stylized Wind Mesh Var2",
+    "element": ["wind"],
+    "skillType": "mesh (FBX, 1872 verts / 3500 tris)",
+    "description": "Wind swirl ring variant (about 105 x 106 x 27 cm, radius 26-56 cm), two merged offset layers on a 26x36 UV grid.",
+    "tags": ["mesh", "wind", "ring", "swirl", "fbx", "variant", "mesh flipbook"],
+    "bestTrick": "Nest it inside Var1 with opposite spin for a two-ring vortex.",
+    "score": 3,
+    "weak": "Needs upload; the pairing with a specific wind sheet is not recorded."
+  },
+  {
+    "name": "Stylized Wind Mesh Var3",
+    "element": ["wind"],
+    "skillType": "mesh (FBX, 1872 verts / 3500 tris)",
+    "description": "Slightly asymmetric wind swirl ring variant (about 103 x 97 x 28 cm, radius 22-55 cm), two merged offset layers on a 26x36 UV grid.",
+    "tags": ["mesh", "wind", "ring", "swirl", "fbx", "variant", "mesh flipbook"],
+    "bestTrick": "Its asymmetric bounds (103 x 97 cm) make a random-rotated spawn look less mechanical.",
+    "score": 3,
+    "weak": "Needs upload; the pairing with a specific wind sheet is not recorded."
+  },
+  {
+    "name": "VFX Forge Preview Setup",
+    "element": ["wind"],
+    "skillType": "technique demo (VFX Forge mesh-flipbook setup, rbxm)",
+    "description": "Four Start/End part pairs that play the stylized wind meshes: Decal per-frame texture list (30 frames in 1 s), part grows x1.64, fades 0.95 to 1 and starts at a random Y rotation.",
+    "tags": ["vfx forge", "mesh flipbook", "wind", "decal", "setup", "keyframe", "ring"],
+    "bestTrick": "Start part 20x10x20 at Transparency 0.95 to End part 32.8x16.4x32.8 at 1 over 1 s with an ease-out curve (0.215/0.39/0.355) and per-frame Decal textures.",
+    "score": 3,
+    "weak": "Only model 1 has uploaded frame ids; models 2-4 hold placeholder numbers (212, 242, 272...) and all mesh ids are hardcoded."
+  },
+  {
+    "name": "Mesh slash project",
+    "element": ["slash"],
+    "skillType": "technique demo (ZVFX project file)",
+    "description": "ZonitoVisuals project (1024 px, 24 fps, 1 s) that builds the slash mesh (180-degree arc, 25x14 grid) and its erosion texture from two white solids, four wipe-cells, emboss and a #474747 shadow copy.",
+    "tags": ["zvfx", "project", "slash", "mesh flipbook", "wipe-cells", "erosion", "source"],
+    "bestTrick": "Four stacked wipe-cells at different frequencies (6/3/6/6) and angles, with one animated 60 to 90 % after a 0.35 s hold, give a hold-then-crumble slash.",
+    "score": 3,
+    "weak": "Only opens in the ZonitoVisuals tool; the outputs are already in the library."
+  },
+  {
+    "name": "Fire template",
+    "element": ["fire"],
+    "skillType": "technique demo (ZVFX project file)",
+    "description": "ZonitoVisuals 4x4 flipbook template (1024 px, 16 fps, 16 frames) for toon fire: fire-shape tongues, two wave-warps, white-to-black gradient, 6.6 px white outline and bloom.",
+    "tags": ["zvfx", "project", "fire", "toon", "template", "4x4", "outline", "source"],
+    "bestTrick": "Flame recipe: 7 lens tongues, wave-warp height +/-5 at +/-45 deg, gradient white to black, white outline 6.6 px, bloom threshold 0.84 radius 129; sizes grow 11 to 524 over the loop.",
+    "score": 3,
+    "weak": "Only opens in the ZonitoVisuals tool; its twisted cylinder mesh section (twist 810 deg) is unused."
+  },
+  {
+    "name": "2 strange slashes",
+    "element": ["slash"],
+    "skillType": "technique demo (VFX Forge forgelib pack)",
+    "description": "VFX Forge 3.0 share pack with two 24-frame sprite slash projects: crescent mask with animated cut/rotation, noise and UV displace, then flow-erode into zig-zag shards (source of Crescent Wave).",
+    "tags": ["vfx forge", "forgelib", "slash", "crescent", "flow-erode", "noise", "project", "source"],
+    "bestTrick": "Crescent mask (size 60, softness 3) with animated cut offset and rotation, then flow-erode (scale 20, stretch 208, softness 73) breaks the arc into zig-zag shards.",
+    "score": 3,
+    "weak": "Needs the VFX Forge plugin in Studio to open; one of the two projects renders empty in its snapshot."
+  },
+  {
+    "name": "Gun Fight",
+    "element": ["other"],
+    "skillType": "animation source (.blend, R6)",
+    "description": "Blender 4.0 animation scene (7.2 MB) with R6 rigs, a textured gun model, cameras and 17 actions including a punch; an animation source to time gun or melee VFX to.",
+    "tags": ["blender", "animation", "r6", "gun", "camera", "punch", "source"],
+    "bestTrick": "Contains camera parts (CamPart) next to the rigs, so VFX can be timed to the exact camera cut.",
+    "score": 2,
+    "weak": "No VFX inside; only datablock names were read, contents not verified in Blender."
+  },
+  {
+    "name": "Practice 2",
+    "element": ["other"],
+    "skillType": "animation source (.blend, R6)",
+    "description": "Blender 4.0.1 practice file (5.2 MB) with an R6 rig, accessory handles and a character mesh; pose/animation practice.",
+    "tags": ["blender", "animation", "r6", "practice", "character", "source"],
+    "bestTrick": "R6 part names (Head, LeftArm, LeftLeg) match the owner's rig, so poses transfer directly.",
+    "score": 1,
+    "weak": "No VFX inside; only one action; contents not verified in Blender."
+  },
+  {
+    "name": "Practice",
+    "element": ["other"],
+    "skillType": "animation source (.blend, R6)",
+    "description": "Blender 4.0.1 practice file (4.3 MB) with an R6 rig, accessory handles and a camera move (5 actions).",
+    "tags": ["blender", "animation", "r6", "practice", "camera", "source"],
+    "bestTrick": "Animated camera action next to the rig shows how the camera move is authored alongside the body.",
+    "score": 1,
+    "weak": "No VFX inside; contents not verified in Blender."
+  },
+  {
+    "name": "Swing Slash",
+    "element": ["slash", "other"],
+    "skillType": "animation source (.blend, R6)",
+    "description": "Blender 4.0.5 scene (10.6 MB) with an R6 rig, knife and dagger models, CamPart/FovPart camera export and 11 actions; the swing animation a slash VFX is timed to.",
+    "tags": ["blender", "animation", "r6", "slash", "knife", "camera", "fov", "source"],
+    "bestTrick": "FovPart beside CamPart means the FOV punch is animated too, a hit-feel tool to pair with the slash VFX.",
+    "score": 2,
+    "weak": "No VFX inside; contents not verified in Blender."
+  }
+]

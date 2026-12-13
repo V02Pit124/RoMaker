@@ -1,0 +1,283 @@
+{
+ "file": "<romaker>\\library\\vfx\\Open Source Effects\\_projects\\Blender\\Swing Slash.blend",
+ "objects": 44,
+ "meshes": [
+  {
+   "name": "KnifePacks81",
+   "tris": 19519,
+   "verts": 18573,
+   "size": [
+    0.204,
+    1.689,
+    0.686
+   ],
+   "obj": "KnifePacks81.obj",
+   "materials": [
+    "KnifePacks91Mtl.001"
+   ]
+  },
+  {
+   "name": "KnifePacks91",
+   "tris": 16532,
+   "verts": 11501,
+   "size": [
+    0.234,
+    2.419,
+    0.754
+   ],
+   "obj": "KnifePacks91.obj",
+   "materials": [
+    "KnifePacks91Mtl.001"
+   ]
+  },
+  {
+   "name": "KnifePacks101",
+   "tris": 6523,
+   "verts": 11374,
+   "size": [
+    4.996,
+    0.637,
+    0.657
+   ],
+   "obj": "KnifePacks101.obj",
+   "materials": [
+    "KnifePacks111Mtl.001"
+   ]
+  },
+  {
+   "name": "Handle4.002",
+   "tris": 3428,
+   "verts": 5719,
+   "size": [
+    1.326,
+    1.132,
+    0.731
+   ],
+   "obj": "Handle4_002.obj",
+   "materials": [
+    "Handle2Mtl.008"
+   ]
+  },
+  {
+   "name": "Handle1.002",
+   "tris": 2412,
+   "verts": 1922,
+   "size": [
+    1.591,
+    0.68,
+    0.905
+   ],
+   "obj": "Handle1_002.obj",
+   "materials": [
+    "Handle1Mtl.009"
+   ]
+  },
+  {
+   "name": "Handle2.002",
+   "tris": 2127,
+   "verts": 3435,
+   "size": [
+    2.508,
+    2.099,
+    2.007
+   ],
+   "obj": "Handle2_002.obj",
+   "materials": [
+    "Handle2Mtl.008"
+   ]
+  },
+  {
+   "name": "KnifePacks111",
+   "tris": 2016,
+   "verts": 2702,
+   "size": [
+    3.91,
+    0.146,
+    0.434
+   ],
+   "obj": "KnifePacks111.obj",
+   "materials": [
+    "KnifePacks111Mtl.001"
+   ]
+  },
+  {
+   "name": "Handle5.002",
+   "tris": 1932,
+   "verts": 2332,
+   "size": [
+    1.336,
+    1.308,
+    1.406
+   ],
+   "obj": "Handle5_002.obj",
+   "materials": [
+    "Handle2Mtl.008"
+   ]
+  },
+  {
+   "name": "Handle3",
+   "tris": 1702,
+   "verts": 3726,
+   "size": [
+    1.673,
+    1.118,
+    0.571
+   ],
+   "obj": "Handle3.obj",
+   "materials": [
+    "Handle1Mtl"
+   ]
+  },
+  {
+   "name": "Handle4",
+   "tris": 1624,
+   "verts": 1279,
+   "size": [
+    2.044,
+    2.091,
+    1.959
+   ],
+   "obj": "Handle4.obj",
+   "materials": [
+    "Handle1Mtl"
+   ]
+  },
+  {
+   "name": "Handle3.002",
+   "tris": 1198,
+   "verts": 715,
+   "size": [
+    1.435,
+    3.608,
+    3.029
+   ],
+   "obj": "Handle3_002.obj",
+   "materials": [
+    "Handle2Mtl.008"
+   ]
+  },
+  {
+   "name": "Skylocomik6",
+   "tris": 846,
+   "verts": 517,
+   "size": [
+    1.198,
+    1.198,
+    1.202
+   ],
+   "obj": "Skylocomik6.obj",
+   "materials": [
+    "Handle1Mtl"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "name": "Action",
+   "frames": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Action.001",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "ArmatureAction",
+   "frames": [
+    0.0,
+    363.0
+   ]
+  },
+  {
+   "name": "CubeAction",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "EmptyAction.001",
+   "frames": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "LeftLegAction",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Leg.RAction",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Plane.001Action",
+   "frames": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "PlaneAction",
+   "frames": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Skylocomik_Armature",
+   "frames": [
+    0.0,
+    348.0
+   ]
+  },
+  {
+   "name": "User",
+   "frames": [
+    0.0,
+    296.0
+   ]
+  }
+ ],
+ "frame_range": [
+  0,
+  364
+ ],
+ "fps": 60,
+ "materials": [
+  "Cam11Mtl",
+  "Cam12Mtl",
+  "Cam21Mtl",
+  "Handle1Mtl",
+  "Handle1Mtl.009",
+  "Handle2Mtl.008",
+  "Handle4Mtl",
+  "KnifePacks111Mtl.001",
+  "KnifePacks91Mtl.001",
+  "Material"
+ ],
+ "images": [
+  "Cam12_diff.png",
+  "Handle1_diff.png",
+  "Handle1_diff.png.019",
+  "Handle1_diff.png.020",
+  "Handle2_diff.png.002",
+  "Handle2_diff.png.017",
+  "Handle2_diff.png.018",
+  "Handle4_diff.png.001",
+  "KnifePacks111_diff.png.001",
+  "KnifePacks91_diff.png.001",
+  "a.jpg"
+ ]
+}

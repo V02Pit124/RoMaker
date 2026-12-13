@@ -1,0 +1,715 @@
+{
+  "blocky-pet-sim": {
+    "title": "Blocky Pet Sim Pack",
+    "author": null,
+    "category": "pets",
+    "what": "A place file with a whole blocky potion/pet simulator art set, all built from plain Plastic Parts (no meshes): 45 pets in 15 eggs (Normal, Brown, Gold, Cactus, AncientGold, Fossil, Glowshroom, Witch, Spider, Wire, Lantern, Crater, Shark, Coral, Electric), 15 matching eggs, 37 ingredients in 5 biomes (Sand, Swamp, Farm, No Man's Land, Deep Ocean), 4 cauldrons and 4 potions. 3,550 instances, 3,021 Parts, 167 ParticleEmitters, 83 PointLights, 23 tiny VFX scripts.",
+    "how": [
+      "Pets: 15-70 anchored Parts each (median 23), 2-5 studs tall. Typical quadruped: Body 2x1.4x2.6, Head 1.7-1.8x1.5x1.5 on top-front, Eye 0.25x0.35x0.1 black (or coloured with a 0.1-wide pupil), EyeShine 0.1x0.1x0.05 white, Cheek 0.25x0.15x0.05 pink, paws 0.5x0.3x0.5, tail 0.3x0.3x1.",
+      "Faces are made of thin Parts (0.05-0.1 deep) stuck on the head front, not decals.",
+      "Eggs: 7 layers of two crossed slabs (a x b and b x a, 0.55 studs tall each), widths 2.2/1.6 -> 3.4/2.6 -> 3.8/3.0 -> 3.8/3.0 -> 3.6/2.8 -> 3.0/2.2 -> 1.8/1.2, so the egg reads round from every side; ~4 studs tall, then ribs, spines, petals or caps as theme detail.",
+      "MaterialService ships 3 MaterialVariants on Plastic: Studs (ColorMap 10509831729, NormalMap 10509831753, StudsPerTile 1), Universal (10509840768 / 10509840812, StudsPerTile 2) and Inlet (10509827175 / 10509827228). 708 Parts (cauldrons, Sand-biome eggs and ingredients, Farm ingredients) use Studs; pets and potions are plain Plastic.",
+      "Potions: 41 Parts each, a stepped bottle of Glass parts (Transparency 0.85) around a Liquid core with a PointLight and a ParticleEmitter; PotionColor attribute on the Model.",
+      "VFX tagged with attribute VFX=true: SparkleVFX ParticleEmitter on the body, GlowVFX PointLight, one Highlight (GoldGlowVFX), one hum Sound (9125548429, Volume 0.15).",
+      "Scripts (23, 17 distinct): PulseVFX tweens every PointLight's Brightness to 40 % (1 s, Sine, InOut, repeat -1, reverses); FlickerVFX sets Brightness to 55-115 % every 0.05-0.17 s in a while-true loop."
+    ],
+    "parts": [
+      "45 pets: Chick, Bunny, Kitten, Piglet, Fox, Bear, GoldenRetriever, LionCub, CrownedPeacock, CactusGolem, Armadillo, CactusSprite, SandGolem, CrystalCrab, GoldenSphinx, Skeleton TRex/Pterodactyl/Megalodon, Firefly, MiniShroomPeople, NightOwl, BlackCat, Toad, StoneGolem, Tarantula, Silverfish, MercurySlime, Rat, SpringSquirrel, TangleSnake, LanternFox, EmberMoth, FlameMouse, MagmaDragon, MagmaBeetle, Cerberus, Megalodon, GreatWhite, Hammerhead, Clownfish Red/Blue, Crab, ElectricEel, AnglerFish, Jellyfish",
+      "15 eggs placed in their biome folders (3 per biome)",
+      "Ingredients: GoldenSand, Cactus, GoldCoins, AmberCrystal, AncientScroll, HeartOfTheBog, Glowshrooms, FireflyJar, SpiderSilk, Feather, Worm, Acorn, Mushroom, Berries, CrowFeathers, RustedMedal, BucketOfLava, ScrapMetal, DarkEssence, DemonFangs, SeaWeeds, Blue/RedCoral, SharkTooth, SquidInkBottle, FishScales, Bubbles and more",
+      "Cauldrons: Basic (42 Parts), HalloweenBucket (63), Clover (58), Gift (59)",
+      "Potions: Slowness, Slip, Explosive, Freeze (41 Parts each)"
+    ],
+    "needs": [
+      "No uploads: everything is Parts, so it works in any place at once.",
+      "Copy the Studs/Universal/Inlet MaterialVariants into the target place's MaterialService, or the studded Parts render as plain Plastic.",
+      "Group each pet under a PrimaryPart and weld/unanchor it before using it as a following pet."
+    ],
+    "risks": [
+      "Part count: 36,252 tris counted, but 3,021 Parts; a full pet row (45 pets, ~1,200 Parts) is heavy for mobile if all are shown at once.",
+      "FlickerVFX is a server while-true loop per model; with many pets it spams property replication: move it to the client.",
+      "Plain Plastic boxes with no chamfer and no outline: not the look of the owner's stud-animal reference pack, so not a drop-in for romaker-stud-animals."
+    ],
+    "licence": "none found (no licence or readme text in the place)",
+    "safety": "clean - 23 VFX scripts only (TweenService pulse and a random flicker on PointLights); no require(id), loadstring, getfenv, HTTP, remotes, teleports or purchases",
+    "decision": "use-as-is - Part-built pets, eggs, ingredients, cauldrons and potions for a potion or pet simulator; move the flicker to the client and ship the 3 MaterialVariants with them",
+    "best": [
+      "15 crossed-slab eggs: round-looking blocky eggs from only 14 Parts",
+      "4 cauldrons and 4 glass potions with a glowing core: ready crafting-station props",
+      "Pets as proportion reference for romaker-stud-animals (head:body width 0.75-0.9, part-built pixel faces), not as finished stud animals"
+    ],
+    "use": "use Blocky Pet Sim Pack: the eggs and cauldrons for a potion/pet sim, the pets as blocky placeholders",
+    "lessons": [
+      "Blocky pet scale: 2-5 studs tall, 15-70 Parts (median 23); body 2x1.4x2.6, head 1.7x1.5x1.5 sitting on the front top.",
+      "Part-built face: eyes 0.25x0.35x0.1 black, eye shine 0.1x0.1x0.05 white in the upper corner, cheeks 0.25x0.15x0.05 pink, all 0.05-0.1 studs proud of the head.",
+      "Round-looking voxel egg: stack 7 layers of two crossed slabs (a x b plus b x a, 0.55 tall), widths growing 2.2 -> 3.8 then shrinking to 1.8: 14 Parts, ~4 studs tall.",
+      "Roblox stud MaterialVariant: base Plastic, ColorMap rbxassetid://10509831729, NormalMap rbxassetid://10509831753, StudsPerTile 1 (Universal: 10509840768/10509840812, tile 2; Inlet: 10509827175/10509827228, tile 1).",
+      "Tag VFX children with an attribute (VFX=true) so code can mute or strip every effect in one pass.",
+      "Light pulse: tween PointLight.Brightness to 40 % over 1 s, Sine InOut, RepeatCount -1, Reverses true, one tween per light and no loop."
+    ]
+  },
+  "asmr-props": {
+    "title": "ASMR Props Pack",
+    "author": null,
+    "category": "props",
+    "what": "A small ASMR hangout kit: 4 squish balls (Glass, 5-stud spheres), 4 butter blocks (10x2.25x4.5), a self-building keyboard (5x6 = 30 keys of 3x3 studs with random letters) and a self-building bubble-wrap floor (30 bubbles), each reacting to players standing on it with squash, tilt, sound and particles. 47 instances, 10 MeshParts (4 unique meshes), 10 scripts (4 distinct).",
+    "how": [
+      "SquishBall/Butter Script: on Touched by a Humanoid it tweens the part to Size x1.2 (butter x1.12) wide and x0.25 tall, sinks it by 20 % of its height (1 s, Sine Out), then tilts it 6 degrees towards the nearest HumanoidRootPart every Heartbeat (lerp 1 - exp(-10 dt)); release tweens back with Elastic Out over 2 s.",
+      "Keyboard/Bubble Script: clones a template key (3x1.3x3) over the origin part's area (cols = floor(17/3), rows = floor(18/3)) in batches of 40 per frame, writes a random letter A-Z into each key's SurfaceGui, then destroys the origin part.",
+      "Press: key sinks 0.8 studs (keyboard Elastic Out 0.5 s, bubble Cubic Out 0.2 s); bubbles also enable a ParticleEmitter for 0.15 s.",
+      "Sound pool: 8 invisible 0.1-stud emitter Parts with one Sound each (RollOffMaxDistance 60), played round-robin at Pitch 0.8-1.1, so 30 keys share 8 sounds.",
+      "Materials: squish balls Glass at Transparency 0.5, bubbles Foil, keyboard and butter SmoothPlastic; SurfaceGui labels with a black UIStroke (3-5 px)."
+    ],
+    "parts": [
+      "SquishBall x4 (mesh 514528545, blue/pink)",
+      "Butter x4 (mesh 83573042900595, attribute Type=Butter)",
+      "Keyboard: 17x1.3x18 origin + Key template (mesh 8837613273) with 3 key sounds (83673675473754)",
+      "Bubble wrap: 17x1.3x18 origin + Bubble template (mesh 123195242746659) with pop sound 140323850218372 and a particle burst"
+    ],
+    "needs": [
+      "The meshes are on Roblox; 0 of 4 cached in RoMaker yet.",
+      "Check the 5 sound ids (83673675473754, 140323850218372, 116062165012558, 87295773843957, 133222321566847) play in the owner's game: audio uploaded by someone else may be private."
+    ],
+    "risks": [
+      "Touched/TouchEnded fire per body part, so the touch counters drift; a player can leave a ball squashed. Count characters, not limbs.",
+      "Every key and bubble gets its own two Touched connections on the server (60 for the two floors): fine here, heavy if scaled up.",
+      "All tweens run on the server, so the squash looks steppy under lag; a client-side version would be smoother."
+    ],
+    "licence": "none found",
+    "safety": "clean - 10 server scripts that only tween, clone templates and play sounds; no require(id), loadstring, HTTP, remotes, teleports or purchases",
+    "decision": "use-as-is - safe and self-contained for a hangout or ASMR obby; fix the touch counting (track characters) before using it widely",
+    "use": "use ASMR Props Pack: the bubble-wrap floor and keyboard floor in a lobby, the squish balls as stand-on props",
+    "lessons": [
+      "Squash on stand: Size x1.2 wide, x0.25 tall, sink 20 % of height over 1 s Sine Out; release with Elastic Out over 2 s.",
+      "Lean towards the player: 6-degree tilt around (dir.Z, 0, -dir.X), smoothed each Heartbeat with alpha = 1 - exp(-10 * dt) (frame-rate independent).",
+      "Button-floor press: sink 0.8 studs, Elastic Out 0.5 s; bubble pop: Cubic Out 0.2 s plus a 0.15 s particle burst.",
+      "Share sounds: a pool of 8 emitter Parts played round-robin at Pitch 0.8-1.1 beats one Sound per tile.",
+      "Generate tile floors from one template in batches of 40 per frame and delete the origin part afterwards."
+    ]
+  },
+  "simple-vehicles": {
+    "title": "Simple Vehicle Pack",
+    "author": null,
+    "category": "vehicles",
+    "what": "A glTF import of 144 simple low-poly cars: 36 body shapes (hatchbacks, sedans, vans, pickups, buses about 13-27 studs long) in 4 variants each. Everything is one flat Model of 260 loose MeshParts named _gltfNode_0.001 ... _gltfNode_4.003, with no per-car grouping.",
+    "how": [
+      "Each car is one body MeshPart (_gltfNode_0.*, 146 of them) plus 0-3 add-on meshes (_gltfNode_1/2/3/4.*) that make the variants; clustering by bounding boxes gives 144 cars.",
+      "Typical car 5.2-6.5 x 3.3-7 x 9-13.5 studs; buses/trucks 6.4x6.3x19.8 and 5.7x7.1x27.",
+      "All 260 are SmoothPlastic, Color 163,162,165, anchored, CanCollide off; only 16 carry a TextureID (7 image ids), so the rest show grey unless the meshes carry vertex colours (to check in the Modeling preview).",
+      "No wheels as separate parts, no seats, no scripts."
+    ],
+    "parts": [
+      "144 cars = 36 shapes x 4 variants",
+      "Long vehicles: 5.7x7.1x27 (4), 6.4x6.3x19.8 (8)",
+      "Small cars: 5.0x3.9x9.2, 5.5x3.3x8.7"
+    ],
+    "needs": [
+      "Group the loose MeshParts into one Model per car (by overlapping bounds) and name them before anyone can use them.",
+      "Confirm colour in Modeling: if the meshes have no vertex colours every car is grey and needs recolouring.",
+      "0 of 260 meshes cached, so triangles are unknown."
+    ],
+    "risks": [
+      "Flattened import: 260 parts in one Model, all named _gltfNode_*; unusable until grouped.",
+      "Wheels are baked into the body, so these can be decor or traffic props, not drivable chassis."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "study-only - grouping and colour are unknown and Vehicle Pack (named wheels, 104 vehicles) covers driving; keep these as possible parked-car decor after grouping",
+    "use": "use Simple Vehicle Pack: parked-car decor for a city map once each car is grouped and named",
+    "lessons": [
+      "Flattened glTF imports lose item grouping: cluster loose parts by overlapping bounding boxes (0.3-stud pad) to recover items, then name them.",
+      "Car decor scale: 5-6.5 studs wide, 9-13.5 long, 3.3-7 tall; buses and trucks 19-27 long.",
+      "A grey 163,162,165 MeshPart with no TextureID or SurfaceAppearance means the colour lives in the mesh or is lost: check a render before planning a scene around it."
+    ]
+  },
+  "multi-era-tools": {
+    "title": "Multi Era Tools Pack",
+    "author": null,
+    "category": "weapons",
+    "what": "A place with 14 hand weapons and tools from several eras, shown at display size: gladius and long sword, sickle, 2 hammers, golden spear, spear, staff, club, primitive axe, 2 war axes and a pickaxe. 36 MeshParts (35 unique meshes), each with a PBR SurfaceAppearance.",
+    "how": [
+      "Every visible part is a MeshPart with a SurfaceAppearance (color, normal, roughness, metalness maps: 66 image ids for 36 parts); MeshPart Color stays default grey.",
+      "Display size: 10-13.6 studs long (Club 13.6, GoldenSpear 12.7, Spear 11.8, Sword 11.9 blade), about 3x a Roblox tool.",
+      "Multi-part weapons are Models of 3-7 MeshParts named after Blender objects (gladiusop_Cylinder, war axe 1_Cube.001); 4 are single MeshParts (Sickle, Hammer, Club, Pickaxe).",
+      "Parts are unanchored and unwelded, with no Handle, Tool or Grip.",
+      "The place also has a 'Realistic Sky' and an unused 'Concrete' MaterialVariant."
+    ],
+    "parts": [
+      "Sword2 (gladius, 3 parts), Sword (3 parts, 11.9-stud blade)",
+      "Sickle 10.7, Hammer 11.1 (single mesh) and Hammer (3 parts)",
+      "GoldenSpear (7 parts, 12.7), Spear (3 parts), staff (1 part, 13.4)",
+      "Club 13.6, primitive axes (3 parts), Axe1 and Axe2 war axes (3 parts each), Pickaxe 12.1"
+    ],
+    "needs": [
+      "Scale to about 0.3-0.35 (3.5-4.5 studs) for held tools, weld the parts to an invisible Handle and set the Grip.",
+      "No uploads: the meshes and PBR maps are already on Roblox (0 of 35 cached)."
+    ],
+    "risks": [
+      "Unanchored, unwelded parts fall apart when inserted.",
+      "PBR SurfaceAppearance on every part: fine for 1-2 held tools, heavy for a rack of 14 on mobile.",
+      "Realistic PBR look clashes with flat low-poly or stud games."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - era-progression weapons for a 'stone age to gold' tool or combat sim after scaling, welding and adding a Handle",
+    "best": [
+      "GoldenSpear: the top-tier reward",
+      "Primitive axe -> war axe -> gladius: a ready era progression"
+    ],
+    "use": "use Multi Era Tools Pack: era-progression melee tools (primitive axe, war axe, gladius, golden spear) at 0.33 scale",
+    "lessons": [
+      "Display meshes made for screenshots are 10-14 studs long; held Roblox tools are 3.5-4.5, so scale about 0.33 and keep the Handle invisible.",
+      "Era progression reads from silhouette and material: stone/wood -> bronze -> iron -> gold, same tool shape in 4-5 tiers.",
+      "Weld multi-part weapons to the Handle (WeldConstraint) and unanchor them; never ship loose unanchored MeshParts."
+    ]
+  },
+  "axe-pack": {
+    "title": "Axe Pack",
+    "author": null,
+    "category": "weapons",
+    "what": "10 stylised axes and pick-axes as display Models: crystal, ice, 2 demonic, gold, a wooden/leaf one ('QQ'), stone pickaxe, obsidian, metal and a curved one ('a'). 22 MeshParts (22 unique meshes), 8 SurfaceAppearances.",
+    "how": [
+      "Heads are MeshParts with a PBR SurfaceAppearance (3 maps each, 24 image ids); handles and trim use plain materials: Wood, Leather, Marble (ice), Neon (obsidian glow), Metal.",
+      "Each axe is 2-4 MeshParts, about 6-7 studs tall (head ~5.5x6.5x0.7, handle ~0.4x3-6), anchored, with Blender names (Plane.001, Cube.030, Retopo_Cube.052).",
+      "No Tool, Handle, welds or scripts."
+    ],
+    "parts": [
+      "CRYSTALL (crystal head + wood/leather handle)",
+      "ice (Marble ice parts, 4 parts)",
+      "demonic axe x2 (single mesh each, two sizes)",
+      "gold axe, stone pick axe, obsidianaxee (Neon red core), metal (4 parts, Metal + Leather), QQ, a"
+    ],
+    "needs": [
+      "Rename the models (CRYSTALL, QQ, a), weld to a Handle, scale to ~0.6 (4 studs) for tools.",
+      "No uploads; 0 of 22 meshes cached."
+    ],
+    "risks": [
+      "Two identical names ('demonic axe') and meaningless names (QQ, a) break name lookups.",
+      "Mixed style: PBR heads next to flat plastic handles."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - 10 tiered axes for a chopping or mining sim after renaming, welding and scaling",
+    "use": "use Axe Pack: wood -> stone -> metal -> gold -> ice -> crystal -> obsidian -> demonic as the axe tiers",
+    "lessons": [
+      "A tier ladder from one tool shape: change head material and colour (Wood, Stone, Metal, Gold, Marble ice, Neon obsidian) and keep the handle.",
+      "Neon inside a dark mesh (obsidian axe) gives a glow core without a PointLight."
+    ]
+  },
+  "animal-pack-3": {
+    "title": "Animal Pack 3",
+    "author": null,
+    "category": "animals",
+    "what": "A big place with 90 animated low-poly animals in 5 tiers (Base, Gold, Diamond, Ruby, Emerald): farm and pet animals, wild animals, dinosaurs, sea animals and myth creatures. 376,642 instances: 450 skinned MeshParts (97 unique meshes), 10,304 Bones, 990 ParticleEmitters and 319 KeyframeSequences in ServerStorage.RBX_ANIMSAVES.",
+    "how": [
+      "Each animal is a Model with an AnimationController + Animator and one skinned MeshPart (about 23 Bones) with a SurfaceAppearance; textures come from the SurfaceAppearance maps (404 image ids).",
+      "Tiers reuse the same mesh and recolour it with SurfaceAppearance.Color: Gold 255,170,0, Diamond 46,192,255, Ruby 255,64,64, Emerald 85,255,127, plus tier particles (Flare, Rays, Circles, Sparks, Healing Wave) on an Attachment.",
+      "Sizes: Hamster 1.4x2.1x1.2, Cow 2.9x5.2x6.8, Elephant 8.1x7x11.6, Microraptor 16x9.4x13.3 (myth/dino imports are oversized).",
+      "Animations: 157 entries in RBX_ANIMSAVES, clips for 96 rigs, generic per body type (Four_Legs Idle 2.46 s / Walk 0.71 s, BIRD 2.04/0.96 s, bug fly 1.21 s / idle 4.13 s, minotaur, 4legs) plus Bite (34), Atk (17), Swim (7), fly; many folders are copies of the same clip.",
+      "One ServerScriptService script plays each animal's Walk (or Swim) clip by registering the KeyframeSequence with KeyframeSequenceProvider, which only works in Studio."
+    ],
+    "parts": [
+      "Pets/farm: Dog, Cat, Bunny, Hamster, Guinea Pig, Chicken, Cow, Pony, Horse, Goat, Llama, Pigeon, Parrot, Owl, Goldfish, Snail",
+      "Wild: Lion, Tiger, Wolf, Bear, Polar Bear, Gorilla, Elephant, Giraffe, Zebra, Kangaroo, Koala, Capybara, Crocodile, Lizard, Snake, Cobra, Triple Cobra, Frog, Turtle, Seal, Whale, Shark, Swordfish, Jellyfish, Crab, Bat, Ostrich, Bull, Mammoth",
+      "Dinosaurs: T-Rex, Velicoraptor, Triceratops, Stegosaurus, Ankylosaurus, Brachiosaurus, Spinosaurus, Gallimimus, Mosasaurus, Pteranodon, Pterodactyl, Quetzalcoatlus, Microraptor, Dimetrodon, Archaeopteryx and more",
+      "Myth: Pegasus, Unicorn, Wyvern, Classic Dragon, Fire Phoenix, Thunderbird, Griffin, Hydra, Cerberus, Manticore, Minotaur, Sphinx, Qilin, Kitsune, Garuda, Roc, Simurgh, Gargoyle Bat, Mothman, Cockatrice and more",
+      "319 KeyframeSequences (Idle, Walk, Bite, Atk, Swim, fly) for Bone rigs"
+    ],
+    "needs": [
+      "Upload the clips you keep as Animation assets (or play them with RoMaker's own player); RegisterKeyframeSequence does not work in a live game.",
+      "Keep one tier folder as the source and recolour the others at runtime (SurfaceAppearance.Color) instead of shipping 5 copies.",
+      "0 of 97 meshes cached, so triangles are unknown."
+    ],
+    "risks": [
+      "Huge file (376k instances, 311k Pose objects): insert single animals, never the whole place.",
+      "The animator script relies on Studio-only KeyframeSequenceProvider: animals stand still in a published game.",
+      "Bone animations are not R15 clips: RoMaker's .anim.json R15 path cannot use them as they are.",
+      "Smooth low-poly look: not stud style, so not a reference for romaker-stud-animals."
+    ],
+    "licence": "none found",
+    "safety": "clean - one script that loops a Walk/Swim clip per animal through KeyframeSequenceProvider; no require(id), loadstring, HTTP, remotes or teleports",
+    "decision": "use-as-is - 90 animated animals with 5 colour tiers for pet, zoo, catching or tycoon games; take the Base tier, upload the needed clips and drop the Studio-only script",
+    "best": [
+      "Base tier of each animal as the master; Gold/Diamond/Ruby/Emerald by SurfaceAppearance.Color",
+      "Myth set (Pegasus, Phoenix, Griffin, Hydra, Cerberus) for Legendary pets",
+      "Generic Four_Legs/BIRD/bug Idle+Walk clips as creature locomotion references"
+    ],
+    "use": "use Animal Pack 3: Base-tier animals as pets or zoo animals, tier recolours for rarity",
+    "lessons": [
+      "Rarity tiers without new meshes: same mesh + SurfaceAppearance.Color tint (Gold 255,170,0; Diamond 46,192,255; Ruby 255,64,64; Emerald 85,255,127) + a tier particle set.",
+      "Skinned creature rig: one MeshPart, ~23 Bones, AnimationController + Animator (no Humanoid).",
+      "Generic body-type clips cover a whole zoo: Four_Legs Idle 2.46 s / Walk 0.71 s, BIRD 2.04 / 0.96 s, bug fly 1.21 s / idle 4.13 s.",
+      "KeyframeSequenceProvider:RegisterKeyframeSequence is Studio-only: published games need uploaded Animation ids.",
+      "Pet scale in this pack: small pets 1.2-2 studs, farm animals 5-7 studs long, giants 11+ studs."
+    ]
+  },
+  "gym-pack": {
+    "title": "Gym Pack",
+    "author": null,
+    "category": "gym",
+    "what": "A strength-simulator equipment set: 25 dumbbells and 25 treadmills, each in 5 tiers (Base, Gold, Diamond, Ruby, Emerald) = 250 MeshParts from 50 unique meshes, with 125 Beams (belt shine) and 80 ParticleEmitters on the treadmills.",
+    "how": [
+      "Base tier: textured MeshParts (TextureID per item). Gold/Diamond/Ruby/Emerald: the same mesh with a SurfaceAppearance tinted Gold 255,170,0, Diamond 106,223,255, Ruby 255,102,102, Emerald 0,255,127.",
+      "Dumbbells 4.1-11.4 studs long (Wooden/Stone/Iron/Bronze ~4.1x1.4, Golden/Ruby/Diamond 5.0x2-2.8, Dragon 11.4x4x5.2); treadmills about 4-8 wide, 5.3-7.7 tall, 6.7-9.1 long.",
+      "Treadmill belts: two Attachments with a Beam (fading ends, Transparency 1 -> 0 -> 1); themed treadmills add particles (falling leaves, eruption, etc.).",
+      "All anchored, no scripts, no seats or prompts."
+    ],
+    "parts": [
+      "Dumbbells: Wooden, Stone, Iron, Bronze, Steel, Silver, Titanium, Platinum, Golden, Ruby, Sapphire, Emerald, Diamond, Crystal, Obsidian, Magma, Frost, Lightning, Shadow, Toxic, Samurai, Phoenix, Galaxy, Arcade, Dragon",
+      "Treadmills: Basic, Military, Magma, Frost, Toxic, Candy, Steampunk, Desert, Evil, Pirate, Cyberpunk, Jungle, Crystal, Medieval, Ancient, Space, Neon Arcade, Haunted, Coral, Underwater, Mushroom, Samurai, Volcanic Ash, Cloud, Royal",
+      "5 tier copies of each"
+    ],
+    "needs": [
+      "Wire to a training system (RoMaker Power/Train loop): a Tool for dumbbells, a ProximityPrompt + run animation for treadmills.",
+      "Use the Base tier and tint at runtime rather than shipping 250 MeshParts.",
+      "0 of 50 meshes cached."
+    ],
+    "risks": [
+      "Dumbbells are not Tools (no Handle, Grip) and treadmills have no stand point: both need setup.",
+      "Several Base names are Blender leftovers (Cube.204, Cube.173, Cube.142, Cube.138, Cube.268)."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - complete 25-step dumbbell and treadmill progression for a gym/strength simulator",
+    "best": [
+      "Dumbbell ladder Wooden -> Stone -> Iron -> ... -> Dragon (25 steps)",
+      "Treadmills with Beam belts: animated look with zero scripts"
+    ],
+    "use": "use Gym Pack: the 25 dumbbells as the strength-sim weight ladder, treadmills as speed stations",
+    "lessons": [
+      "Fake a treadmill belt with a Beam between two Attachments, Transparency 1 -> 0 -> 0 -> 1 at 0/0.2/0.8/1 (fading ends); scroll it with TextureSpeed for motion.",
+      "25 themed items x 5 tint tiers = 125 shop entries from 25 meshes.",
+      "Dumbbell sizes: starter 4.1x1.4x1.4 studs, mid 5x2-2.8, top tier 7-11 long; treadmill ~4-8 x 5.3 x 6.7."
+    ]
+  },
+  "bat-tools": {
+    "title": "Bat Tools",
+    "author": null,
+    "category": "weapons",
+    "what": "9 ready baseball-bat Tools: Blossom, Lava, Lake, Candy, Frost, Tree, Cactus and Galaxy bats plus the classic Roblox Bat. 22 MeshParts with 18 PBR SurfaceAppearances, 12 themed ParticleEmitters, 21 Welds, no scripts.",
+    "how": [
+      "Each Tool has a MeshPart Handle (~0.53x4.18x0.56 studs) with the extra meshes welded to it (Weld), all unanchored and CanCollide off.",
+      "Effects sit on invisible Parts or Attachments: Glowing Spec, spinning leaf, Fire, Water, Snowflake, smoke, Star particles in the bat's theme colour.",
+      "Galaxy Bat uses Neon (288) black parts; the classic Bat is a 0.4x0.4x4.2 Part with SpecialMesh 54983181.",
+      "No swing script, no animation, no damage."
+    ],
+    "parts": [
+      "BlossomBat (pink leaves), LavaBat (fire), LakeBat (water, smoke), CandyBat (big ball head), FrostBat (snowflakes), TreeBat (3.6-stud leafy head), CactusBat (cone spikes), GalaxyBat (stars, Neon), Bat (classic)"
+    ],
+    "needs": [
+      "RoMaker Combat swing (R15 animation, server hit check) behind the Tool.",
+      "No uploads; 0 of 23 meshes cached."
+    ],
+    "risks": [
+      "None in code (no scripts). TreeBat's 3.6-stud head is large for close combat hitboxes."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - 9 equip-ready bat Tools for a bat/smash simulator; add RoMaker's swing and damage",
+    "use": "use Bat Tools: the 9 bats as the melee weapon ladder (classic -> cactus -> lava -> galaxy)",
+    "lessons": [
+      "Equip-ready tool: MeshPart Handle ~0.55x4.2x0.55, extra meshes welded to the Handle, everything unanchored with CanCollide off.",
+      "Theme a weapon tier with one particle set on an invisible Part or Attachment (fire, water, frost, leaves, stars) instead of new meshes."
+    ]
+  },
+  "pickaxes-studs-1": {
+    "title": "Pickaxe Pack Studs 1",
+    "author": null,
+    "category": "tools",
+    "what": "26 voxel pickaxe Tools built from small stud-textured cubes: Wood, Stone, Gold, Diamond, Ruby, Ice, Magma, Acid, Toxic, Angel, Demon, Cloud, Lunar, Astra, Starry, Candy, Strawberry, Orange, Tree, Rainbow, Shocked, Super, Hacked, Lucky, Yin Yang and Six Seven. 6,178 instances: 497 MeshParts from only 11 meshes, 2,964 Textures, 1,868 Decals, 566 WeldConstraints.",
+    "how": [
+      "Each pickaxe is ~19 voxel cubes (mostly one cube mesh, 122932755844952, used 295 times) welded with WeldConstraints into a Tool with a Handle; about 1x3.2x3.1 studs.",
+      "Stud look: every cube face carries a Texture rbxassetid://126791252031396 (Transparency 0.5, StudsPerTile 0.22-3.1, sized per cube) plus Decal rbxassetid://102463981814462 (Transparency 0.3-0.5): ~10 texture objects per cube.",
+      "Glowing tiers use Neon (288) cubes; Lucky, Toxic and Starry add particles (Pixel Star, Pixelated Smoke Puff) and Starry has a SurfaceAppearance.",
+      "Each Tool has its own inventory icon in Tool.TextureId (26 image ids)."
+    ],
+    "parts": [
+      "26 Tools with Handle + welded voxel model + icon",
+      "Particles on Lucky (4 emitters), Toxic (Pixel Star, Pixelated Smoke Puff)"
+    ],
+    "needs": [
+      "RoMaker mining swing and ore damage behind the Tool.",
+      "No uploads."
+    ],
+    "risks": [
+      "Texture overload: ~190 Texture/Decal objects per pickaxe; a shop wall with all 26 is ~4,800 texture instances. One studded MaterialVariant would do the same job.",
+      "Meme names (Six Seven, Hacked) may not fit every game."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - equip-ready stud pickaxes with icons for a stud mining sim; for shop displays prefer Pickaxe Pack Studs 2 (one mesh each)",
+    "use": "use Pickaxe Pack Studs 1: the held pickaxe Tools (Wood -> Stone -> Gold -> Diamond ...) with their icons",
+    "lessons": [
+      "Voxel tool: ~19 welded cubes on one Handle, 1x3.2x3.1 studs, one shared cube mesh recoloured per cube.",
+      "Stud faces by Texture 126791252031396 (T 0.5) + Decal 102463981814462 (T 0.3-0.5) cost ~10 objects per cube; a Studs MaterialVariant costs 0.",
+      "Ship each Tool with its own TextureId icon so the backpack and shop need no extra art."
+    ]
+  },
+  "pickaxes-studs-2": {
+    "title": "Pickaxe Pack Studs 2",
+    "author": null,
+    "category": "tools",
+    "what": "18 stud-style pickaxes, each a single textured MeshPart, numbered 1-18 as a progression: Wooden, Stone, Iron, Golden, Diamond, Strawberry, Cactus, Lightning, Candy, Rainbow, Crystal, Demon, Hacker, Ufo, Secret, Cool, Galaxy, Celestial. 10 carry a Trail and a ParticleEmitter.",
+    "how": [
+      "One MeshPart per pickaxe with a baked stud texture (TextureID, 18 image ids), 3.8-5.2 wide x 4.1-6.1 tall x 1.1-2.5 deep; anchored, CanCollide off.",
+      "The progression order is in the names ('1: Wooden Pickaxe' ... '18: Celestial Pickaxe').",
+      "Upper tiers get a Trail between two Attachments plus a sparkle ParticleEmitter (image 669133414).",
+      "Not Tools: no Handle or Grip."
+    ],
+    "parts": [
+      "18 pickaxes, 18 unique meshes",
+      "10 Trails + 10 ParticleEmitters on 20 Attachments"
+    ],
+    "needs": [
+      "Make Tools (Handle = the MeshPart, Grip) and scale ~0.75 to match R15 hands.",
+      "0 of 18 meshes cached."
+    ],
+    "risks": [
+      "Names start with the tier number ('1: ...'): strip it for display text.",
+      "Trails only render while moving: they need the swing to show."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - lightest stud pickaxe ladder (1 mesh each, built-in order) for mining-sim shops and rewards",
+    "best": [
+      "Ready 18-step order Wooden -> Celestial",
+      "Galaxy and Celestial with Trail + particles as the end-game pickaxes"
+    ],
+    "use": "use Pickaxe Pack Studs 2: the 18-tier pickaxe progression in the shop, Celestial as the last reward",
+    "lessons": [
+      "Bake stud tools into one textured mesh: 1 MeshPart per item instead of ~19 cubes and ~190 textures.",
+      "Encode the tier in the item name or an attribute ('1:' ... '18:') so the shop sorts without a table.",
+      "Swing trails: a Trail between two Attachments along the head, only on upper tiers to signal value."
+    ]
+  },
+  "cars": {
+    "title": "Cars",
+    "author": null,
+    "category": "vehicles",
+    "what": "19 small low-poly supercars in 5 rarity tiers (Normal, Golden, Diamond, Ruby, Neon) = 95 collectible car Models, about 4x2x9 studs each, with a Handle: items for a car-collecting, merge or case-opening sim. 5,153 instances: 2,340 MeshParts (300 unique meshes), 2,460 Welds, 152 ParticleEmitters.",
+    "how": [
+      "Each car: ~20-25 MeshParts welded to an invisible 1.28-stud cube Handle with ~20 Welds; Plastic with a few Neon light strips; colours from MeshPart.Color.",
+      "Tiers share the meshes and add particles: Golden 'Little Stars', Diamond 'Cubes' + 'Glow', Ruby 'Fire', Neon brighter Neon parts.",
+      "Car names are parodies of real cars (Divviti, Avetedor, Supre, BimmerN2, GTI40, RS3GT, Curvett, Gulf, Jergo, Tribitti, Spali, Agro, Hurik, HurikZ, W2, Zondik, ZondikR, D1, TuboS); mesh names keep the real model (BugattiNoire_*)."
+    ],
+    "parts": [
+      "19 cars x 5 tiers",
+      "Handle Part 1.28x1.28x1.28 (invisible) per car",
+      "Tier particles: Little Stars 13768810492, Cubes 9470888178, Glow 4509687978, Fire 11534281007"
+    ],
+    "needs": [
+      "Not drivable: wheels are welded meshes, no seats. Use as display/collectible items or wrap in a chassis.",
+      "0 of 300 meshes cached."
+    ],
+    "risks": [
+      "Recognisable real supercar designs with parody names: rename and avoid real brand names in UI.",
+      "95 cars x ~25 MeshParts: show only the owned/selected ones."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - collectible car items with 5 rarity tiers for a car-collecting or merge sim; rename away from real brands",
+    "use": "use Cars: the Normal tier as common cars, Golden/Diamond/Ruby/Neon as rarity upgrades",
+    "lessons": [
+      "Collectible vehicle scale: ~4x2x9 studs with an invisible 1.28-stud Handle, so the item can be held, shown on a pad or put in a case.",
+      "Rarity by particles only: Golden stars, Diamond cubes + glow, Ruby fire, Neon glowing strips, all on the same meshes."
+    ]
+  },
+  "vehicle-pack": {
+    "title": "Vehicle Pack",
+    "author": null,
+    "category": "vehicles",
+    "what": "104 low-poly vehicles in 6 groups: 8 boats, 26 countryside cars, 43 city ('Citizen') cars, 10 utility vehicles, 4 planes and 13 spaceships, named after myth and space names (Lesath, Cupid, Tiny, GT8, Talos, Zeus...). 611 instances, 499 MeshParts (495 unique meshes).",
+    "how": [
+      "Cars: one body MeshPart named 'color' plus 4 separate wheel MeshParts named FrontLeftWheel, FrontRightWheel, RearLeftWheel, RearRightWheel (some with _1/_2 for double rear axles); e.g. Tiny 7.8x6.1x11.5 with 2.6-2.8-stud wheels.",
+      "Boats: Body + Propeller (+ Lifesaver); planes: Body + wheel bases + wheels + propellers; spaceships: Body + rockets.",
+      "All Plastic, Color 163,162,165, anchored, CanCollide on; only one TextureID in the pack, so colour must come from mesh vertex colours or be painted (check the Modeling preview).",
+      "No seats, constraints or scripts."
+    ],
+    "parts": [
+      "Boats: Lesath (a 62-stud ship), Hapi, Eurybia, Elpis, Cyrene, Oceanus, Limos, Longshen",
+      "Cars: 26 countryside + 43 citizen, 4 named wheels each",
+      "Utility: Minos, Brigid, Nessus, Limos, Etelvinna, Diotima, Quaoar, Stormfront, Talos, Marsyas (tow trucks among them)",
+      "Planes: Wild-2, Osa-Mayor, Hatysa, Blitzkrieg; Spaceships: Aether, Apollo, Athena, Zeus and 9 more"
+    ],
+    "needs": [
+      "A chassis (RoMaker Kart/vehicle system): seat + HingeConstraints on the 4 named wheels.",
+      "Confirm colours in Modeling; if grey, paint 'color' and wheels.",
+      "0 of 495 meshes cached."
+    ],
+    "risks": [
+      "Possibly colourless (all parts default grey) until checked.",
+      "CanCollide on every wheel and body: set collision groups before welding to a chassis."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - the best driving set here: 69 cars with named separate wheels ready for a chassis, plus boats, planes and spaceships for decor",
+    "best": [
+      "Citizen and Countryside cars: body 'color' + 4 named wheels",
+      "Spaceships for a space-themed lobby"
+    ],
+    "use": "use Vehicle Pack: Citizen cars on RoMaker's vehicle chassis, boats and planes as map decor",
+    "lessons": [
+      "Drivable-ready car mesh: separate body ('color') and 4 wheels named FrontLeft/FrontRight/RearLeft/RearRight so code can find the axles by name.",
+      "Car body ~8x6x11.5 studs with 2.6-2.8-stud wheels matches the R15 character scale."
+    ]
+  },
+  "lucky-blocks": {
+    "title": "Lucky Blocks",
+    "author": null,
+    "category": "props",
+    "what": "8 lucky blocks (Red, Yellow, Blue, Green, each in 2 builds) made from Parts and Unions: a coloured 3.5-stud core, a 4-stud frame and white Union details (the '?' marks). 107 instances: 8 Parts, 32 Unions, 48 Textures, 1 Highlight.",
+    "how": [
+      "Core Part 3.5x3.5x3.5 in a dark tier colour (Red 94,13,26; Yellow 255,192,27; Blue 55,49,115; Green 19,96,0) with a 'Checker Texture' (1372654506, Transparency 0.7, 8.69 studs per tile) on all 6 faces.",
+      "Shell: Union 4x4x4 frame plus an outer Union 4.22x4.1x4.24 in the lighter tier colour; white Unions 3.975x2.479x3.775 and 3.6x3x3.6 (the '?' marks).",
+      "All Plastic with MaterialVariant 'Universal' named on every part, but the variant itself is not in the file."
+    ],
+    "parts": [
+      "Red, Yellow, Blue, Green + Red2, Yellow2, Blue2, Green2"
+    ],
+    "needs": [
+      "Add the 'Universal' MaterialVariant (Blocky Pet Sim Pack has it: ColorMap 10509840768) or the faces stay plain Plastic.",
+      "A RoMaker loot/break script (ProximityPrompt or hit, server-side reward roll)."
+    ],
+    "risks": [
+      "Unions need CSG data from Roblox; they cannot be edited offline.",
+      "library/_licenses/Lucky Blocks holds the licence of an older, unrelated Lucky Block icon pack (Pouletos), not of this model."
+    ],
+    "licence": "none found (the _licenses/Lucky Blocks folder belongs to a different icon pack)",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - 4-colour lucky blocks for a lucky-block or brainrot game, with the Universal variant added",
+    "use": "use Lucky Blocks: Green/Blue/Red/Yellow as common -> legendary lucky blocks",
+    "lessons": [
+      "Lucky block: 3.5-stud core + 4-stud frame, checker Texture 1372654506 at Transparency 0.7 and 8.69 studs/tile, white Union marks over it.",
+      "A model that names a MaterialVariant does not carry it: copy the variant into MaterialService of the target place."
+    ]
+  },
+  "asset-pack": {
+    "title": "Asset Pack",
+    "author": null,
+    "category": "props",
+    "what": "A berry-farm prop place built from Parts: 7 bushes, ~60 berries of 8 kinds (Blackberry, Blueberry, Cranberry, Raspberry, Strawberry, Pink, Purple, Glow) in 2 sizes, loose and on branches, 2 beds, hay, 3 baskets, drinks, a rainbow 'Secret' bush and berry, and 7 rarity gift boxes (Common to Secret). It also holds 4 R6 avatar display dummies. 1,616 instances, 1,140 Parts, 5 scripts.",
+    "how": [
+      "Berries: single Parts 0.8 or 0.487 studs, or small Models with a Branch of 0.05-stud Parts; bushes 1.1-stud-thick crossed slabs (1.1x3.1x6.1).",
+      "Gift boxes: a Bottom and a Hat (lid) of 5 Parts each using the 'Studs' MaterialVariant (2.8x0.4 walls, 2.7x0.356 top), plus Riben (ribbon) Parts; rarity by colour. Parts are unanchored.",
+      "Beds use 'Weld' and 'Inlet' MaterialVariants; MaterialService ships Weld, Universal, Inlet and Studs.",
+      "Rainbow scripts (5): cycle Color3.fromHSV(hue,1,1) over every BasePart of the model, hue step 0.01 every 0.01 s, forever, on the server.",
+      "ShowCase: 4 R6 Humanoid dummies with Shirt, Pants, hair and accessories copied from a real player's avatar."
+    ],
+    "parts": [
+      "Bushes x7 (Bush, Small Bush, BerryBush)",
+      "Berries x8 kinds, 2 sizes",
+      "Bed's x2, Hay, Basket x3, Drink x2 (purple bubbles at Transparency 0.55)",
+      "Gifts: Commen, Uncommen, Rare, Epic, Legendary, Secret (names misspelt)",
+      "Rainbow SecretBush + SecretBerry"
+    ],
+    "needs": [
+      "Delete the 4 avatar dummies and the Baseplate/Terrain before use.",
+      "Anchor or weld the gift box Parts; fix the names (Common, Uncommon).",
+      "Move the rainbow effect to the client (or a single tween) before shipping."
+    ],
+    "risks": [
+      "Rainbow scripts change every part's Color 100 times per 3 s on the server: constant replication traffic for decoration.",
+      "The ShowCase dummies are copies of a real player's avatar and clothing: never ship them.",
+      "Unanchored gift parts fall apart on insert."
+    ],
+    "licence": "none found",
+    "safety": "clean - 5 server colour-cycle loops only; no require(id), loadstring, HTTP, remotes, teleports or purchases",
+    "decision": "use-as-is - berry-farm and rarity-gift props for a farming or 'grow' game, after removing the avatar dummies and moving the rainbow loop to the client",
+    "best": [
+      "Gift boxes Common -> Secret with Studs lids",
+      "Berries in 8 colours and 2 sizes as harvest drops"
+    ],
+    "use": "use Asset Pack: berries and bushes for a berry farm, gift boxes as rarity rewards",
+    "lessons": [
+      "Rarity gift box from 10 Parts: 4 thin walls (2.8x0.4x0.1) + a 2.7x0.356x2.7 top for the lid, same for the bottom, plus 2 ribbon strips; colour = rarity.",
+      "Rainbow cycling belongs on the client: Color3.fromHSV(hue, 1, 1) with hue += 0.01 per step, or a looping tween, never a server loop per part."
+    ]
+  },
+  "brainrot-pack": {
+    "title": "Brainrot Pack",
+    "author": null,
+    "category": "characters",
+    "what": "64 'Italian brainrot' meme characters (Tralalero Tralala, Tung Tung Tung Sahur, Bombardino Crocodilo, Lirili Larila, Cappuccino Assassino, Chimpanzini Bananini, Ballerina Cappuccina and more) as rigged, textured models with Idle and Walk animations. 122,580 instances: 64 skinned MeshParts, 1,010 Bones, 128 KeyframeSequences.",
+    "how": [
+      "Each character: Model with an AnimationController + Animator, one skinned MeshPart (named B01-B64) with a PBR SurfaceAppearance (3 maps), ~16 Bones, an InitialPoses folder of CFrameValues and AnimSaves with Idle and Walk.",
+      "All 64 share one rig layout and the same two clips: Idle 2.125 s (52 keyframes) and Walk 0.958 s (24 keyframes), both looped.",
+      "Sizes 3-10 studs (e.g. 6.5x6x9.2, 9.5x2.7x7.5).",
+      "No scripts."
+    ],
+    "parts": [
+      "64 characters, 64 unique meshes, 194 image ids",
+      "128 KeyframeSequences = 64 copies of 1 Idle + 1 Walk"
+    ],
+    "needs": [
+      "Upload one Idle and one Walk clip for the shared rig (not 128).",
+      "0 of 64 meshes cached."
+    ],
+    "risks": [
+      "Meme characters: some brainrot names and designs are claimed by their creators; check before selling them as products.",
+      "Shared generic clips: every character moves the same way.",
+      "Not a duplicate of library/models/Brainrots (0 of its 552 meshes are shared)."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - 64 animated brainrots for a 'steal/collect a brainrot' style game; extract the shared Idle and Walk once",
+    "use": "use Brainrot Pack: brainrots on conveyor/base pads, playing the shared Idle and Walk",
+    "lessons": [
+      "One rig template for a whole roster: 64 characters, ~16 Bones each, the same Idle (2.125 s) and Walk (0.958 s) clips, so animating a new character costs nothing.",
+      "Count AnimSaves before importing: 128 KeyframeSequences here are only 2 distinct clips."
+    ]
+  },
+  "fish-pack-20": {
+    "title": "Fish Pack 20",
+    "author": null,
+    "category": "fish",
+    "what": "20 sea creatures as 3D-Importer models: great white, hammerhead, whale shark, megalodon, clownfish, blue tang, pufferfish, seahorse, anglerfish, blobfish, jellyfish, octopus, orca, dolphin, manta ray, swordfish, goldfish, axolotl, piranha, koi. 185 MeshParts (all unique), split by colour region (body, belly, fin, mouth, gum, tooth, pupil, shine, gill...).",
+    "how": [
+      "Each fish is 5-11 MeshParts named <fish>_<region>, so every colour zone is its own mesh.",
+      "All 185 parts are Plastic with the default 163,162,165 and no TextureID or SurfaceAppearance (one image id in the pack): the import lost the colours, so every fish shows grey until painted per region.",
+      "Huge scale: goldfish 12.7, megalodon 57.4, manta 50 studs long. Parts unanchored and unwelded (RBX_ReimportId attribute on each Model).",
+      "No rig, bones or animations."
+    ],
+    "parts": [
+      "20 fish models (fish_01_great_white ... fish_20_koi)"
+    ],
+    "needs": [
+      "Repaint every region part, scale down 0.1-0.3, weld and anchor; or skip in favour of LihFolk Fish Pack.",
+      "0 of 185 meshes cached."
+    ],
+    "risks": [
+      "Grey, unanchored, unwelded, oversized: unusable as inserted.",
+      "Same species as LihFolk Fish Pack, which has textures, rigs, animations and a licence."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "study-only - colours are lost and LihFolk Fish Pack covers the same fish better; keep for the region-split idea (recolourable fish) if a flat-colour style is wanted",
+    "use": "use Fish Pack 20: only as recolourable flat-colour fish after painting each region part",
+    "lessons": [
+      "Split a model into one mesh per colour region (body, belly, fin, eye, shine) and it can be recoloured in Studio with MeshPart.Color, no texture needed.",
+      "3D-Importer models arrive at Blender scale (here 12-57 studs) and unanchored: scale and weld on import."
+    ]
+  },
+  "small-studs-assets": {
+    "title": "Small Studs Assets",
+    "author": null,
+    "category": "props",
+    "what": "A small stud-style map kit (v1.1) of 32 Part-built props: 3 gift boxes, 3 trees, rocks, small rocks, a log, grass, bushes, flowers, a path, a barrier, 2 boards, a basic crate and lobby stands (Shop and Index with BillboardGui signs, 2 Show podiums). 472 instances, 334 Parts, 1 MeshPart, 43 Textures.",
+    "how": [
+      "Trees from crossed boxes: canopy pairs 10x4.5x10 and 4.275x3x10 rotated 90 degrees, trunk 1-2 studs wide; Tree1 is 12 Parts and 17.6 studs tall.",
+      "Rocks carry Texture 151807674 (Transparency 0.7, 8 studs per tile); gifts and the Shop use the 'Studs' MaterialVariant (not shipped in the file).",
+      "Gift box: 3.5x1.25x1.1 lid strips and 0.275x0.64x0.73 bow pieces, 20 Parts, 4.3 studs tall.",
+      "Shop/Index signs: BillboardGui (8x3 scale) with an image label, a Home icon and 'Shop'/'Index' text; Highlight outlines on 2 props.",
+      "Flowers and part of the Index use SmoothPlastic, the rest Plastic; all anchored, no scripts."
+    ],
+    "parts": [
+      "Gifts x3, Trees Tree1-3, Rocks x3, Small_Rocks x2, Log, Grass, Bushs x2, Flowers x5, Path, Barrier, Board x2",
+      "Miscs: Shop (50 Parts, 22.5 studs tall), Index, Show1, Show2, Basic Crate (mesh 80148770799060)"
+    ],
+    "needs": [
+      "Add the 'Studs' MaterialVariant to the place (from Blocky Pet Sim Pack) so gifts and the shop show studs.",
+      "Replace the sign images with the owner's own (76748339798348, 85981429448361)."
+    ],
+    "risks": [
+      "Some Model names are generic ('Model' inside every prop).",
+      "Sign images belong to the author's upload and may be moderated or private later."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - stud-style lobby and nature props (Shop/Index stands, trees, rocks, gifts) that match the stud pet and egg packs",
+    "best": [
+      "Shop and Index stands with BillboardGui signs: ready lobby landmarks",
+      "Crossed-box trees: round canopies from 12 Parts"
+    ],
+    "use": "use Small Studs Assets: the Shop/Index stands and trees for a stud-style pet-sim lobby",
+    "lessons": [
+      "Blocky round canopy: two crossed slabs (10x4.5x10 and 4.275x3x10) per layer, stacked and shrinking upwards; a 17-stud tree in 12 Parts.",
+      "Lobby stand sign: BillboardGui sized in studs (8x3 scale) with icon + label, so it reads at any distance."
+    ]
+  },
+  "classic-stud-eggs": {
+    "title": "Classic Stud Eggs",
+    "author": null,
+    "category": "eggs",
+    "what": "A showroom of 74 stud/voxel-style pet eggs (Basic, Rare, SuperRare, Epic, Ultra, Hyper, Prismatic, Void, Demon, BoneDragon, MagicRabbit, CowboyCow, NinjaDog, FennecFox, Dumbo, LittleMonster, Corn, Bowser and ~45 dinosaur-themed eggs such as Tyrannosaurus, Spinosaurus, Velociraptor, Mosasaurus) plus 28 decorated display copies, a 3D 'CLASSIC STUD EGGS' title and a 284x516 floor. 1,939 instances: 458 MeshParts (246 unique), 621 Parts, 45 Motor6Ds.",
+    "how": [
+      "Basic egg = 5 stacked square MeshPart slabs E1D/E2D/E3/E2U/E1U: widths 4:5:6:5:4 units, outer slabs 1 unit tall, the middle 4 units tall (unit 0.941), total 7.53 studs inside an invisible RootPart cube.",
+      "Themed eggs add Part 'Details' (horns, wings, spots, ears) and Effects Models (SunGlow, residue, lightning, fire) with Neon (102 parts) and ParticleEmitters.",
+      "Dinosaur eggs are 3-10 Parts on a voxel grid (multiples of ~1.16-1.76 studs) with a RootPart 3.5-6.4 wide and 4.7-8.4 tall.",
+      "Decorated eggs (Demon, Wing...) are rigged with Motor6Ds on the slabs, ready for idle bobbing.",
+      "Plastic (857), Neon (102), SmoothPlastic for the title letters; no textures for studs, no MaterialVariant."
+    ],
+    "parts": [
+      "Models: 74 eggs (Egg1-Egg11, named rarity eggs, ~45 dinosaur eggs)",
+      "Decoration: 28 display eggs with details and effects",
+      "Base: title (ThreeDText letters, InterExtraBold), platform, SpawnLocation"
+    ],
+    "needs": [
+      "Delete the Base floor and title before use; give each egg a PrimaryPart (the RootPart is there).",
+      "Hatch logic and rarity attributes from RoMaker's pet/egg system.",
+      "0 of 246 meshes cached."
+    ],
+    "risks": [
+      "Bowser egg is a Nintendo character: do not ship it.",
+      "Effects MeshParts with SurfaceAppearance and particles on every display egg: show a few at a time on mobile."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - the biggest stud egg set (74 eggs) for pet sims; matches the stud-animal style for egg stands, drop the Bowser egg",
+    "best": [
+      "BasicEgg/RareEgg/SuperRareEgg/UltraEgg/HyperEgg: a ready rarity ladder",
+      "Dinosaur eggs for a dino pet sim",
+      "Good egg reference next to romaker-stud-animals' stud animals (same blocky stud language)"
+    ],
+    "use": "use Classic Stud Eggs: Basic -> Rare -> SuperRare -> Ultra -> Hyper eggs on the egg stands of a stud pet sim",
+    "lessons": [
+      "Stud egg recipe: 5 stacked square slabs, widths 4:5:6:5:4 units, heights 1:1:4:1:1 units (unit ~0.94 studs) = 7.5-stud egg.",
+      "Put an invisible RootPart cube around each egg: it is the PrimaryPart, the hatch pivot and the click box.",
+      "Theme eggs with Part details (horns, ears, wings) and Neon accents instead of new egg meshes."
+    ]
+  },
+  "lihfolk-fish": {
+    "title": "LihFolk Fish Pack",
+    "author": "LihFolk",
+    "category": "fish",
+    "what": "34 animated low-poly fish by LihFolk as rigged GLB files with built-in Swim, Idle and a signature move, plus Roblox Lua: a FishPlayer animation player, per-fish clip modules, per-fish VFX modules, drop-in AutoAnimate Scripts and a FishTank example. Includes 4 huge legendaries (Magma Dunkleosteus, Cosmic Void Whale, Mechalodon, Abyss Leviathan), sharks, reef and deep-sea fish. Previews: turnaround sheets, swim GIFs and videos.",
+    "how": [
+      "GLBs: 2,146-19,630 tris (average 6,262), one skin, one texture atlas, 11-61 mesh nodes (one per bone), 3 glTF animations each; 0.4-3.2 MB.",
+      "In Studio the 3D Importer turns each fish into a Model of MeshParts joined by Motor6Ds with a 'RootPart'.",
+      "Clips live in <Fish>Anim.lua at 15 fps as comma strings per bone: R = euler XYZ per frame for Motor6D.Transform, P = translation, S = uniform part scale (puffer inflate); a 'Root' track moves the whole model.",
+      "FishPlayer blends layers by weight (fade 0.15-0.35 s), writes Motor6D.Transform every frame and, for scale tracks, resizes parts and rescales C0/C1.",
+      "<Fish>VFX.lua builds bubbles, glow, shockwaves and flashes from built-in rbxasset://textures/particles/* only; Signature() fires the move's effect.",
+      "AutoAnimate Script (RunContext Client, 390-420 lines): anchors RootPart, loops Swim, plays the signature move with VFX every 10-18 s on RenderStepped."
+    ],
+    "parts": [
+      "34 fish: Abyssal Angler, Abyss Leviathan, Barracuda, Betta, Blood Piranha, Blue Tang, Coelacanth, Cosmic Void Whale, Crystal Manta, Dragon Koi, Electric Eel, Ember Puffer, Flying Fish, Goblin Shark, Golden Arowana, Great White, Hammerhead, Lionfish, Magma Dunkleosteus, Mako, Mechalodon, Megalodon, Moray Eel, Oarfish, Ocean Sunfish, Reef Clownfish, Sawfish, Seahorse, Stingray, Thresher, Thunder Swordfish, Tiger Shark, Viperfish, Whale Shark",
+      "102 clips: Swim + Idle + 1 signature per fish (Bite, Breach, TailWhip, PuffUp, Discharge, StarSong, TidalRoar...)",
+      "FishKit: FishPlayer.lua + 34 Anim + 34 VFX modules; 34 AutoAnimate .rbxmx/.lua; FishTank.client.lua",
+      "Home: library/models/LihFolk Fish Pack (34 GLB + preview PNG + meta)"
+    ],
+    "needs": [
+      "Upload: the GLBs are not on Roblox; import each with the 3D Importer (keep the rig) or queue them through RoMaker's upload tools.",
+      "For gameplay, drive the fish from RoMaker code with FishPlayer:Step(dt) instead of one RenderStepped Script per fish."
+    ],
+    "risks": [
+      "One RenderStepped connection per fish (AutoAnimate): fine for a tank of 10, heavy for 100 fish; use one shared loop (FishTank pattern).",
+      "Client-side animation only (Motor6D.Transform): other players see it because every client runs it, but the server does not know the pose.",
+      "Licence forbids re-uploading or reselling the pack or its files as an asset pack or model listing."
+    ],
+    "licence": "LICENSE.txt (LihFolk): free to use, modify and include models, scripts and previews in any project, personal or commercial; no attribution required (credit appreciated); no resale or re-upload as your own asset pack or model listing; provided as is",
+    "safety": "clean - 104 Lua files scanned clean and read: only local requires of the pack's own ModuleScripts, RunService/TweenService, built-in particle textures; no require(id), loadstring, HTTP, remotes, teleports or purchases",
+    "decision": "use-as-is - the best fish pack: rigged, textured, animated with signature moves and VFX, with a clear commercial licence; use it for fishing, aquarium and sea-pet games",
+    "best": [
+      "Great White, Hammerhead, Mako, Megalodon: shark tier ladder",
+      "Cosmic Void Whale, Abyss Leviathan, Magma Dunkleosteus, Mechalodon: legendary bosses or showcase fish",
+      "FishPlayer: a tiny Motor6D clip player reusable for any non-Humanoid rig"
+    ],
+    "use": "use LihFolk Fish Pack: catchable fish with Swim/Idle, legendary fish playing their signature move with VFX",
+    "lessons": [
+      "Game fish budget: 2-9k tris for normal fish, 13-20k for showcase legendaries, one texture atlas each.",
+      "Non-Humanoid animation without Animation assets: per-bone euler/position tracks at 15 fps written to Motor6D.Transform each frame, blended by layer weight.",
+      "Animate scale (puffer inflate) by resizing parts and scaling Motor6D C0/C1 positions by the parent's and own scale.",
+      "Give every creature 3 clips: Swim/Walk loop, Idle loop and one 2-3 s signature move fired every 10-18 s with its VFX.",
+      "Build creature VFX from built-in rbxasset://textures/particles/* (forcefield_glow, smoke, explosion shockwave, sparkles): no uploads, no moderation."
+    ]
+  }
+}

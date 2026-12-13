@@ -1,0 +1,228 @@
+{
+ "file": "<romaker>\\library\\vfx\\Open Source Effects\\_projects\\Blender\\Practice.blend",
+ "objects": 27,
+ "meshes": [
+  {
+   "name": "Handle4.002",
+   "tris": 3428,
+   "verts": 5719,
+   "size": [
+    1.326,
+    1.132,
+    0.731
+   ],
+   "obj": "Handle4_002.obj",
+   "materials": [
+    "Handle2Mtl.008"
+   ]
+  },
+  {
+   "name": "Handle1.002",
+   "tris": 2412,
+   "verts": 1922,
+   "size": [
+    1.591,
+    0.68,
+    0.905
+   ],
+   "obj": "Handle1_002.obj",
+   "materials": [
+    "Handle1Mtl.009"
+   ]
+  },
+  {
+   "name": "Handle2.002",
+   "tris": 2127,
+   "verts": 3435,
+   "size": [
+    2.508,
+    2.099,
+    2.007
+   ],
+   "obj": "Handle2_002.obj",
+   "materials": [
+    "Handle2Mtl.008"
+   ]
+  },
+  {
+   "name": "Handle5.002",
+   "tris": 1932,
+   "verts": 2332,
+   "size": [
+    1.336,
+    1.308,
+    1.406
+   ],
+   "obj": "Handle5_002.obj",
+   "materials": [
+    "Handle2Mtl.008"
+   ]
+  },
+  {
+   "name": "Handle3.002",
+   "tris": 1198,
+   "verts": 715,
+   "size": [
+    1.435,
+    3.608,
+    3.029
+   ],
+   "obj": "Handle3_002.obj",
+   "materials": [
+    "Handle2Mtl.008"
+   ]
+  },
+  {
+   "name": "Head",
+   "tris": 846,
+   "verts": 517,
+   "size": [
+    1.198,
+    1.198,
+    1.202
+   ],
+   "obj": "Head.obj",
+   "materials": [
+    "Handle4Mtl"
+   ]
+  },
+  {
+   "name": "LLSphere",
+   "tris": 960,
+   "verts": 482,
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "obj": "LLSphere.obj",
+   "materials": []
+  },
+  {
+   "name": "RLSphere",
+   "tris": 960,
+   "verts": 482,
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "obj": "RLSphere.obj",
+   "materials": []
+  },
+  {
+   "name": "RightLeg",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "RightLeg.obj",
+   "materials": [
+    "Handle4Mtl"
+   ]
+  },
+  {
+   "name": "LeftLeg.001",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "LeftLeg_001.obj",
+   "materials": [
+    "Handle4Mtl"
+   ]
+  },
+  {
+   "name": "RightArm",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "RightArm.obj",
+   "materials": [
+    "Handle4Mtl"
+   ]
+  },
+  {
+   "name": "LeftArm",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "LeftArm.obj",
+   "materials": [
+    "Handle4Mtl"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "name": "Camera",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "LeftLegAction",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Leg.RAction",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PlaneAction",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "User",
+   "frames": [
+    0.0,
+    233.0
+   ]
+  }
+ ],
+ "frame_range": [
+  0,
+  249
+ ],
+ "fps": 60,
+ "materials": [
+  "Camera11Mtl.001",
+  "Dots Stroke",
+  "Handle1Mtl.009",
+  "Handle2Mtl.008",
+  "Handle4Mtl",
+  "Material.001"
+ ],
+ "images": [
+  "Handle1_diff.png.019",
+  "Handle1_diff.png.020",
+  "Handle2_diff.png.002",
+  "Handle2_diff.png.017",
+  "Handle2_diff.png.018",
+  "Handle4_diff.png.001"
+ ]
+}

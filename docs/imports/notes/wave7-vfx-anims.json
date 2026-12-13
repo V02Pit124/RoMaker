@@ -1,0 +1,494 @@
+{
+  "thunderstorm": {
+    "title": "Thunderstorm",
+    "author": "unknown (no credit, licence or readme inside; script comments speak to the VFX maker: 'your Nuvems clouds', 'your thunderstrike VFX')",
+    "category": "weather",
+    "what": "A whole weather system in a test place: a clear/storm cycle (first storm 8 s after start, storm 120 s, clear 90 s) with a sky-wide cloud layer ('Nuvems'), storm lighting, lightning strikes that warn, land, damage and knock back, an arrival cutscene with letterbox and title card, thunder sounds and /storm /clear commands.",
+    "how": [
+      "Server (ServerScriptService/WeatherServer, 211 lines) owns the cycle and the strikes: every 3.5-8 s it picks a ground point 20-90 studs from a random player (25 % chance within 6 studs), sends Remote:FireAllClients('Strike', pos), and 0.9 s later (TelegraphTime) deals 20 damage in a 12-stud radius with 50 % falloff at the edge and a 70 knockback impulse. NPCs stay at 1 HP (DummiesCanDie false). Late joiners read the ReplicatedStorage 'Weather' attribute.",
+      "No OnServerEvent anywhere: the RemoteEvent WeatherRemote only goes server -> client. Other server scripts can drive it through a BindableFunction 'WeatherControl' (Storm / Clear / Vector3 strike) or the script's 'Command' attribute in Studio.",
+      "Client (WeatherClient, 808 lines) draws everything: clones ReplicatedStorage/WeatherVFX/Nuvems (clouds) and thunderstrike, fades clouds in over 4.5 s by scaling each Beam's and emitter's Transparency keypoints (CloudBeamBoost 4, CloudParticleOpacity 1.8, Rate x2.2, Lifetime x1.8), tweens Lighting/ColorCorrection/Atmosphere to the StormLighting preset, plays sounds by asset id.",
+      "Lightning bolt is procedural, not a texture: 18 neon segments from CloudBaseY 210 to the ground, sideways jitter 9 studs shrinking to 30 % near the ground, 4 forks of 25-55 studs, white core 0.7 wide inside a blue glow 2.6 wide (Transparency 0.55), PointLight Range 60 Brightness 14 with shadows; flicker = show 0.07 s, hide 0.05 s, show 0.09 s, then fade 0.3 s.",
+      "Telegraph before each strike: a neon cylinder ring grows from 2 to 24 studs (Transparency 0.75 -> 0.35, Quad In) and a 140-stud light column fades in, both over the 0.9 s warning.",
+      "Impact = burst(): every ParticleEmitter in the thunderstrike part is Enabled=false and is fired with Emit(EmitCount) after EmitDelay (attributes left by a VFX editor; delays 0-0.4 s). Groups: PreBomb (STAR, Strike 0-0.3 s), Bomb (18 blue #3d3dff shards/sparks, EmitCount 4-165), Impact, Dust (rock bits EmitCount 40 with gravity -5.6 to -16.7, rising smoke EmitCount 60), Others, Behind (big flipbook flashes), plus a crater and camera shake.",
+      "Cloud layer: one invisible 627x674-stud part with 36 FaceCamera Beams (Width 179 -> 1432, LightEmission 1, Brightness 2-3, Transparency 0.81-1, TextureSpeed 0.1-0.2) and 4 Cloud parts whose 6 emitters each puff 7-2,150-stud smoke (Lifetime 1.5-5 s, Rate 2-9, VelocityPerpendicular, TimeScale 0.3-0.7, grey #5b5b5b).",
+      "Arrival cutscene (7.6 s, everyone): PlayerModule controls disabled, camera Scriptable, letterbox bars, crane up to the sky, wide shot, giant bolt, white screen flash, camera returns."
+    ],
+    "parts": [
+      "ReplicatedStorage/WeatherConfig (ModuleScript, all numbers: cycle, cutscene, strikes, damage, lighting preset, sound ids)",
+      "ReplicatedStorage/WeatherVFX/Nuvems (4 cloud models: 36 Beams + 24 emitters) and WeatherVFX/thunderstrike (47 burst emitters in 6 folders)",
+      "ReplicatedStorage/WeatherRemote (RemoteEvent)",
+      "ServerScriptService/WeatherServer, StarterPlayerScripts/WeatherClient",
+      "Test place extras: R15 'Rig' dummy (AnimationConstraint joints), Baseplate, a full-screen black vignette ImageLabel (18720640102 at 0.5), Bloom/DoF/ColorCorrection/Atmosphere/Sky"
+    ],
+    "install": [
+      {"from": "ReplicatedStorage/WeatherConfig", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/WeatherVFX", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/WeatherRemote", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/WeatherServer", "to": "ServerScriptService"},
+      {"from": "StarterPlayer/StarterPlayerScripts/WeatherClient", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "Nothing external: sounds are library audio ids in WeatherConfig (Thunder Distant Rumble 2, Lightning Strike Sharp Hissing Crack 3 and others).",
+      "Clouds sit at about Y 210 (CloudBaseY): set it to the map's sky height."
+    ],
+    "risks": [
+      "The arrival cutscene freezes every player for 7.6 s and takes the camera: turn Cutscene.Enabled off for real games or play it only in lobbies.",
+      "Lightning damages players (20 per strike, 12-stud radius) and knocks them back: fine for survival maps, wrong for safe zones; there is no zone filter.",
+      "Storm lighting is tweened per client on Lighting itself; another system that also tweens Lighting will fight it.",
+      "Particle budget is modest (about 130 particles/s while idle) but the cloud particles are 15-2,150 studs wide, so overdraw on low-end phones is the real cost.",
+      "Chat commands answer Player.Chatted and a TextChatCommand at once; a 1 s debounce stops double runs."
+    ],
+    "licence": "none found",
+    "safety": "clean - the scanner's 'review' flag is Player.Chatted (line 180) for /storm and /clear; runCommand only works in Studio or for player.UserId == game.CreatorId and only starts or clears the weather. No OnServerEvent, no HTTP, no require by id, no foreign admins.",
+    "decision": "use-as-is - a complete, server-authoritative weather system with tuned VFX; install, set CloudBaseY and switch the cutscene or chat commands off per game.",
+    "use": "use Thunderstorm: insert WeatherConfig, WeatherVFX, WeatherRemote, WeatherServer and WeatherClient, then tune WeatherConfig (cycle times, Damage 20, Radius 12, CloudBaseY) or call the WeatherControl BindableFunction from game code.",
+    "lessons": [
+      "Emit-on-demand pattern: keep burst emitters Enabled=false with EmitCount/EmitDelay attributes and fire them with one helper (for each emitter: task.delay(EmitDelay, Emit, EmitCount)); the effect's length is max(EmitDelay + Lifetime.Max).",
+      "Procedural lightning: 18 neon segments, jitter 9 studs fading to 30 % at the ground, 4 forks 25-55 studs, core 0.7 + glow 2.6 wide, flicker on 0.07 / off 0.05 / on 0.09 s, fade 0.3 s, PointLight Range 60 Brightness 14.",
+      "Telegraph area damage: a ground ring growing to the damage radius plus a faint sky column for 0.9 s before the hit lands.",
+      "Storm preset: Lighting Brightness 1.1, Ambient (38,42,58), ExposureCompensation -0.35; ColorCorrection Contrast 0.22, Saturation -0.35, Tint (195,210,255); Atmosphere Density 0.52, Haze 1.6; fade 4.5 s.",
+      "Sky-wide cloud layer from FaceCamera Beams 179-1432 studs wide, LightEmission 1, Transparency 0.81-1 and TextureSpeed 0.1-0.2 drifting slowly; fade it by scaling each Transparency keypoint rather than toggling Enabled.",
+      "Weather state as a ReplicatedStorage attribute lets late joiners sync without a remote call."
+    ]
+  },
+  "fireball": {
+    "title": "Fireball",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "projectile",
+    "what": "A playable fireball ability in a test place: press E / ButtonX / the on-screen button, an orb ignites in the hand for 0.22 s, flies at 150 studs/s to the mouse point and explodes with fire, embers, smoke, a shockwave ring, crater rocks, a scorch mark, screen shake and sounds; the server deals area damage and knockback.",
+    "how": [
+      "Client (FireballClient, 809 lines) binds the cast with ContextActionService:BindAction('Fireball', ..., true, E, ButtonX), plays a procedural throw pose by multiplying Motor6D/AnimationConstraint Transform each frame (throw 0.08 s, hold 0.18 s, return 0.3 s), clones ReplicatedStorage/FireballVFX/fireball as the orb and fireballimpact at the hit, and sends Remote:FireServer(target).",
+      "Server (FireballServer, 96 lines) trusts only the aim point: checks typeof Vector3 and NaN, a cooldown of 0.8 s x 0.9, a living character, then raycasts from its own hand position up to MaxRange 350, tells the other clients to draw the shot and after ChargeTime + distance/Speed deals 25 damage in a 12-stud radius (half at the edge) with knockback 55.",
+      "Orb template 'fireball': 24 emitters on two attachments (orange #ff5411, 4x4 OneShot flipbooks, Rate 15-40, Lifetime 0.25-0.6, Speed 11.7 with Drag 6-16) plus 2 surface emitters (Rate 55, Shape Box Surface) toggled on during flight.",
+      "Impact template 'fireballimpact': 19 burst emitters (Enabled=false) with EmitCount 2-50: Shockwave (VelocityParallel, Size 0 -> 16), flame flipbooks Main/M/MM/MMM (EmitCount 10, Speed 11-92, Drag 15), Star flashes, embers with gravity -10, 4 smoke emitters lasting 1-4 s.",
+      "Caster-only screen FX: flame streaks around the screen edge (10 spawners, Squash -2), FOV +14 for 0.07 s then back over 0.5 s, orange vignette 0.35, Blur 5, camera recoil 0.8. Players within 70 studs of the impact get a 1.4 shake for 0.45 s and within 45 studs a FOV punch of 6.",
+      "Ground debris: two rings of rocks (radius 5 with 9 rocks, radius 8.5 with 13 rocks, tilted 45/30 degrees) and 12 flying chunks at 25-50 studs/s, sinking back after 4 s, only on fairly flat ground."
+    ],
+    "parts": [
+      "ReplicatedStorage/FireballConfig (all numbers), FireballVFX (fireball orb 26 emitters, fireballimpact 19 emitters), FireballRemote",
+      "ServerScriptService/FireballServer, StarterPlayerScripts/FireballClient",
+      "Same test-place base as Thunderstorm: R15 Rig dummy, vignette ImageLabel, Bloom/DoF/ColorCorrection/Atmosphere"
+    ],
+    "install": [
+      {"from": "ReplicatedStorage/FireballConfig", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/FireballVFX", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/FireballRemote", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/FireballServer", "to": "ServerScriptService"},
+      {"from": "StarterPlayer/StarterPlayerScripts/FireballClient", "to": "StarterPlayerScripts"}
+    ],
+    "needs": [
+      "Nothing external; sounds are library audio ids in FireballConfig (Fire Whoosh 5, FireballSwoosh, FireballExplosion, Large fire explosion 3).",
+      "Works on R15 (RightHand) and R6 (Right Arm); falls back to HumanoidRootPart."
+    ],
+    "risks": [
+      "Input uses ContextActionService and the mouse; RoMaker's current rule is the Input Action System, so a game build should rebind it there.",
+      "Hit position is decided by the server raycast, but the visual on the caster's own screen uses its local raycast, so a moving target can look hit and not be hit.",
+      "Orb template emits about 740 particles/s while flying; several casters at once is heavy on phones.",
+      "No team or friendly-fire check: every Humanoid in the radius except the caster takes damage."
+    ],
+    "licence": "none found",
+    "safety": "clean - one RemoteEvent, and the server checks type, NaN, cooldown and a living character, raycasts from its own hand position with MaxRange 350 and computes damage itself; no HTTP, no require by id, no admin code.",
+    "decision": "use-as-is - a finished, reasonably validated ability with strong feel; install and tune FireballConfig, add a team check if the game has teams.",
+    "use": "use Fireball: insert FireballConfig, FireballVFX, FireballRemote, FireballServer and FireballClient; tune Damage 25, Radius 12, Speed 150, Cooldown 0.8 and the CastScreenFX block.",
+    "lessons": [
+      "Projectile remotes: the client sends only the aim point; the server validates type/NaN/cooldown/alive, raycasts from its own hand position, broadcasts with FireClient to the others and applies damage after ChargeTime + distance / Speed.",
+      "Ability feel numbers: charge 0.22 s, flight 150 studs/s, cast FOV +14 for 0.07 s then back over 0.5 s, impact shake 1.4 for 0.45 s within 70 studs, FOV punch 6 within 45 studs.",
+      "Area damage with falloff: damage x (1 - 0.5 x distance / radius) and knockback impulse (away + up 0.6) x force x AssemblyMass.",
+      "Procedural cast pose without an uploaded animation: multiply joint.Transform by a pose CFrame every frame after the Animator writes it (snap 0.08 s, hold 0.18 s, return 0.3 s).",
+      "Crater: two rock rings (radius 5 x 9 rocks tilted 45 degrees, radius 8.5 x 13 rocks tilted 30 degrees) + 12 flying chunks, sink after 4 s."
+    ]
+  },
+  "juncturer-aura": {
+    "title": "Juncturer Aura",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "aura",
+    "what": "A purple/indigo power aura worn by an R6 character ('Juncturer', with hair, visor and a PartyMix accessory) plus a bare copy on a plain R6 rig and a separate floating orb prop. Sigils, rays, slashes and flat rings under the feet, energy streaks running up every limb, orbiting debris and glowing eyes.",
+    "how": [
+      "Everything is on attachments inside the rig, all emitters LockedToPart (123 of 124) and running continuously (Enabled true, no trigger needed).",
+      "Torso/aura: 12 emitters (sigils Rate 2, rays Rate 14 Lifetime 3-5 s, 'Dark' layer LightEmission -4, wavering 4x4 flipbook, glare).",
+      "HumanoidRootPart/Floor at Y -2.85 (the ground under an R6 rig): 15 flat VelocityPerpendicular emitters (circles, sigils, chromatic floor, 'Dark' at LightEmission -10) sized 0.8-8 studs.",
+      "Every limb has an attachment 'leg' with four sides (front/left/right/back), each a Bottom and Top attachment joined by 2 Beams 'steam beam' (Width 1.14, LightEmission 1, Brightness 20, #5555ff, TextureSpeed 0.25 and 0.1): energy that flows up the limbs. 32 beams per rig.",
+      "HumanoidRootPart/DebrisRing: 8 attachments in a ring of about 3 studs, each yawed 45 degrees further, with 2 debris emitters whose local Acceleration (0, 16.35, -30) bends particles sideways so the ring looks like it orbits.",
+      "Head: two 'eye' attachments with star flashes (EmitCount 20), a 'Scarf Rings' rune emitter, a square sparkle on the head surface (Shape Sphere surface).",
+      "Colour sequence used everywhere: #af46ff > #4f4795 > #6645f4 > #8c72ff > #68378d; LightInfluence 0 on all 124 emitters; PointLight Range 10 #5555ff on the root.",
+      "Each rig has a Script 'Anim' that loads an Animation 'idle' (rbxassetid://132041826547834) and loops it."
+    ],
+    "parts": [
+      "Model 'Juncturer' (dressed R6 + aura + PartyMix accessory with music-note emitter)",
+      "Model 'R6' (the same aura on a plain R6 rig)",
+      "Part 'Orb' (ForceField sphere 6.9 studs, 18 emitters + 2 beams)",
+      "124 ParticleEmitters, 66 Beams, 3 PointLights, 2 Scripts"
+    ],
+    "install": [
+      {"from": "R6", "to": "ReplicatedStorage/VFX (copy the attachments named aura, Floor, DebrisRing, leg, eye, Scarf Rings onto a character)"},
+      {"from": "Orb", "to": "Workspace (decor) or ReplicatedStorage/VFX"}
+    ],
+    "needs": [
+      "R6 rig: attachments live under Torso, Head, Left/Right Arm, Left/Right Leg and HumanoidRootPart; an R15 character needs them re-parented (UpperTorso, LowerTorso, upper/lower limbs).",
+      "The idle animation id belongs to the original uploader and will not load in the owner's games: re-animate or drop the Anim scripts."
+    ],
+    "risks": [
+      "About 400 particles/s and 32 beams per rig, all always on: one aura is fine, a server full of them is heavy on phones.",
+      "Editor metadata (SMOOTHSEQUENCE_* attributes, AuraInstance and ObjectVFX tags, _vfxEditorGraphSize) is harmless but means nothing to RoMaker."
+    ],
+    "licence": "none found",
+    "safety": "clean - two identical 5-line Scripts that LoadAnimation an 'idle' child and loop it; no remotes, no HTTP, nothing else.",
+    "decision": "use-as-is - a strong ready aura for R6 characters; copy the attachments, drop the foreign idle animation, re-map attachments for R15.",
+    "use": "use Juncturer Aura: copy the aura, Floor, DebrisRing, eye and limb 'leg' attachments from the R6 model onto the target character (re-parent for R15) and delete the Anim script.",
+    "lessons": [
+      "Aura layout on R6: Torso attachment for sigils/rays, a 'Floor' attachment at HumanoidRootPart Y -2.85 for flat VelocityPerpendicular rings, attachments on each limb, eyes on Head; all LockedToPart.",
+      "Limb energy streaks: per limb four Bottom/Top attachment pairs with 2 Beams each (Width 1.14, LightEmission 1, Brightness 20, TextureSpeed 0.1-0.25).",
+      "Fake orbit without scripts: 8 attachments in a 3-stud ring, each yawed 45 degrees more, with a sideways local Acceleration (0, 16, -30) on short-lived debris.",
+      "Dark layers under glow layers: the same texture at LightEmission -4 to -10 with LightInfluence 0 darkens behind the additive layers so the aura reads on bright maps."
+    ]
+  },
+  "angel-aura": {
+    "title": "Angel Aura",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "aura",
+    "what": "A warm golden-peach 'angel' aura on an R6 NPC named KING holding a spear MeshPart 'Chastiefol' (both names from the anime The Seven Deadly Sins), with a 4 s looping idle.",
+    "how": [
+      "Emitters sit directly inside each R6 limb part (no attachments), so they spawn over the whole part box: 6 per limb (Head, Torso, both arms, both legs): Firm Smoke (Rate 25, 8x8 OneShot, TimeScale 0.15), Cut Smoke, Faint Flash Step 8x8, a lightning flipbook (Lifetime 0.1), rising specks (Acceleration +10.2) and a flame dissolve (Acceleration +22.3).",
+      "HumanoidRootPart/Attachment: 12 flat VelocityPerpendicular rings under the NPC (wind circle, blast rings, water-wave 8x8 flipbook) sized 0 -> 10-29 studs, Lifetime 1 s, TimeScale 0.2-0.5.",
+      "The weapon has its own 4 emitters plus 4 'Bright Gleaming Star' glints on an attachment.",
+      "Look: 50 of 56 emitters use LightEmission 0 with LightInfluence 0 and Brightness 12-45, colours #ffb070 / #ffc490 / #ffb46a: soft gold without additive blow-out. TimeScale 0.15-0.8 slows the flipbooks into a floating, heavenly feel.",
+      "Script 'Animation' loads IdleAnim (rbxassetid://133111601641673) as Priority Idle, looped. A KeyframeSequence 'KingIdle' (4 s loop, 121 keyframes at 30 fps, includes a Chastiefol pose) is stored next to it."
+    ],
+    "parts": [
+      "Model KING (R6, 56 ParticleEmitters, MeshPart Chastiefol)",
+      "Script 'Animation' + Animation IdleAnim + KeyframeSequence KingIdle (4.0 s loop)"
+    ],
+    "install": [
+      {"from": "KING", "to": "ReplicatedStorage/VFX (move the limb emitters and the HumanoidRootPart ring attachment onto a character)"}
+    ],
+    "needs": [
+      "R6 limb parts (emitters are children of Head/Torso/arms/legs); for R15 move them to the matching MeshParts or to attachments.",
+      "IdleAnim id belongs to the uploader; KingIdle can be re-published by the owner instead."
+    ],
+    "risks": [
+      "KING and Chastiefol are characters/items from a commercial anime: use the aura, not the character, in a published game.",
+      "Script bug: humanoid:CreateChild('Animator') is not a Roblox API; it is only reached when the Humanoid has no Animator.",
+      "About 800 particles/s always on for one NPC."
+    ],
+    "licence": "none found",
+    "safety": "clean - one 11-line Script that loads and loops an idle animation; no remotes, no HTTP.",
+    "decision": "use-as-is - the aura emitters are a ready golden 'holy' aura; keep the character and weapon as reference only.",
+    "use": "use Angel Aura: copy the 6 emitters of each limb and the root ring attachment onto the target character; leave KING and Chastiefol out of published games.",
+    "lessons": [
+      "Soft gold aura: LightEmission 0 + LightInfluence 0 + Brightness 12-45 keeps warm colours (#ffc490) solid instead of washing to white.",
+      "Emitters parented straight to limb parts spawn over the whole limb box: a quick full-body aura with no attachments.",
+      "TimeScale 0.15-0.5 on smoke/flash flipbooks gives the slow 'floating' angel look; ground rings at TimeScale 0.2 and Lifetime 1 s."
+    ]
+  },
+  "void-storm-clouds": {
+    "title": "Void Storm Clouds",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "environment",
+    "what": "A purple-black swirling vortex of clouds on the ground (about 37 x 37 studs, 5 studs tall) with lightning sparks, glow and wrapping beam bands, plus the Bloom and ColorCorrection it was tuned with.",
+    "how": [
+      "No scripts. 17 invisible 'DebrisN' parts (one position doubled) sit on a ring about 17 studs around a centre part at 22.5-degree steps, each yawed so its local axes point along the ring.",
+      "Each ring part has the same 12 emitters: clouds, fog flipbook, lightning spark sheet, debris flock, bright specks; Speed -7 to -13 (backwards) and local Acceleration (0, 4.8, -11.6) so particles curve around the ring: the swirl comes from the layout, not from code. All LockedToPart, Shape Disc, VelocityParallel, Lifetime 1.35-2 s.",
+      "Mix of LightEmission: 85 emitters below 0 (down to -0.9) for dark cloud mass, 121 above 0 (up to 2) with Brightness 15-120 for the purple glow; colours run #000000 > #352c4a > #a689f1.",
+      "Centre part: 2 big glow emitters (Size 0 -> 60, EmitCount 255) and 6 Beams on 'beamart' attachments: Width 21-30, Segments 110-150, CurveSize 3.58/-3.58, TextureMode Wrap, TextureLength 600, TextureSpeed 0.1-0.15, colour #3d2751.",
+      "Lighting pieces in the file: Bloom Intensity 8, Size 65, Threshold 0.45; ColorCorrection Contrast 0.2, Saturation 0.1, Brightness 0.02.",
+      "Every emitter carries EmitCount/EmitDelay attributes and the AuraInstance tag (VFX editor leftovers); everything is already Enabled."
+    ],
+    "parts": [
+      "Model VoidStorm: centre part MainDebris3 + 17 ring parts (206 ParticleEmitters), 6 Beams",
+      "BloomEffect, ColorCorrectionEffect"
+    ],
+    "install": [
+      {"from": "VoidStorm", "to": "Workspace (scene decor) or ReplicatedStorage/VFX"},
+      {"from": "Bloom, ColorCorrection", "to": "Lighting (optional, only if the scene has no grade yet)"}
+    ],
+    "needs": [
+      "Nothing external."
+    ],
+    "risks": [
+      "Very heavy: about 1,875 particles/s and roughly 3,400 alive at once; scale Rate down (x0.3) for mobile or use it only in a boss arena.",
+      "Bloom Intensity 8 / Size 65 is extreme and will bloom the whole map if installed globally."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts at all.",
+    "decision": "use-as-is - a ready boss-arena / portal-ground vortex; drop Rates for mobile and leave its Bloom out unless the scene needs it.",
+    "use": "use Void Storm Clouds: insert the VoidStorm model where the storm should sit (boss arena, rift); scale its Rates down for phones.",
+    "lessons": [
+      "Script-free swirl: place N emitter parts on a ring, yaw each by 360/N, give them negative Speed and a sideways local Acceleration (0, 4.8, -11.6); particles curve along the ring.",
+      "Dark storm clouds: same cloud texture twice, once at LightEmission -0.25 to -0.9 (dark mass) and once at 0.5-2 with Brightness 15-120 (rim glow).",
+      "Swirling bands: Beams with Segments 110-150, CurveSize +3.58/-3.58, TextureMode Wrap, TextureLength 600 and TextureSpeed 0.1-0.15."
+    ]
+  },
+  "carnage-vfx": {
+    "title": "Carnage VFX",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "aura",
+    "what": "A blood-red 'Carnage' (Marvel symbiote) showcase on an R6 rig: red aura on every limb, a glowing floor stack, constantly spinning debris and fire, red slashes, and red explosions that repeat every 5-8 seconds with a sound; plus a 2 s Flying_Idle clip.",
+    "how": [
+      "Torso, arms and legs: 5 emitters each, Head 1 (red #e55151 > #e50000, LightEmission -3, LightInfluence 0, Lifetime 1-2 s, Rate 2.5-8).",
+      "Two HumanoidRootPart/Main attachments: 51 emitters together (Darkslasher streaks at Rate 83, Speed 98, VelocityParallel; slash flipbooks Size 12-24 VelocityPerpendicular; dot bursts EmitCount 100-200) and 4 child attachments each, every one with a Sound 'ExplosionSFX' (111838885730334) and a Script 'emitscript' (8 in all).",
+      "emitscript (RunContext Client): while true, Emit(2 / 3 / 10 / 200) on every emitter of its attachment, play the Sound, task.wait(5 or 8). Two MoveScripts move the 'Main' attachments on a circle (radius 6 and 8, Heartbeat, tick()).",
+      "'Spinning (Do not lock to part)' attachment turned 3 degrees per frame by a Script (task.wait loop); its two children carry 32 fire and debris emitters (Rate 17-83, Speed 49-69) so debris whirls around the body.",
+      "HumanoidRootPart/Floor/light: 18 flat VelocityPerpendicular emitters sized 0 -> 39 studs (Lifetime 1.2-1.6 s, Acceleration +0.1) plus PointLight Range 60 #980000; Floor/light/up: 3 more with RotSpeed -49 to -98. The same textures as the Slashing Auras floor stack.",
+      "Fog attachment: 18 emitters (Rate 50, Speed 49, Acceleration down to -480) for a low red ground fog.",
+      "Many values look rescaled by an editor (Lifetime 1.02/2.04, Rate 8.34/41.7/83.4, flipbook 29.38 fps); 146 emitters carry SMOOTHSEQUENCE_* curve-editor attributes; 12 attachments are tagged 'Emitters'.",
+      "AnimSaves/Flying_Idle: KeyframeSequence, 2 s loop, 121 keyframes."
+    ],
+    "parts": [
+      "Model Carnage (R6): 171 ParticleEmitters, 8 Sounds, 1 PointLight, 11 Scripts (8 emitscript, 2 MoveScript, 1 spinner)",
+      "AnimSaves/Flying_Idle (2.0 s loop)"
+    ],
+    "install": [
+      {"from": "Carnage", "to": "ReplicatedStorage/VFX (emitters only; remove the 11 scripts and trigger bursts from game code)"}
+    ],
+    "needs": [
+      "R6 rig; for R15 the limb emitters have to be re-parented."
+    ],
+    "risks": [
+      "Extremely heavy: about 4,900 particles/s with roughly 3,400 alive; not playable on phones as shipped.",
+      "The emit loops never stop (while true) and the MoveScripts use tick() on Heartbeat forever: fine in a showcase, wrong in a game.",
+      "Spinner turns 3 degrees per frame, so its speed depends on frame rate (180 deg/s at 60 fps, 720 at 240).",
+      "'Carnage' is a Marvel character name: do not ship it under that name."
+    ],
+    "licence": "none found",
+    "safety": "clean - 11 client-context Scripts that only Emit particles, play a Sound, move attachments on a circle or spin one; no remotes, no HTTP, no require.",
+    "decision": "study-only - a heavy (~4,900 particles/s) showcase loop run by 11 scripts; Slashing Auras gives the same floor-stack + slash look at a fifth of the cost. Mine the spinning debris, ground fog and repeating explosion ideas.",
+    "use": "use Carnage VFX: as a study of a red rage aura; if a game needs it, copy single attachments (Floor/light, Fog, Spinning) without the scripts and halve their Rates.",
+    "lessons": [
+      "Whirling debris: an attachment NOT locked to the part, rotated around Y (here 3 degrees per frame; use deg/s x dt instead), with child emitters at Rate 40-80 and Speed 50-70.",
+      "Low ground fog: emitters at Speed 49 with strong downward Acceleration (-290 to -480) and Lifetime 0.7 s hug the floor.",
+      "Floor glow stack: about 16-18 flat VelocityPerpendicular emitters at a 'Floor' attachment, Size 0 -> 16-40 studs, Lifetime 1.2-1.6 s, Acceleration +0.1-0.23, mixed LightEmission -2 to 1; the same stack appears in Slashing Auras.",
+      "Showcase-only loops (while true + Emit every 5-8 s) must become one Emit call from the ability code in a real game."
+    ]
+  },
+  "zoltraak-spell": {
+    "title": "Zoltraak Spell VFX",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "spell",
+    "what": "A dark-blue magic beam spell ('Zoltraak', named after the killing spell in the anime Frieren): six identical shots arranged as a barrage, each a muzzle burst, a stretched beam body, a ground impact and lingering smoke. Built for burst playback: nothing is visible until it is emitted.",
+    "how": [
+      "Each shot is an invisible Part 'ShotEf' (7 x 7 x 36.45 studs) pitched about 40 degrees down, with a muzzle Attachment at its back end (Z -17.14) and an impact Part 'Ice' (0.001 studs) on the ground about 40 studs ahead.",
+      "Per shot 64 emitters: 17 on the muzzle attachment (dots, debris, fire shards, sparks, a Sigil, wind), 6 in the ShotEf part itself (Shape Box over the whole 36-stud body, VelocityParallel, Speed 8-257, Squash for streaks), 30 on the impact attachment '1' (flame circles, shock flashes Lifetime 0.06-0.12, crescents, bursts) and 11 smoke emitters lasting up to 3.35 s.",
+      "378 of 384 emitters are Enabled=false and carry EmitCount (1-50), EmitDelay (0) and editor attributes (TimeScale_Start/End/Duration, Size_Curve, Transparency_Curve, BaseEmitCount, BaseRate, EmitType); only the 6 Sigil emitters run continuously.",
+      "Colours: muzzle and body dark navy (#1f2730, #252f59, #32495f) with LightEmission 1 and Brightness 5-45; impact bright blue (#3271ff, #719cff); smoke pale (#b0d1ff) with LightEmission 0. 174 of 384 emitters use 4x4 or 8x8 flipbooks.",
+      "There is no trigger script in the file: whoever uses it must Emit each emitter's EmitCount (after EmitDelay) on cast."
+    ],
+    "parts": [
+      "Model with 6 x (ShotEf beam part + muzzle Attachment + Ice impact part with attachments '1' and 'Smoke')",
+      "384 ParticleEmitters, 0 scripts"
+    ],
+    "install": [
+      {"from": "Model/ShotEf (one shot)", "to": "ReplicatedStorage/VFX/Zoltraak (clone per cast; position muzzle at the hand, Ice at the hit)"}
+    ],
+    "needs": [
+      "A burst helper (like the Thunderstorm/Fireball burst function) that emits EmitCount after EmitDelay; RoMaker's VFX player should honour these attributes.",
+      "Game code to place ShotEf between hand and target and Ice at the hit point."
+    ],
+    "risks": [
+      "No logic at all: it is an effect library, not a spell.",
+      "Editor attributes (TimeScale_*, Size_Curve, Transparency_Curve) describe a slow-motion ramp and curves that Roblox itself ignores; without the plugin the timing may differ slightly from the author's preview.",
+      "The name is from an anime: rename it in a published game."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts at all.",
+    "decision": "use-as-is - a ready, well-layered beam spell (muzzle, body, impact, smoke) for burst playback; needs only an emit helper and placement code.",
+    "use": "use Zoltraak Spell VFX: clone one ShotEf, stretch/aim it from the hand to the target, move its Ice part to the hit and Emit each emitter's EmitCount; for a barrage fire the six shots 0.05-0.1 s apart.",
+    "lessons": [
+      "Beam shot as one stretched invisible box (7 x 7 x 36 studs) with Box-shaped emitters filling it: VelocityParallel, Speed 8-257, Squash for streaks, no Beam instance needed.",
+      "Split every spell into four emit groups: muzzle (17), body (6), impact (30, Lifetime 0.06-1 s) and lingering smoke (11, up to 3.35 s); total ~64 emitters per shot.",
+      "Dark-navy core with LightEmission 1 at the hand, bright blue (#3271ff / #719cff) only at the impact: the contrast sells the hit.",
+      "Effect libraries ship with Enabled=false and EmitCount attributes; nothing shows until code emits it."
+    ]
+  },
+  "black-hole": {
+    "title": "Black Hole VFX",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "spell",
+    "what": "A compact black hole: a 4.5-stud black Neon sphere wrapped in shrinking black rings, inward-sucking streaks and swirling dark smoke that reaches 50-100 studs across.",
+    "how": [
+      "MeshPart 'BlackHole' (sphere mesh 9476923044, Color (17,17,17), Material Neon, Anchored) with 3 attachments at its centre.",
+      "Attachment 1 (5 emitters): black rings Size 14 -> 0 and 0 -> 31, inward streaks Rate 120 Speed 179 VelocityParallel, dust Rate 190 Speed 50-60 Drag 12.",
+      "Attachment 2 (8 emitters): big black discs Size 63 -> 0 (Rate 20), spinning swirls RotSpeed 600-900 at TimeScale 0.45, flying shards Speed 74-201 with Drag 12.",
+      "Attachment 3 (6 emitters with EmitCount 1-6): giant shrinking discs Size 100 or 75 -> 0 on an eased curve (fast first, slow at the end), Speed under 22, TimeScale 0.4-0.65; also enabled, so they run continuously and can be burst for the 'open' moment.",
+      "Darkness recipe: Color black, LightEmission 0, LightInfluence 0 on most layers; only 5 of 19 emitters glow (LightEmission 0.45-1) and even those are near-black (#0f0716)."
+    ],
+    "parts": [
+      "MeshPart BlackHole + 3 Attachments, 19 ParticleEmitters, 0 scripts"
+    ],
+    "install": [
+      {"from": "BlackHole", "to": "ReplicatedStorage/VFX (clone at the cast point) or Workspace (decor)"}
+    ],
+    "needs": [
+      "Nothing external; pull/damage logic must come from game code."
+    ],
+    "risks": [
+      "About 840 particles/s and discs up to 100 studs: big overdraw for something 4.5 studs wide.",
+      "Pure black effects disappear on dark night maps; they are designed for bright skies."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts at all.",
+    "decision": "use-as-is - a small, self-contained dark spell core; clone it for black-hole or gravity skills.",
+    "use": "use Black Hole VFX: clone BlackHole at the target point, Emit attachment 3 for the opening burst, destroy after the skill ends.",
+    "lessons": [
+      "Implosion look: Size curves that start big and shrink to 0 on an eased curve (75 -> 0, fast first), plus inward streaks at Speed 179 with VelocityParallel.",
+      "Pure black particles: Color #000000 with LightEmission 0 and LightInfluence 0; glow layers stay near-black (#0f0716) so the hole never turns grey.",
+      "A Neon black sphere as the solid core keeps the centre readable behind the particles."
+    ]
+  },
+  "slashing-auras": {
+    "title": "Slashing Auras",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "aura",
+    "what": "Two colour variants of the same 'Monarch Dagger' aura on R6 rigs (red 'MonarchDaggerFlames' and blue 'MonarchDagger', after Sung Jinwoo from the anime Solo Leveling): a glowing floor under the feet, rising flame specks, and random slash flashes flickering in a volume around the body.",
+    "how": [
+      "HumanoidRootPart/Floor + Floor/light + Floor/light/up: 22 flat VelocityPerpendicular emitters, Size 0 -> 12-36 studs, Lifetime 1-1.6 s, Rate 2-15, Acceleration +0.23, LightEmission -5 to 1: the glowing floor disc.",
+      "'Slash Move': an invisible 32 x 15 x 29-stud Part around the body with 16 emitters (Shape Box, Rate 8-38, Lifetime 0.1-0.5 s, 4x4 OneShot slash and flash textures, Size 2-17) plus 3 big slash emitters on its attachment (Size 18-19, LightEmission -3): slashes appear at random points in the box all the time.",
+      "'floor up' (36 x 41-stud flat part): 14 Disc-shaped emitters rising (Acceleration +6 to +35, TimeScale 0.8) for flame specks, stars and dark wisps; 'Smoke' attachment: 1 rising smoke flipbook.",
+      "Red variant colours #ef9494 / #ff7164 / #ff1f40; blue variant #798eeb / #0055ff / #4658ff with the same numbers.",
+      "No scripts; everything runs while Enabled. The 'jinwoosword' Model in both rigs is empty."
+    ],
+    "parts": [
+      "Folder Auras: MonarchDaggerFlames (red, 56 emitters), MonarchDagger (blue, 56 emitters)",
+      "Each: Floor stack 22, Slash Move 19, floor up 14, Smoke 1"
+    ],
+    "install": [
+      {"from": "Auras/MonarchDagger (or MonarchDaggerFlames)/HumanoidRootPart", "to": "ReplicatedStorage/VFX (copy Floor, Smoke, 'Slash Move' and 'floor up' onto the character's HumanoidRootPart and weld the two parts)"}
+    ],
+    "needs": [
+      "'Slash Move' is unanchored and CanCollide true in the file: set CanCollide/CanQuery/CanTouch false and Massless before welding it to a character.",
+      "Works on R6 and R15 (it only uses HumanoidRootPart)."
+    ],
+    "risks": [
+      "About 930 particles/s per aura; fine for one boss or the local player, too much for every player at once.",
+      "Character theme from a commercial anime: the effect is generic, the names are not."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts at all.",
+    "decision": "use-as-is - two ready aura colourways that only need HumanoidRootPart, so they work on R6 and R15.",
+    "use": "use Slashing Auras: copy the red or blue variant's Floor, Smoke, Slash Move and floor up onto a character's HumanoidRootPart (non-colliding, massless, welded).",
+    "lessons": [
+      "Random slash flicker: one invisible box (32 x 15 x 29 studs) around the body with Box-shape emitters, Rate 8-38, Lifetime 0.1-0.5 s and 4x4 OneShot slash flipbooks.",
+      "Recolour by keeping every number and swapping only the colour sequence: red #ff1f40 / blue #0055ff variants share all Rates, Sizes and Lifetimes.",
+      "An aura that only hangs off HumanoidRootPart is rig-independent (R6 and R15)."
+    ]
+  },
+  "waterfall": {
+    "title": "Waterfall",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "environment",
+    "what": "A stylised pink/magenta anime waterfall about 76 x 35 x 13 studs: a curved falling sheet of scrolling beams, a base pool layer, splash bands and mist, spray and sparkle particles at the bottom.",
+    "how": [
+      "19 Beams on invisible anchored parts: the fall itself uses 8 Beams with CurveSize0 7 / CurveSize1 -2.33 (the lip arc), Width about 15, TextureMode Wrap with TextureLength 47-467 and TextureSpeed 0.5-1, LightEmission 0.25.",
+      "Pool and base layers: 8 straight Beams (Width 11-15, TextureLength 0.1-0.77 Stretch, TextureSpeed 1-2, Segments 28) stacked at different transparencies to fake depth.",
+      "Splash bands: 3 Beams with CurveSize0 10, Width 8-15, TextureSpeed 0-3.",
+      "Base particles (10 emitters, about 430/s): mist puffs Rate 50 Lifetime 2 s, foam flipbooks Rate 12-150 Lifetime 0.13-0.75 s, droplets Speed 36-41 with gravity -100, sparkles rising at +23.",
+      "Colours #ffaaff / #ff00ff / #ffffff; two of the beams are disabled in the file."
+    ],
+    "parts": [
+      "Folder wf: 4 Models of invisible parts, 19 Beams, 10 ParticleEmitters, 0 scripts"
+    ],
+    "install": [
+      {"from": "wf", "to": "Workspace (map decor; rotate/scale to the cliff)"}
+    ],
+    "needs": [
+      "Recolour to blue/white for normal water (only the Beam and emitter colour sequences change)."
+    ],
+    "risks": [
+      "Pink by design: in a realistic map it reads as magic water, not water.",
+      "Beams do not scale with the model's Scale tool in older Studio versions: check widths after resizing."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts at all.",
+    "decision": "use-as-is - a ready stylised waterfall for magic or anime maps; recolour for plain water.",
+    "use": "use Waterfall: insert the wf folder at a cliff edge; recolour the Beams and emitters to blue/white unless the map wants magic pink water.",
+    "lessons": [
+      "Beam waterfall: CurveSize0 7 / CurveSize1 -2.33 for the lip arc, TextureMode Wrap, TextureLength 47-467, TextureSpeed 0.5-1, several stacked layers at different transparency.",
+      "Base of a waterfall = mist (Rate 50, Lifetime 2 s) + foam flipbooks (Lifetime 0.13-0.75 s) + droplets with gravity -100; the beams alone look flat."
+    ]
+  },
+  "magic-portal": {
+    "title": "Magic Portal",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "environment",
+    "what": "An ancient stone portal prop (platform, arch, steps, a tree) about 15 x 16 x 14 studs with a blue swirling portal surface, rising specks, bubbles, falling leaves, smoke and two blue SpotLights.",
+    "how": [
+      "6 MeshParts: platform, PreArc, Stupeni (steps), tree, Arc, LOW (uploaded mesh ids, anchored, colliding).",
+      "Invisible 'Portal' part (14 x 1.4 x 13) with an Attachment holding 9 flat VelocityPerpendicular rings (Realistic Portal Opening 8x8, Shocked Circle, Energy Vague, Water18; Rate 2-11, Lifetime 0.56-1.12 s, Brightness 20-25, blue #254b7d / #3b6597 / #55aaff).",
+      "A child attachment adds smoke (gravity -14.6), glow lights, bubble dots (LightEmission 4, Brightness 30), light shards; a second invisible part in the arch adds specks rising at +21, confetti/circles (EmitCount 100), falling leaves (#50ff61, gravity -13.9) and small fire/splash flipbooks.",
+      "2 SpotLights Brightness 7.78, Range 16, #55aaff; a rune 'Clover Shield' on attachment 'L'; a 'Slash' attachment with wind crescents.",
+      "34 emitters carry EmitCount (EmitDelay 0.66 on the portal rings and smoke: an 'opening' burst for code to fire) but all 38 are Enabled, so the portal idles on its own."
+    ],
+    "parts": [
+      "Folder AniPortal / Model AncPortal: 6 MeshParts, Portal part + arch part, 38 ParticleEmitters, 2 SpotLights, 0 scripts"
+    ],
+    "install": [
+      {"from": "AniPortal/AncPortal", "to": "Workspace (map prop; add a Touched/ProximityPrompt teleport in game code)"}
+    ],
+    "needs": [
+      "Teleport or zone logic from game code; the prop does nothing on its own."
+    ],
+    "risks": [
+      "About 500 particles/s always on; fine for one hub portal.",
+      "Emitter names ('Circles [Pink]', 'Confetti [Pink]') show they were recoloured from a pink kit; some textures may still carry pink tints."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts at all.",
+    "decision": "use-as-is - a finished hub/world portal prop; wire teleport logic around it.",
+    "use": "use Magic Portal: insert AncPortal in the hub, add a ProximityPrompt or zone on the Portal part that teleports, and Emit the EmitCount bursts when it opens.",
+    "lessons": [
+      "Portal surface: 6-9 flat VelocityPerpendicular rings with 8x8 'portal opening' flipbooks, Lifetime 0.56-1.12 s, Rate 2-11, Brightness 20-25, layered dark-to-light blues.",
+      "Give a prop portal life with gravity in both directions: specks rising at +21, leaves and smoke falling at -14.",
+      "Two coloured SpotLights (Range 16, Brightness 7.8) aimed out of the arch sell the glow on the stone."
+    ]
+  },
+  "m1-combat-r6": {
+    "title": "M1 Combat Animations",
+    "author": "unknown (no credit, licence or readme inside)",
+    "category": "combat",
+    "what": "A 4-hit R6 fist M1 combo (three alternating punches and a spinning kick finisher) plus a 3 s fist guard idle and two single-pose idle stubs.",
+    "how": [
+      "R6 rig with AnimSaves and IKSaves (Animation Editor saves); a Torso 'Ease' folder (Type Sine, Direction In) and 153 IntValue 'Null' look like a Moon Animator export.",
+      "All 437 poses are Linear with dense keys (every 1-6 frames at 60 fps): the spacing is baked into the keys, not into easing styles.",
+      "Priority Action on all clips; no KeyframeMarkers, so the hit time is not marked.",
+      "Strike timing (measured from the fastest key segment): M1_1 0.833 s, torso snaps 54 degrees in one frame at 0.483-0.500 s; M1_2 0.833 s, right arm swings back over 0.383-0.467 s, then the torso turns 104 degrees at 0.467-0.500 s; M1_3 0.833 s, torso 41 degrees and left arm about 160 degrees at 0.467-0.500 s; M1_4 0.967 s, torso turns about 300 degrees through the clip and the right leg kicks out to 88 degrees at 0.467-0.500 s.",
+      "The combo chains: the last pose of each hit equals the first pose of the next (torso yaw -58 at the end of M1_1 and start of M1_2, 69 between M1_2 and M1_3, 132 between M1_3 and M1_4; arms match too).",
+      "Hits 1-3 key only Torso, Head and arms (legs keyed at identity), so they layer over walking; only M1_4 keys a leg.",
+      "Fist Idle final: 3 s loop, 27 keys, guard with both arms raised (shoulders 144-160 degrees), breathing under 5 degrees and 0.07 studs. Fist Idle / Fist Idle2: one key each (length 0)."
+    ],
+    "parts": [
+      "M1_1 (0.833 s), M1_2 (0.833 s), M1_3 (0.833 s), M1_4 (0.967 s, spin kick)",
+      "Fist Idle final (3.0 s loop), Fist Idle and Fist Idle2 (single poses)",
+      "R6 rig model, 0 scripts"
+    ],
+    "best": [
+      "M1_1",
+      "M1_2",
+      "M1_3",
+      "M1_4",
+      "Fist Idle final"
+    ],
+    "install": [
+      {"from": "library/animations/M1 Combat Animations/*.anim.json", "to": "Animate page (plays as R6); publish under the owner's account for animation ids"}
+    ],
+    "needs": [
+      "R6 characters (the clips stay R6, no auto-convert); for R15 games use them as timing reference only.",
+      "Combat code must fire the hit at about 0.48 s (0.50 s for M1_4) because the clips have no markers."
+    ],
+    "risks": [
+      "No hit markers and no end-of-combo recovery clip back to Fist Idle final (M1_4 ends with the torso turned 41 degrees, the idle is at 18): blend with a fade of about 0.15-0.2 s.",
+      "Two of the seven clips are single-pose stubs."
+    ],
+    "licence": "none found",
+    "safety": "clean - no scripts at all.",
+    "decision": "use-as-is - a clean, chained 4-hit M1 combo with a guard idle for R6 combat games; timing reference for R15.",
+    "use": "use M1 Combat Animations: play M1_1-M1_4 in order on each click (reset after about 1 s idle), deal the hit at 0.48 s, loop Fist Idle final while fists are out.",
+    "lessons": [
+      "M1 combo timing: 0.83 s per punch, 0.97 s for the finisher; the strike lands at 0.47-0.50 s (about 58 % into the clip): long antic (~0.45 s), 1-2 frame snap, ~0.35-0.47 s settle.",
+      "Contact = 1-2 frames at 60 fps in which the torso yaws 41-104 degrees (head follows by up to 86 degrees); the arm or leg finishes its reach in the same 2-3 frames.",
+      "Chain combos by making each hit's last pose the next hit's first pose (torso yaw -58 / 69 / 132), so the combo plays without blend pops.",
+      "Alternate torso direction each hit and end on a different limb: three punches swapping sides, then a ~300 degree spin into a right-leg kick (88 degrees) as the finisher.",
+      "Keep legs out of the first hits so the combo layers over walking; only the finisher plants and kicks.",
+      "Baked Linear keys every 1-3 frames around the hit carry the spacing; easing styles are not needed when keys are that dense."
+    ]
+  }
+}

@@ -1,0 +1,692 @@
+{
+  "outline-icons-20": {
+    "author": null,
+    "category": "icons",
+    "what": "20 cartoon game-UI icons, 512x512 PNG with transparent background: chest, coins, key, lock/unlock, heart, lightning, arrows and media controls, plus one plain square panel.",
+    "how": [
+      "Cartoon flat style: thick black outline (~16 px on 512, ~3%) and a hard black drop shadow offset down-right, no blur",
+      "Two flat tones per fill (darker rim, lighter inset) plus one pale highlight pill top-left; no gradients",
+      "Saturated palette: red, royal blue, lime green, purple, bronze, silver, gunmetal",
+      "Named <Thing><Colour>.png (CheckmarkRed, KeySilver); '20' = 19 icons + 1 panel; Mac zip junk skipped"
+    ],
+    "parts": [
+      "Arrows and controls: 9 (Up, Down, Left, Right, Play, Pause, Plus, Minus, Sort)",
+      "Confirm/close: 2 (CheckmarkRed, CloseGreen)",
+      "Loot and currency: 4 (BronzeChest, CoinPurple, CoinsPMetall, KeySilver)",
+      "Status: 4 (HeartPurple, LightningBlue, LockBronze, UnlockBronze)",
+      "Panel: 1 (Raspberry_Panel)"
+    ],
+    "needs": [
+      "Upload each image to Roblox before an ImageLabel can show it",
+      "Find the original download page for author and terms"
+    ],
+    "risks": [
+      "No licence, readme or author: terms unknown",
+      "Odd colour/meaning pairs (green Close, red Checkmark)",
+      "CheckmarkRed and LightningBlue reuse names from Free Icons 20 with different art"
+    ],
+    "licence": "No licence text in the zip. Unknown terms: treat as free-model use (own games, no resale, credit the author if found).",
+    "safety": "clean - images only, no scripts",
+    "decision": "use-as-is - consistent, sharp, high-res HUD set that fits simulator games; confirm terms once the source is known.",
+    "best": [
+      "Arrows and media controls for menus",
+      "Loot set: BronzeChest, KeySilver, LockBronze/UnlockBronze",
+      "HeartPurple and LightningBlue for health/energy HUD"
+    ],
+    "lessons": [
+      "Recipe: 512 px canvas, black outline ~3% of width, hard black shadow offset ~2% down-right, no blur",
+      "Shade with two flat tones (rim ~25% darker) plus one highlight pill top-left instead of gradients",
+      "Leave ~10% padding so icons read at 48-64 px",
+      "Name files <Object><Colour> so the AI can ask for colour variants"
+    ]
+  },
+
+  "naro-icon-pack": {
+    "author": "Naro (NarekArts on X, thecolourfulsuit on itch.io)",
+    "category": "icons",
+    "what": "Free starter edition of the NARO pack: 364 glossy cartoon game icons (91 designs x 4 outline variants) in Currencies, General, Items and UI folders, ~800x800 PNG with transparency.",
+    "how": [
+      "Glossy semi-3D cartoon: vertical gradients, bright rim light on the top edge, glassy reflection on the lower half, slight extruded depth",
+      "Each design in 4 files: base (~2% outline in a darker shade of the fill), BlackStroke, WhiteStroke (thick sticker outlines), NoStroke",
+      "800x800, with off-by-one crops (801x800 etc.) on about a third of files",
+      "PascalCase <Thing>[Variant].png; typos such as NoSTroke, NOStroke, BluePotionnNoStroke, CoinChest1NoStroke"
+    ],
+    "parts": [
+      "Currencies: 80 files / 20 designs (cash, coin, gem as single, pile, stack, chest, vault)",
+      "General: 156 / 39 (backpack, gifts, eggs, crown, rebirth, pet paw, portal, spin wheel, trophy, trade, store...)",
+      "Items: 52 / 13 (potions, coils, dice, magnet, shield, sword)",
+      "UI: 76 / 19 (arrows, bell, info, lock/unlock, map pin, sound on/off, tick, X, upgrade)"
+    ],
+    "needs": [
+      "Upload chosen PNGs before use; downscale to 256-512 px first",
+      "Pick one stroke variant per game"
+    ],
+    "risks": [
+      "README gives no licence terms; it is mostly an upsell for a paid Premium pack",
+      "1 px size differences and filename typos break simple name matching",
+      "Heavy files (190-430 KB each)"
+    ],
+    "licence": "README.pdf states no terms, only that the free pack gives developers 'ready-to-use icons for their projects'. Commercial use, credit and redistribution not addressed: use in own games, credit Naro, don't share raw files.",
+    "safety": "clean - images and a PDF only, no scripts",
+    "decision": "use-as-is - the largest, most complete simulator icon set in this wave; credit Naro and keep the raw files private.",
+    "best": [
+      "Currencies chest/vault/pile tiers for shops and rewards",
+      "General: Rebirth, Egg, PetPaw, SpinWheel, Codes, Trophy",
+      "UI: SoundOn/Off, TickButton/XButton, arrows, locks"
+    ],
+    "lessons": [
+      "Recipe: light-top gradient fill, thin bright rim on the top edge, glassy ellipse reflection on the lower half",
+      "Offer outline variants: ~2% darker-hue outline, plus 3-4% black or white sticker strokes for busy backgrounds",
+      "Draw value tiers (single, pile, chest, vault) per currency for upsell screens",
+      "Validate a strict <Thing><Variant> name grammar"
+    ]
+  },
+
+  "free-icons-20": {
+    "author": null,
+    "category": "icons",
+    "what": "Only 10 images despite the title: 8 cartoon icons at 512x512 (checkmark, coins, hourglass, lightning, star, infinite heart, unlock, volume off) and two 512x256 studded panels.",
+    "how": [
+      "Thick black outline (~3%) like Outline Icons 20, shaded with flat 3-tone facets (star, lightning) or material texture (wood grain)",
+      "Faint square Roblox-stud pattern inside many fills; panels are stud-covered rounded rectangles",
+      "PNG with alpha; names <Thing><Colour>.png, one with a space ('Volume off.png'); likely the same unnamed artist as Outline Icons 20"
+    ],
+    "parts": [
+      "Icons: 8 (CheckmarkRed, CoinsBronze, Hourglass, LightningBlue, StarBronze, UnlimitedHeart, UnlockGold, Volume off)",
+      "Panels: 2 (Blue_Panel, DarkGreen_Panel)"
+    ],
+    "needs": [
+      "Upload before use",
+      "9-slice the panels (ScaleType Slice) when stretched"
+    ],
+    "risks": [
+      "No licence, readme or author",
+      "Title says 20, pack has 10",
+      "Name clash with Outline Icons 20 (CheckmarkRed, LightningBlue); a file name with a space"
+    ],
+    "licence": "No licence text in the zip. Unknown terms: own games at most, no resale.",
+    "safety": "clean - images only, no scripts",
+    "decision": "use-as-is - small, but fills gaps next to Outline Icons 20 (timer, star, sound off, panels); confirm terms.",
+    "best": [
+      "Hourglass and UnlimitedHeart for timers and lives",
+      "StarBronze and CoinsBronze for rewards",
+      "Studded panels as button backgrounds"
+    ],
+    "lessons": [
+      "Faceted shading (2-3 flat tones split along ridges) gives a gem look without gradients",
+      "A faint stud texture in the fill makes icons feel native to Roblox",
+      "Show 'off' by laying a red X over a white glyph"
+    ]
+  },
+
+  "cartoon-ui-icons-1": {
+    "author": null,
+    "category": "icons",
+    "what": "Small cartoon UI kit: 8 icons at 512x512 (arrows, check, cross, gem, settings, shop, sound) and 15 flat buttons in 3 sizes x 5 colours.",
+    "how": [
+      "Flat cartoon: thick black outline, white glyphs with a pale blue/lavender lower band faking extrusion, no gradients",
+      "Buttons: flat colour, darker bottom band (bevel), black outline; Blue, Green, Grey, Orange, Red",
+      "Icons 512x512; buttons Long 263x69, Mid 193x89, Small 73x79; PNG with alpha",
+      "Names Button_<Size>_<Colour>.png and plain names (Check.png); 3-line README"
+    ],
+    "parts": [
+      "Icons: 8 (Arrow_Left, Arrow_Right, Check, Cross, Gem, Settings, Shop, Sound)",
+      "Buttons: Long 5, Mid 5, Small 5 (one per colour)"
+    ],
+    "needs": [
+      "Upload before use",
+      "Buttons need ScaleType Slice + SliceCenter to stretch without blur; labels via TextLabel"
+    ],
+    "risks": [
+      "Low-res buttons blur if scaled up without 9-slice",
+      "Licence forbids redistributing or repackaging the icons",
+      "No sound-off or pressed states"
+    ],
+    "licence": "README.txt: 'Free for personal and commercial use'; no resale, repackaging or redistribution as your own; credit appreciated, not required.",
+    "localOnly": true,
+    "safety": "clean - images and a 3-line README, no scripts",
+    "decision": "use-as-is - commercial use allowed and the matching buttons speed up menus; keep files local.",
+    "best": [
+      "Button set (3 sizes x 5 colours)",
+      "Check and Cross for confirm dialogs",
+      "Settings, Shop, Sound for the HUD"
+    ],
+    "lessons": [
+      "Recipe: white glyph + pale blue band ~4% below for thickness + thick black outline reads on any background",
+      "Cheap bevel: base colour + 15-20% darker band over the bottom quarter + black outline",
+      "One shape per size in several colours makes states a recolour, not new art"
+    ]
+  },
+
+  "timer-overlays": {
+    "author": "AkieDev (shared free by Template Labs)",
+    "category": "overlays",
+    "what": "12 badge overlays for limited-time offers: black rounded square with a white hourglass and a bold white label (15 Mins to 24 Hours, plus Now!).",
+    "how": [
+      "Flat monochrome: black rounded square, white hourglass in the top ~55%, heavy white caps text in the bottom ~30%",
+      "All 287x287 PNG with alpha",
+      "Named by duration (15Mins, 1Hour, 24Hours, Now!); text baked in English"
+    ],
+    "parts": [
+      "Minutes: 3 (15, 30, 45)",
+      "Hours: 8 (1, 2, 3, 4, 5, 6, 12, 24)",
+      "Now!: 1"
+    ],
+    "needs": [
+      "Upload before use",
+      "Credit AkieDev"
+    ],
+    "risks": [
+      "Baked text: no localisation or other durations",
+      "Odd 287 px size",
+      "README ends with an all-rights-reserved line and promotes Template Labs' Discord and stores"
+    ],
+    "licence": "README PDF: free for Roblox projects, shared with the creator's permission, credit AkieDev; '(c) Template Labs. All Rights Reserved.' grants no redistribution.",
+    "localOnly": true,
+    "safety": "clean - images and a PDF only, no scripts",
+    "decision": "use-as-is - ready-made shop/offer badges; credit AkieDev and keep files local.",
+    "best": [
+      "Now! for live events",
+      "1Hour and 24Hours for daily offers",
+      "15Mins and 30Mins for short boosts"
+    ],
+    "lessons": [
+      "Overlay recipe: black tile + white glyph + 1-2 word bold caps label",
+      "Better: one hourglass image + live TextLabel instead of one image per duration",
+      "Corner radius ~10% of size matches Roblox UICorner"
+    ]
+  },
+
+  "ultimate-rpg-r6": {
+    "author": "robloxanimations.com (BuiltByBit resource 113302, v2.0)",
+    "category": "combat",
+    "what": "Paid R6 pack of 81 KeyframeSequences for an RPG: 11 weapon sets, blocks, dashes, gathering/fishing/mining, eating and drinking, enemy patrol moves and a goblin boss with combos and a defeat.",
+    "how": [
+      "One flat folder, names '<Weapon or Activity> - <Move>' (Sword - Slash 1); Animation List.txt repeats them",
+      "R6; most clips baked at 60 fps, ~20 are sparse 1-9 keyframe poses; converted R15 copies have 10 joints (no waist, hands, feet)",
+      "Priorities mostly Action3/Action4; 21 loops",
+      "Markers on 7 clips only: Hit (Gauntlet - Eruption Strike), HitBase (Goblin Boss combos), FallGround/VanishingStart/VanishingEnd (Goblin Boss - Defeat)",
+      "Only script: a README Script that is just a comment"
+    ],
+    "parts": [
+      "Melee weapons: 36 (sword, greatsword, dagger, rune blade, shield, gloves, gauntlet, drill: 3-hit chains 0.5-1.3 s, heavies, draws, stances)",
+      "Ranged: 7 (bow, crossbow)",
+      "Blocks 4 + directional dashes 4 (1.0 s)",
+      "Life skills 10 (fishing, mining, harvesting, axe, repair); consumables 5",
+      "Enemies: 4 grunt moves + goblin boss 5 combos (1.0 s) and defeat (3.0 s); misc 5"
+    ],
+    "needs": [
+      "R6 rig; publish under the owner's account for IDs",
+      "Weapon/tool models not included; hit timing missing on ~74 clips"
+    ],
+    "risks": [
+      "Uneven: ~20 stubs (2-key guard blocks and draws, 2-key hit reaction, 6 s Battle Cry with 9 keys)",
+      "R6 to R15 conversion loses waist twist and hand/foot detail",
+      "_licenses download record holds the owner's BuiltByBit username and user ID"
+    ],
+    "licence": "LICENSE-NOTICE.txt only says the BuiltByBit resource EULA chosen at purchase governs use, commercial use, sharing and redistribution. Assume own games only, no redistribution or resale.",
+    "localOnly": true,
+    "safety": "clean - one README Script that is only a comment",
+    "decision": "study-only - R6, paid and uneven; mine the RPG move list, chain timing and boss markers, use clips directly only in R6 games.",
+    "best": [
+      "Rune Blade - Strike 1 / 2 / 3",
+      "Goblin Boss - Combo Strike 2",
+      "Evasion - Left Dash / Right Dash",
+      "Mining - Pickaxe Swing",
+      "Goblin Boss - Defeat",
+      "Adventurer Run"
+    ],
+    "lessons": [
+      "RPG coverage: per weapon a stance, 3-hit chain, heavy and draw; plus blocks, 4-way dashes, gathering, consumables, enemy patrol/pursuit, boss combos and defeat",
+      "Lengths: dagger slash 0.6 s, sword 0.8 s, greatsword 1.0 s, rune blade 1.25 s, dash 1.0 s",
+      "Boss hit just past the middle (HitBase 0.52 of 1.0 s); a death clip marks FallGround and Vanishing for VFX and despawn",
+      "Tool swings ~0.92 s at Action3/4 repeat cleanly"
+    ]
+  },
+
+  "monster-slayer-r6": {
+    "author": "robloxanimations.com (BuiltByBit resource 112910, v2.0)",
+    "category": "combat",
+    "what": "Paid R6 monster-hunter pack: 99 distinct KeyframeSequences (one duplicated) for a greatweapon, sidearm gun, claw/leech/hex skills, dashes, stuns and emotes, plus an R6 preview rig with a weapon and 30 AnimSaves copies.",
+    "how": [
+      "Folders = move types: Greatweapon (Strength, Speed/BladeSlide, Defense, GuardedThrust), Gun, ClawSkills, Aerial, Hex, Leech, Dashes, Stuns, Emotes",
+      "Paired moves end in '- Attacker' / '- Target' (or Hit / Miss / Target Reaction) and start together on two characters",
+      "R6, mostly 60 fps; ~300 gameplay markers: Hit, Start, Shot1-6, Jump, Land, Slam, Windup, Miss, Grab/Grabbed, Teleport, Charge/Blast, Sweep, Kick",
+      "Every clip also has RA_WATERMARK markers; root holds an RA_ProvenanceManifest (inert purchase tracing)",
+      "Scripts: README comment and Roblox's stock R6 Animate LocalScript in the preview rig"
+    ],
+    "parts": [
+      "Greatweapon: 30 (strikes 1.1-4.1 s, blade slide, braced thrust, guard counters)",
+      "Gun: 7 (1.1-3.1 s, Shot markers); claw 8, leech 7, hex 5, aerial 3",
+      "Dashes: 11 (0.42-0.5 s)",
+      "Stuns and reactions: 15 (0.25-2.5 s)",
+      "Stances, Hunter Sequence combos, Burst Rush pair, 3 emotes"
+    ],
+    "needs": [
+      "R6 rig; weapon models only on the preview rig",
+      "Two characters for paired clips; game wires VFX/sound/hitboxes to markers"
+    ],
+    "risks": [
+      "RA_WATERMARK markers survive in all 130 converted .anim.json files and provenance has a per-copy owner nonce: traceable, never share",
+      "'Double Cleaving Strike' exists twice; AnimSaves copies duplicate library clips",
+      "_licenses download record holds the owner's BuiltByBit username and user ID"
+    ],
+    "licence": "LICENSE-NOTICE.txt: governed by the BuiltByBit resource EULA chosen at purchase; no terms copied in. Assume own games only, no redistribution or resale.",
+    "localOnly": true,
+    "safety": "clean - README comment Script plus Roblox's stock R6 Animate script (no require, HTTP or remotes)",
+    "decision": "study-only - best marker and attacker/target reference in this wave, but R6 and paid; use directly only in R6 games.",
+    "best": [
+      "Overcharged Aimed Shot",
+      "Claw Snare - Attacker + Claw Snare - Target",
+      "Airborne Impact",
+      "High Finishing Strike",
+      "Burst Step - Forward / Backward / Left / Right",
+      "Heavy Recoil Reaction"
+    ],
+    "lessons": [
+      "Marker grammar: Start, Windup or Charge, Hit (or Shot1..n), End; Jump/Down/Land/Slam for aerials; Grab/Grabbed/GrabConfirmed for throws",
+      "Paired grabs: attacker clip holds the markers, target clip is short (0.37-1.4 s) and starts on Grabbed",
+      "Hit ~36% into a finisher (0.42 of 1.17 s), ~72% into a jump slam (1.0 of 1.38 s)",
+      "Dashes 0.42-0.5 s; light stuns 0.45-0.66 s, heavy/launch 1.3-2.5 s"
+    ]
+  },
+
+  "soul-sword-r6": {
+    "author": "robloxanimations.com (BuiltByBit resource 113039, v1.1.1)",
+    "category": "weapons",
+    "what": "R6 anime sword-combat pack, 184 KeyframeSequences: a 65-clip soul-reaper skill set, 15 movement clips (dashes, air dash, dash cancels, climb, ledge grab) and full move sets for 7 weapons plus fists.",
+    "how": [
+      "Folders: Soul Sword Skillset Pack, Movement, Combat/<Weapon> (Dualsword, Dagger, Bow, Greatsword, Katana, Scythe, Rapier, Combat)",
+      "Each weapon repeats one template: LightAttack1-5, Critical, Block, BlockReact, Parry, ParryHit1/2, Grip + GripVictim, CustomIdle",
+      "Skills use Startup/Loop/End triples (CrusherStart/Looping/Ending) and User/Victim pairs",
+      "R6, mostly 60 fps; names end '_KeyframeSequence'; RA_WATERMARK on every clip, only 4 gameplay markers in the pack",
+      "Script: 74-line README comment (setup tips, licence)"
+    ],
+    "parts": [
+      "Skillset: 65 (0.23-9.45 s)",
+      "Movement: 15 (dashes 0.67-1.03 s, AirDash, DashCancel L/R, climb, ledge grab)",
+      "Weapons: Dualsword 14, Dagger 15, Bow 7, Greatsword 13, Katana 9, Scythe 15, Rapier 13; fists/general 18",
+      "Per weapon: light hits 0.72-0.78 s, Critical 1.0-1.5 s, Parry 0.5 s, ParryHit 0.33 s"
+    ],
+    "needs": [
+      "R6 rig; weapons and VFX not included",
+      "Hit markers must be added; two characters for grab and User/Victim pairs"
+    ],
+    "risks": [
+      "Not flagged paid, but licence forbids redistribution and library/animations/Soul Sword R6 (184 watermarked clips), its _licenses folder (download record with the owner's BuiltByBit username/ID) and imports folder have no .gitignore",
+      "Skill names copy Bleach terms (Cero, Bala, Byakurai)",
+      "Leftovers: _OLD clips (one single-keyframe, one at Core priority), near-duplicate dashes; R6 only"
+    ],
+    "licence": "In-file README: 'You may use these animations inside your own Roblox experiences.' No resale, redistribution, leaks, reuploads or repackaging; BuiltByBit EULA also applies.",
+    "localOnly": true,
+    "safety": "clean - one README comment Script; RA_* provenance data is inert",
+    "decision": "study-only - excellent weapon-template matrix and skill structure, but R6, almost marker-less and no-redistribution; keep local.",
+    "best": [
+      "Katana KeyframeSequences LightAttack1-5",
+      "Greatsword KeyframeSequences Critical_KeyframeSequence",
+      "BladeCounterStance + BladeCounterSlash",
+      "CrusherStart / CrusherLooping / CrusherEnding",
+      "WDash / ADash / SDash / DDash + DashCancelLeft/Right",
+      "LedgeGrab + ClimbUp"
+    ],
+    "lessons": [
+      "Weapon template for any weapon: idle, 5 light hits, critical, block loop, block react, parry, 2 parry-hit reactions, grab + victim",
+      "Light hits 0.72-0.78 s, crits 1.0-1.5 s, reactions 0.33 s",
+      "Abilities as Startup (0.6-1.1 s), looping Loop (0.5-1.0 s), End (0.5-1.1 s) so gameplay sets duration",
+      "Battleground movement kit: 4-way dash, air dash, dash cancels, climb, ledge grab"
+    ]
+  },
+
+  "r6-emote-pack": {
+    "author": null,
+    "category": "emotes",
+    "what": "Free R6 model: a grey R6 dummy whose AnimSaves holds 19 looping dance emotes from 0.7 to 36 s.",
+    "how": [
+      "R6 dummy + Model 'AnimSaves' with 19 KeyframeSequences (Animation Editor save layout)",
+      "All Loop=true at Action priority, no markers, 60 fps bakes (Bro 30 fps)",
+      "Single CamelCase names (BoogieDown, ElectroShuffle); no scripts"
+    ],
+    "parts": [
+      "Short loops under 2 s: 4 (Caipirinha, LDance, DarkWalk, Floss)",
+      "Medium 3-8 s: 11 (Ballin, BoogieDown, Shuffle, LaPrimavera, TidyDance, Kick, LagTrain, Bro, WeirdAnimeDance, FiveMoreHours, ElectroShuffle)",
+      "Long 10 s+: 4 (Vibing, Jumpstyle, GarfieldDance, JapaneseDance 36 s)"
+    ],
+    "needs": [
+      "R6 rig, or the converted R15 copies (10 joints)",
+      "Publish under the owner's account"
+    ],
+    "risks": [
+      "No author, licence or readme",
+      "Several recreate Fortnite/meme dances (Floss, Boogie Down, Electro Shuffle, L dance): IP and moderation risk",
+      "JapaneseDance is 36 s with fast spins, hard to loop; R6 only"
+    ],
+    "licence": "No licence text; free Roblox model by an unknown author. Unknown terms: own games at most, no resale.",
+    "safety": "clean - no scripts",
+    "decision": "study-only - unknown author, R6 only and partly Fortnite/meme copies; useful as dance timing reference.",
+    "best": [
+      "Jumpstyle",
+      "ElectroShuffle",
+      "GarfieldDance",
+      "Ballin",
+      "Vibing"
+    ],
+    "lessons": [
+      "Dance loops cluster at 3-10 s, Action priority, Loop=true; gag loops 0.7-1.6 s",
+      "Good dances drive the legs as hard as the arms; first and last pose must match",
+      "Free packs often ship as rig + AnimSaves; the importer should always read AnimSaves"
+    ]
+  },
+
+  "emote-pack-32": {
+    "author": null,
+    "category": "emotes",
+    "what": "Free model with 32 emotes, each saved for R6 and R15 (71 clips): dances, gestures, rest poses and prop emotes such as Toilet Sit, Couch Nap, Surfer and Ice Cream Cart.",
+    "how": [
+      "One folder per emote with R6 and R15 subfolders; two-part emotes (Toilet Sit Idle + Sit, Dap Up Idle + Dap, Shadow Step Idle + Dash) and a Coconut Launch Cannon prop clip",
+      "Names '<Emote> <Rig> <Part>_KeyframeSequence' with SourceAnimationId attributes",
+      "Mixed 24/25/30/60 fps, Moon Animator easing folders; mostly Action loops; no markers, no scripts"
+    ],
+    "parts": [
+      "Dances: 12 (Orange Justice, Boogie Down, Take the L, Kazotsky Kick, Zombie, Breakdance, The Star...)",
+      "Gestures: 8 (Thumbs Up, Dap Up, Dramatic Bow, Threaten, Beatbox, Head Juggle, Trick or Treat, T-Pose)",
+      "Rest poses: 6 (Floating Meditation, Sunbath, Couch Nap, Toilet Sit, Blossom Break 26 s, The Honored One)",
+      "Prop/ride: 4 (Surfer, Ice Cream Cart, Coconut Launch, Reaper's Ride); movement gags: 2 (Shadow Step, Shadow Emerge)"
+    ],
+    "needs": [
+      "Props not included",
+      "R6 and R15 copies published separately"
+    ],
+    "risks": [
+      "No author or licence",
+      "IP copies: Fortnite (Orange Justice, Take the L, Boogie Down), TF2 (Kazotsky Kick), Jujutsu Kaisen (The Honored One)",
+      "R15 versions never bend the waist (UpperTorso static in all 35): retargeted from R6 and stiff",
+      "Filler holds (Sunbath 7 keys over 5 s, T-Pose 1 key); Cannon clip converted with 0 joints"
+    ],
+    "licence": "No licence text; free Roblox model by an unknown author. Unknown terms: own games at most, no resale.",
+    "safety": "clean - no scripts",
+    "decision": "use-as-is - the only free emote set with matching R6 and R15 copies; ship the generic emotes, skip the Fortnite/TF2/anime copies.",
+    "best": [
+      "Dramatic Bow R15",
+      "Dap Up R15 Dap",
+      "Floating Meditation R15",
+      "Zombie Dance R15",
+      "Breakdance R15",
+      "Beatbox R15"
+    ],
+    "lessons": [
+      "Ship every emote for both rigs with identical lengths so one emote wheel serves R6 and R15",
+      "Split interactive emotes into entry + loop (Toilet Sit: Sit 2.7 s, then Idle loop)",
+      "Typical emote: 2-7 s loop at Action priority; gags 0.5-1 s",
+      "Always animate the R15 waist; its absence makes these copies look flat"
+    ]
+  },
+
+  "hammer-greatsword-r15": {
+    "author": "robloxanimations.com (BuiltByBit resource 112908, v2.0)",
+    "category": "weapons",
+    "what": "Paid R15 heavy-weapon pack: 25 KeyframeSequences for Warhammer, Giant Hammer, Greatsword and Sword - multi-hit combos, draws, runs and split upper/lower-body idles.",
+    "how": [
+      "One flat folder, names '<Weapon> - <Move>'; Animation List.txt",
+      "R15, 15 joints, keyed at 15-30 fps (not 60 fps bakes)",
+      "All 13 combo clips carry 'hit' (damage frame) and 'next' (input window for the next hit); 'skill' on Giant Hammer Combo 4",
+      "Idles split into Upper-Body and Lower-Body clips for layering over a run",
+      "Only script: README comment"
+    ],
+    "parts": [
+      "Sword: 7 (combo 1-3 at 0.98-1.2 s, draw, run, upper/lower idle)",
+      "Warhammer: 6 (combo 1-2 at 1.5-1.8 s, draw, run, idles)",
+      "Greatsword: 8 (combo 1-4 at 2.2-3.0 s, draw, run, idles)",
+      "Giant Hammer: 4 (combo 1-4 at 2.0-3.1 s)"
+    ],
+    "needs": [
+      "Weapon models welded to RightHand (not included)",
+      "Combo controller reading 'hit' and 'next'"
+    ],
+    "risks": [
+      "7 combo clips wrongly set Loop=true (Giant Hammer 1-4, Greatsword 1 and 4, Sword 3)",
+      "Warhammer idles at Core priority; Greatsword - Run is one static keyframe",
+      "_licenses download record holds the owner's BuiltByBit username and user ID"
+    ],
+    "licence": "LICENSE-NOTICE.txt: governed by the BuiltByBit resource EULA chosen at purchase; no terms copied in. Assume own games only, no redistribution or resale.",
+    "localOnly": true,
+    "safety": "clean - one README comment Script",
+    "decision": "use-as-is - R15 combos with hit/next markers drop into a combo system in the owner's games once loop flags are fixed; never bundle.",
+    "best": [
+      "Greatsword - Combo Strike 4",
+      "Giant Hammer - Combo Strike 4",
+      "Sword - Combo Strike 1",
+      "Warhammer - Combo Strike 1",
+      "Sword - Upper-Body Idle + Sword - Lower-Body Idle"
+    ],
+    "lessons": [
+      "Combo markers: 'hit' at 30-38% of the clip, 'next' at 45-68% (Sword 1: 0.40 and 0.68 of 1.13 s); the rest is cancellable recovery",
+      "Weight scales length: sword 1.0-1.2 s, warhammer 1.5-1.8 s, greatsword/giant hammer 2.0-3.1 s",
+      "Heavy finishers move legs and hips as much as arms",
+      "Split idles upper/lower so weapon poses layer over the default run"
+    ]
+  },
+
+  "boss-fight-r15": {
+    "author": "robloxanimations.com (BuiltByBit resource 116940, v1.1.1)",
+    "category": "boss",
+    "what": "Paid R15 starter moveset: 90 KeyframeSequences giving 11 weapon kits (stance, battle run, 4 attacks each), encounter movement, 8 boss-style skills and utility moves, plus 8 dressed preview rigs holding weapons.",
+    "how": [
+      "Flat folder, names '<Weapon> - <Move>' or a skill name; Animation List.txt groups stances, movement, attacks, skills",
+      "Weapons: Arming Sword, Greatblade, Twin Blades, Saber, Dueling Foil, War Spear, Battlestaff, War Scythe, Spellwand, Royal Scepter, Twin Focus",
+      "R15, 60 fps bakes; attacks Action, runs Movement, stances Idle; no markers",
+      "8 preview rigs each hold AnimSaves copies (61 converted as 'AnimSaves ...') and an identical stock Roblox R15 Animate LocalScript"
+    ],
+    "parts": [
+      "Weapon stances: 12 loops (1.3-2.0 s)",
+      "Battle runs: 11 loops (0.67-0.93 s)",
+      "Weapon attacks: 44 (4 per weapon, 0.27-1.03 s)",
+      "Encounter skills: 8 (1.5-3.0 s)",
+      "Encounter movement 6 + utility 9 (dash, rebound, flinch, fishing)"
+    ],
+    "needs": [
+      "Weapon models (only on preview rigs)",
+      "Hit timing, VFX and sounds from the game"
+    ],
+    "risks": [
+      "10 internal duplicate pairs (Greatblade = War Scythe, Royal Scepter = Spellwand, two reactions)",
+      "11 motions identical to Magic Casting R15 clips (some renamed, e.g. Forward Burst = Quickstep)",
+      "Edge Tempest has frozen legs (9 joints); no BuiltByBit download record in this copy"
+    ],
+    "licence": "LICENSE-NOTICE.txt: governed by the BuiltByBit resource EULA tied to the download, '(c) 2026 robloxanimations.com. All rights reserved.' Own games only, no redistribution.",
+    "localOnly": true,
+    "safety": "clean - README comment Script plus 8 identical copies of Roblox's stock R15 Animate LocalScript (default IDs, no require or HTTP)",
+    "decision": "use-as-is - complete R15 player/boss weapon moveset for the owner's games after deduping; add hit markers.",
+    "best": [
+      "Greatblade - Last Bastion",
+      "War Spear - Long Reach",
+      "Arming Sword - Returning Edge",
+      "Vanguard Resolve",
+      "Forward Burst",
+      "Saber - Battle Run"
+    ],
+    "lessons": [
+      "Per-weapon kit: stance loop 1.3-2 s + battle run 0.7-0.9 s + 4 attacks (0.3-0.6 s quick, ~1 s finisher)",
+      "Boss skills: single 1.5-3 s clips with long build-up",
+      "Similar grips can share motions (greatblade/scythe, wand/scepter), but never count copies as new",
+      "Even 0.4 s strikes lunge with the legs"
+    ]
+  },
+
+  "dance-200": {
+    "author": null,
+    "category": "dances",
+    "what": "A Roblox place with one R15 dummy ('MAIN ANIM') whose AnimSaves holds 201 dance KeyframeSequences (169 R15, 32 R6), about 130 distinct dances once copies are removed.",
+    "how": [
+      "Whole .rbxl place: baseplate, spawn, the rig with AnimSaves; no scripts",
+      "No grouping: copies ('AnimSaves X', 'X 2'), tags ('[NEW!]') and junk names (Automatic Save 1-5, Test, KeyframeSequence)",
+      "Mostly 60 fps bakes; 193 loops; 165 Action, 27 Idle, 7 Movement, 2 Core; no markers"
+    ],
+    "parts": [
+      "Fortnite-style emotes: dozens (Orange Justice, Take The L, Floss, Default Dance, Electro Shuffle, Hype)",
+      "Pop/meme dances: Thriller, Macarena, Hotline Bling, Caramelldansen, Crab Rave, Kazotsky Kick",
+      "Breaking/footwork: Boston Breakdance, Down Breaker, Freestylin, Pop Lock, Running Man",
+      "Sit poses: 3 single-frame 0.1 s clips; lengths 0.1-17.6 s, median 4.7 s"
+    ],
+    "needs": [
+      "Dedupe and rename before listing",
+      "R6 entries need an R6 rig or the converted copies"
+    ],
+    "risks": [
+      "No author or licence; two clip names beg for credit",
+      "Most dances copy Fortnite, TikTok/meme or song choreography: IP and moderation risk",
+      "42 'AnimSaves' copies plus numbered copies; 370,950 instances"
+    ],
+    "licence": "No licence text; uncredited community collection. Unknown terms.",
+    "safety": "clean - no scripts",
+    "decision": "study-only - messy, uncredited and full of copied emotes; a dance timing library, not for shipping.",
+    "best": [
+      "Freestylin",
+      "Pop Lock",
+      "Boston Breakdance",
+      "Flameno",
+      "Down Breaker",
+      "Free Flow"
+    ],
+    "lessons": [
+      "Dance loops: median ~4.7 s, Action priority; 0.3-0.8 s loops work as gag emotes",
+      "Strong R15 dances drive the legs hardest and keep the waist moving",
+      "Dedupe by motion signature, not name",
+      "Tag 0.1 s single-frame clips as sit poses, not dances"
+    ]
+  },
+
+  "magic-casting-r15": {
+    "author": "robloxanimations.com (BuiltByBit resource 129888, v2.0)",
+    "category": "magic",
+    "what": "Paid R15 spellcasting pack: 90 KeyframeSequences of elemental casts (fire, ice, lightning, earth, nature, wind, light, shadow), heals, wards, magic melee, plus a dash, mid-air jump and hit recoil.",
+    "how": [
+      "One flat folder with spell names (Ember Orb, Glacier Burst); Animation List.txt; README says Lightning Chain 1-5 play in order",
+      "R15, 60 fps bakes; 89 at Action priority, 1 loop",
+      "No gameplay markers - only RA_WATERMARK (2 per clip) and an RA_ProvenanceManifest",
+      "Only script: README comment"
+    ],
+    "parts": [
+      "Fire 8, ice 7, lightning 7 (Lightning Chain 1-5 at 0.3-0.58 s)",
+      "Earth and nature: 13 (Faultline Smash, Stone Spire Rise, Ironroot Guard...)",
+      "Light/heal and dark: 11 (Mending Light, Healing Relay, Gravebind, Venom Cloud...)",
+      "Wind/water, magic melee, summons, utility: 44 (Cyclone Sweep, Spiral Thrust, Relentless Rush 4.5 s, Quickstep, Midair Jump, Damage Recoil)"
+    ],
+    "needs": [
+      "Spell VFX, projectiles, sounds",
+      "Cast/Release markers added by RoMaker or the game"
+    ],
+    "risks": [
+      "RA_WATERMARK kept in all 90 converted .anim.json files; provenance traces this copy",
+      "11 clips duplicate Boss Fight R15 motions",
+      "_licenses download record holds the owner's BuiltByBit username and user ID"
+    ],
+    "licence": "LICENSE-NOTICE.txt: governed by the BuiltByBit resource EULA chosen at purchase; no terms copied in. Assume own games only, no redistribution or resale.",
+    "localOnly": true,
+    "safety": "clean - one README comment Script; RA_* data is inert",
+    "decision": "use-as-is - strongest R15 magic library here, clean casts for every element in the owner's games; add markers and VFX.",
+    "best": [
+      "Lightning Chain 1-5",
+      "Spiral Thrust",
+      "Ember Orb",
+      "Faultline Smash",
+      "Mending Light",
+      "Stonehide Ward"
+    ],
+    "lessons": [
+      "Cast lengths: projectile 0.7-1.3 s, standard spell 1.5-2.5 s, ultimate 3-4.5 s",
+      "Chain long spells as numbered 0.3-0.6 s stages so gameplay can stop or branch",
+      "Ground spells throw with hips and legs, not just arms",
+      "Name casts element + shape so the AI can map a prompt to a clip"
+    ]
+  },
+
+  "anime-energy-r15": {
+    "author": "robloxanimations.com (BuiltByBit resource 129887, v2.0)",
+    "category": "combat",
+    "what": "Paid R15 anime power-fighter pack: 104 KeyframeSequences - flight, punches and kicks, energy orbs and beams, throws, guards, parries, hit reactions, poses and prop clips (tail, visor, capsule).",
+    "how": [
+      "One folder, plain names (Heavy Strike 1-4, Two-Handed Beam); Animation List.txt",
+      "Hand-keyed pose to pose: strikes 7-12 Linear keys per second, stances 3-4 keys",
+      "Markers: Swing (24 strikes), Charge/Ready/Blast (casts), Grab/Throw/InArm (throws), Zvanish, Step",
+      "Some clips add FACS face channels and prop joints (Bone, Handle, Pod, Hatch)",
+      "Mostly Action3/Action4; README comment Script only"
+    ],
+    "parts": [
+      "Poses/stances 22; strikes 18 (Light 1-3, Heavy 1-4 at 1.0 s, kicks 1.1-1.3 s)",
+      "Energy attacks 13 (orbs, beams, Last Stand Charge 8 s)",
+      "Flight/movement 16 (charge start + loop, boosts, hover, glide, walk, run, dash)",
+      "Defence/reactions 15 (Hit Reaction 1-5 at 0.2-0.58 s, Quick Parry 1-4 at 0.4 s)",
+      "Throws 7; prop/character clips 13"
+    ],
+    "needs": [
+      "Prop joints named Bone/Handle/Pod/Hatch for tail, visor, capsule clips",
+      "Energy VFX keyed to Charge/Ready/Blast"
+    ],
+    "risks": [
+      "Linear pose-to-pose keys can look stiff next to 60 fps packs",
+      "Six 0 s single-pose clips; 5 prop clips converted with 0 joints; face channels dropped",
+      "Dragon Ball-like themes under generic names; _licenses download record holds the owner's BuiltByBit username and user ID"
+    ],
+    "licence": "LICENSE-NOTICE.txt: governed by the BuiltByBit resource EULA chosen at purchase; no terms copied in. Assume own games only, no redistribution or resale.",
+    "localOnly": true,
+    "safety": "clean - one README comment Script",
+    "decision": "use-as-is - only pack with flight, beams, throws and Swing/Charge/Blast markers; good for anime fighters in the owner's games, skip prop clips.",
+    "best": [
+      "Heavy Strike 1-4",
+      "Turning Roundhouse",
+      "Palm Orb",
+      "Two-Handed Beam",
+      "Spiral Throw - Attacker + Spiral Throw - Target",
+      "Hit Reaction 1-5"
+    ],
+    "lessons": [
+      "Strike timing (Heavy Strike 1): antic to 0.2 s, burst 0.2-0.3 s with Swing at 0.30 s, settle to 1.0 s",
+      "Cast marker grammar Charge, Ready, Blast (Palm Orb 0.27/0.47 s; beam 0.33/1.40/1.90 s)",
+      "Charge moves = Start clip + 0.13 s Loop so the hold follows the input",
+      "Hit reactions 0.2-0.6 s and parries 0.4 s at Action4 override attacks"
+    ]
+  },
+
+  "weapon-locomotion-r15": {
+    "author": "robloxanimations.com (BuiltByBit resource 115745, v1.1.1)",
+    "category": "locomotion",
+    "what": "R15 armed-movement pack from BuiltByBit (not marked paid): 55 KeyframeSequences = 5 sets (Default, Knife, Pistol, Rifle, Sword) x 11 states (crouch idle, crouch 4-way, run 4-way, jump, fall).",
+    "how": [
+      "One flat folder, names '<Set> <State>_KeyframeSequence'",
+      "R15, 25 fps bakes (Default ~20 fps); 50 loops; no markers",
+      "Priorities inconsistent (runs at Idle, crouches at Movement)",
+      "Script: README comment with setup steps and licence"
+    ],
+    "parts": [
+      "Rifle: 11 complete (runs 0.48-0.52 s, crouch moves 0.8-1.0 s, jump 0.32 s)",
+      "Pistol: 11 complete (runs 0.44-0.52 s, crouch moves 0.8-0.96 s, jump 0.2 s)",
+      "Default, Knife, Sword: runs, jump, fall real; crouch idle a 2-key pose, 4 crouch moves empty"
+    ],
+    "needs": [
+      "Controller choosing clip by weapon and direction",
+      "Weapon models; priorities fixed to Movement"
+    ],
+    "risks": [
+      "12 of 55 clips are empty (1 keyframe, no poses)",
+      "Licence forbids redistribution, but library/animations/Weapon Locomotion R15, its _licenses folder (download record with the owner's BuiltByBit username/ID) and imports folder have no .gitignore; manifest says localOnly false",
+      "Low 25 fps bake"
+    ],
+    "licence": "In-file README allows use inside your own Roblox experiences; no resale, redistribution, leaks, reuploads or repackaging. BuiltByBit EULA also applies.",
+    "localOnly": true,
+    "safety": "clean - one README comment Script",
+    "decision": "use-as-is - rifle and pistol sets are complete 8-way run/crouch locomotion for shooters in the owner's games; skip empty clips, keep local.",
+    "best": [
+      "Rifle RunForward / Backward / Left / Right",
+      "Rifle CrouchIdle + Rifle CrouchForward",
+      "Pistol RunLeft / RunRight",
+      "Pistol Jump + Pistol Fall",
+      "Sword RunForward"
+    ],
+    "lessons": [
+      "Armed locomotion states per weapon: crouch idle, crouch F/B/L/R, run F/B/L/R, jump, fall",
+      "Run cycles 0.44-0.56 s, crouch cycles 0.8-1.0 s, jump take-off 0.2-0.32 s",
+      "Strafes keep the upper body aimed while legs carry the motion",
+      "Check packs for empty clips that still count in the advertised total"
+    ]
+  }
+}

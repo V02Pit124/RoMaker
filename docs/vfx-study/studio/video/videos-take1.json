@@ -1,0 +1,442 @@
+{
+ "vfx/Open Source Effects/Spiral Trail.rbxm": {
+  "at": "2026-12-04T21:30:35.776Z",
+  "aim": "aim 1",
+  "fired": "0",
+  "video": "video/Spiral-Trail.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Skill Kits/Skill Kit Day 3 (Dragonwound).rbxm": {
+  "at": "2026-12-04T21:31:04.949Z",
+  "aim": "aim 35",
+  "fired": "512",
+  "video": "video/Skill-Kit-Day-3-Dragonwound-.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Skill Kits/Skill Kit Day 1 (base place).rbxl": {
+  "at": "2026-12-04T21:31:23.192Z",
+  "aim": "aim 58",
+  "fired": "553",
+  "video": "video/Skill-Kit-Day-1-base-place-.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Skill Kits/Skill Kit Day 2 (Flame Grant, Golden Vow).rbxm": {
+  "at": "2026-12-04T21:31:42.364Z",
+  "aim": "aim 58",
+  "fired": "693",
+  "video": "video/Skill-Kit-Day-2-Flame-Grant-Golden-Vow-.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Skill Kits/Skill Kit Day 4 (Light Thrust).rbxm": {
+  "at": "2026-12-04T21:32:00.719Z",
+  "aim": "aim 74",
+  "fired": "347",
+  "video": "video/Skill-Kit-Day-4-Light-Thrust-.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Acid Crescent.rbxm": {
+  "at": "2026-12-04T21:32:17.547Z",
+  "aim": "aim 3",
+  "fired": "0",
+  "video": "video/Acid-Crescent.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Artemis Arrow Rain.rbxl": {
+  "at": "2026-12-04T21:32:35.627Z",
+  "aim": "aim 302",
+  "fired": "698",
+  "video": "video/Artemis-Arrow-Rain.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Blue Slash.rbxl": {
+  "at": "2026-12-04T21:32:52.738Z",
+  "aim": "aim 286",
+  "fired": "1188",
+  "video": "video/Blue-Slash.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Clorinde Skill.rbxm": {
+  "at": "2026-12-04T21:33:09.594Z",
+  "aim": "aim 203",
+  "fired": "744",
+  "video": "video/Clorinde-Skill.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Color Orb.rbxm": {
+  "at": "2026-12-04T21:33:29.754Z",
+  "aim": "aim 56",
+  "fired": "112",
+  "video": "video/Color-Orb.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Debris Decals.rbxm": {
+  "at": "2026-12-04T21:33:47.501Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Debris-Decals.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Domain Expansion Pop.rbxm": {
+  "at": "2026-12-04T21:34:03.559Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Domain-Expansion-Pop.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Double Fire Slash.rbxl": {
+  "at": "2026-12-04T21:34:20.163Z",
+  "aim": "aim 429",
+  "fired": "462",
+  "video": "video/Double-Fire-Slash.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Fancy Slash.rbxl": {
+  "at": "2026-12-04T21:34:35.373Z",
+  "aim": "aim 85",
+  "fired": "332",
+  "video": "video/Fancy-Slash.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Flame Spell.rbxm": {
+  "at": "2026-12-04T21:34:51.334Z",
+  "aim": "aim 58",
+  "fired": "254",
+  "video": "video/Flame-Spell.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Force and Reactor Presets.rbxm": {
+  "at": "2026-12-04T21:35:06.356Z",
+  "aim": "aim 11",
+  "fired": "44",
+  "video": "video/Force-and-Reactor-Presets.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Hanami Lotus Swarm.rbxl": {
+  "at": "2026-12-04T21:35:20.977Z",
+  "aim": "aim 1260",
+  "fired": "1800",
+  "video": "video/Hanami-Lotus-Swarm.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Ink Swing.rbxl": {
+  "at": "2026-12-04T21:35:35.681Z",
+  "aim": "aim 176",
+  "fired": "236",
+  "video": "video/Ink-Swing.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Jaxelos Cosmo.rbxl": {
+  "at": "2026-12-04T21:35:50.416Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Jaxelos-Cosmo.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Jaxelos Explosion.rbxm": {
+  "at": "2026-12-04T21:36:05.355Z",
+  "aim": "aim 195",
+  "fired": "309",
+  "video": "video/Jaxelos-Explosion.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Lava Mesh Wall.rbxm": {
+  "at": "2026-12-04T21:36:20.180Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Lava-Mesh-Wall.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Lotus Slash.rbxl": {
+  "at": "2026-12-04T21:36:34.571Z",
+  "aim": "aim 567",
+  "fired": "664",
+  "video": "video/Lotus-Slash.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Mesh Flip.rbxm": {
+  "at": "2026-12-04T21:36:49.757Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Mesh-Flip.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Mesh Flipbook.rbxm": {
+  "at": "2026-12-04T21:37:04.264Z",
+  "aim": "aim 15",
+  "fired": "83",
+  "video": "video/Mesh-Flipbook.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Mesh Pack.rbxm": {
+  "at": "2026-12-04T21:37:18.980Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Mesh-Pack.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Milio Impact.rbxm": {
+  "at": "2026-12-04T21:37:34.684Z",
+  "aim": "aim 31",
+  "fired": "128.5",
+  "video": "video/Milio-Impact.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Number Pack.rbxm": {
+  "at": "2026-12-04T21:37:49.064Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Number-Pack.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Orb.rbxm": {
+  "at": "2026-12-04T21:38:05.589Z",
+  "aim": "aim 17",
+  "fired": "0",
+  "video": "video/Orb.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Phoenix Flames.rbxm": {
+  "at": "2026-12-04T21:38:20.438Z",
+  "aim": "aim 45",
+  "fired": "235",
+  "video": "video/Phoenix-Flames.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Pure Love Beam.rbxm": {
+  "at": "2026-12-04T21:38:34.883Z",
+  "aim": "aim 43",
+  "fired": "101",
+  "video": "video/Pure-Love-Beam.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/QP2V40.rbxm": {
+  "at": "2026-12-04T21:38:49.847Z",
+  "aim": "aim 1",
+  "fired": "3",
+  "video": "video/QP2V40.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Raiden Showcase.rbxl": {
+  "at": "2026-12-04T21:39:04.791Z",
+  "aim": "aim 121",
+  "fired": "521",
+  "video": "video/Raiden-Showcase.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Red Cube.rbxl": {
+  "at": "2026-12-04T21:39:27.706Z",
+  "aim": "aim 240",
+  "fired": "1144",
+  "video": "video/Red-Cube.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Shadow Slave.rbxm": {
+  "at": "2026-12-04T21:39:45.009Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Shadow-Slave.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Shape and Value Practice.rbxm": {
+  "at": "2026-12-04T21:39:59.955Z",
+  "aim": "aim 192",
+  "fired": "421",
+  "video": "video/Shape-and-Value-Practice.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Slashboom.rbxl": {
+  "at": "2026-12-04T21:40:14.581Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Slashboom.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Sol Badguy.rbxl": {
+  "at": "2026-12-04T21:40:29.087Z",
+  "aim": "aim 216",
+  "fired": "651",
+  "video": "video/Sol-Badguy.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Star Mesh.rbxm": {
+  "at": "2026-12-04T21:40:47.390Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Star-Mesh.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Star Struck.rbxl": {
+  "at": "2026-12-04T21:41:02.270Z",
+  "aim": "aim 688",
+  "fired": "1419.5614441832274",
+  "video": "video/Star-Struck.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Stuff Pack.rbxm": {
+  "at": "2026-12-04T21:41:18.162Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Stuff-Pack.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Water Pack.rbxl": {
+  "at": "2026-12-04T21:41:33.284Z",
+  "aim": "aim 43",
+  "fired": "134",
+  "video": "video/Water-Pack.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Water Practice.rbxm": {
+  "at": "2026-12-04T21:41:49.396Z",
+  "aim": "aim 22",
+  "fired": "86",
+  "video": "video/Water-Practice.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Water Trails.rbxm": {
+  "at": "2026-12-04T21:42:04.403Z",
+  "aim": "aim 1",
+  "fired": "0",
+  "video": "video/Water-Trails.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Water Wheel.rbxm": {
+  "at": "2026-12-04T21:42:19.527Z",
+  "aim": "aim 58",
+  "fired": "383",
+  "video": "video/Water-Wheel.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/Wind and Smoke.rbxm": {
+  "at": "2026-12-04T21:42:34.673Z",
+  "aim": "aim 74",
+  "fired": "225",
+  "video": "video/Wind-and-Smoke.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "vfx/Open Source Effects/_projects/VFX Forge Preview Setup.rbxm": {
+  "at": "2026-12-04T21:42:49.516Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/VFX-Forge-Preview-Setup.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "animations/Open Source/Animation Pack.rbxl": {
+  "at": "2026-12-04T21:43:04.123Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Animation-Pack.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "animations/Open Source/Cool Slash Animation.rbxl": {
+  "at": "2026-12-04T21:43:19.246Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Cool-Slash-Animation.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "models/Open Source Maps/Archipelago.rbxl": {
+  "at": "2026-12-04T21:43:35.016Z",
+  "aim": "aim 26",
+  "fired": "78",
+  "video": "video/Archipelago.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "models/Open Source Maps/Church Ceiling.rbxl": {
+  "at": "2026-12-04T21:43:52.265Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Church-Ceiling.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "models/Open Source Maps/Corinthian Pillar.rbxm": {
+  "at": "2026-12-04T21:44:07.540Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Corinthian-Pillar.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "models/Open Source Maps/Hallways.rbxl": {
+  "at": "2026-12-04T21:44:22.501Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Hallways.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "models/Open Source Maps/Horror Assets.rbxl": {
+  "at": "2026-12-04T21:44:40.569Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Horror-Assets.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "models/Open Source Maps/Little Nightmares Assets and Environment.rbxl": {
+  "at": "2026-12-04T21:44:55.404Z",
+  "aim": "aim 9",
+  "fired": "30",
+  "video": "video/Little-Nightmares-Assets-and-Environment.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "models/Open Source Maps/Windy Sakura Tree.rbxl": {
+  "at": "2026-12-04T21:45:11.073Z",
+  "aim": "aim 0",
+  "fired": "0",
+  "video": "video/Windy-Sakura-Tree.mp4",
+  "status": "completed",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ }
+}

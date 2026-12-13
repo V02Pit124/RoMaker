@@ -1,0 +1,135 @@
+{
+ "blend-Gun-Fight": {
+  "meshes": [
+   "Overhaul_gun.obj (3942 tris)",
+   "Overhaul_gun_001.obj (3942 tris)",
+   "Templater61.obj (44 tris)",
+   "Templater61_002.obj (44 tris)",
+   "Templater62.obj (44 tris)",
+   "Templater62_002.obj (44 tris)",
+   "Templater63.obj (44 tris)",
+   "Templater64.obj (44 tris)",
+   "Templater65.obj (44 tris)",
+   "Templater66.obj (846 tris)",
+   "Templater66_001.obj (846 tris)",
+   "Templater66_002.obj (846 tris)"
+  ],
+  "built": "built 12",
+  "video": "meshes/blend-Gun-Fight.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "blend-Practice": {
+  "meshes": [
+   "Handle1_002.obj (2412 tris)",
+   "Handle2_002.obj (2127 tris)",
+   "Handle3_002.obj (1198 tris)",
+   "Handle4_002.obj (3428 tris)",
+   "Handle5_002.obj (1932 tris)",
+   "Head.obj (846 tris)",
+   "LeftArm.obj (44 tris)",
+   "LeftLeg_001.obj (44 tris)",
+   "LLSphere.obj (960 tris)",
+   "RightArm.obj (44 tris)",
+   "RightLeg.obj (44 tris)",
+   "RLSphere.obj (960 tris)"
+  ],
+  "built": "built 12",
+  "video": "meshes/blend-Practice.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "blend-Practice-2": {
+  "meshes": [
+   "Handle1.obj (2842 tris)",
+   "Handle1_001.obj (1384 tris)",
+   "Handle2.obj (2831 tris)",
+   "Handle2_001.obj (2842 tris)",
+   "Handle3.obj (1440 tris)",
+   "Handle3_001.obj (2831 tris)",
+   "Handle5.obj (1040 tris)",
+   "Handle5_001.obj (832 tris)",
+   "Handle5_002.obj (1440 tris)",
+   "Handle7.obj (1040 tris)",
+   "Head.obj (1152 tris)",
+   "Voaj776.obj (1152 tris)"
+  ],
+  "built": "built 12",
+  "video": "meshes/blend-Practice-2.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "blend-Swing-Slash": {
+  "meshes": [
+   "Handle1_002.obj (2412 tris)",
+   "Handle2_002.obj (2127 tris)",
+   "Handle3.obj (1702 tris)",
+   "Handle3_002.obj (1198 tris)",
+   "Handle4.obj (1624 tris)",
+   "Handle4_002.obj (3428 tris)",
+   "Handle5_002.obj (1932 tris)",
+   "KnifePacks101.obj (6523 tris)",
+   "KnifePacks111.obj (2016 tris)",
+   "KnifePacks81.obj (19519 tris)",
+   "KnifePacks91.obj (16532 tris)",
+   "Skylocomik6.obj (846 tris)"
+  ],
+  "built": "built 12",
+  "video": "meshes/blend-Swing-Slash.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "Mesh-Flipbook-Slash": {
+  "meshes": [
+   "Mesh_flipbook_0001.obj (1344 tris)"
+  ],
+  "built": "built 1",
+  "video": "meshes/Mesh-Flipbook-Slash.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "Stylized-Wind-Mesh-3": {
+  "meshes": [
+   "Mesh.obj (1750 tris)",
+   "Mesh_1.obj (1750 tris)"
+  ],
+  "built": "built 2",
+  "video": "meshes/Stylized-Wind-Mesh-3.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "Stylized-Wind-Mesh-Var1": {
+  "meshes": [
+   "Mesh.obj (3500 tris)"
+  ],
+  "built": "built 1",
+  "video": "meshes/Stylized-Wind-Mesh-Var1.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "Stylized-Wind-Mesh-Var2": {
+  "meshes": [
+   "Mesh.obj (3500 tris)"
+  ],
+  "built": "built 1",
+  "video": "meshes/Stylized-Wind-Mesh-Var2.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "Stylized-Wind-Mesh-Var3": {
+  "meshes": [
+   "Mesh.obj (3500 tris)"
+  ],
+  "built": "built 1",
+  "video": "meshes/Stylized-Wind-Mesh-Var3.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "zvfx-Fire-template": {
+  "meshes": [
+   "Fire-template.obj (1400 tris)"
+  ],
+  "built": "built 1",
+  "video": "meshes/zvfx-Fire-template.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ },
+ "zvfx-Mesh-slash-project": {
+  "meshes": [
+   "Mesh-slash-project.obj (1400 tris)"
+  ],
+  "built": "built 1",
+  "video": "meshes/zvfx-Mesh-slash-project.mp4",
+  "clean": "Baseplate,Terrain,Camera,VFXStudy_R6"
+ }
+}

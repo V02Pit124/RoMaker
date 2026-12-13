@@ -1,0 +1,18 @@
+{
+ "built": "built 6",
+ "clean": "Baseplate,Terrain,Camera,Water Skill,Water Skill (dark twin)",
+ "shots": [
+  {
+   "at": 0.48,
+   "file": "proof-150ms.png"
+  },
+  {
+   "at": 0.94,
+   "file": "proof-650ms.png"
+  },
+  {
+   "at": 1.54,
+   "file": "proof-1250ms.png"
+  }
+ ]
+}

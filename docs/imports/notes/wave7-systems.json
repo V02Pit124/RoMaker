@@ -1,0 +1,524 @@
+{
+  "cutscene-template": {
+    "title": "Cutscene Template (Moon Animator 2 camera rig + katana rig)",
+    "author": null,
+    "category": "cutscene",
+    "what": "A cutscene scene with no scripts: a Moon Animator 2 camera rig (HumanoidCameraRig) and an R6 KatanaRig with a katana and sheath on Motor6Ds, three long animation clips (ConstantFlux and an unnamed loop at 5.8 s, MountainSplitter at 5.9 s), a slash mesh, a few grey CSG buildings and cinematic lighting (bloom 24, sun rays, depth of field, atmosphere).",
+    "how": [
+      "No Script, LocalScript or ModuleScript in the place: everything is animation data and rigs to be played or rendered from Moon Animator 2.",
+      "HumanoidCameraRig is a tiny rig (RootPart + Torso + Humanoid) whose Motor6D 'CamPart' is animated; during playback the camera is bound to that part, so the camera move is a normal KeyframeSequence.",
+      "KatanaRig: R6 with 'KatanaHandle' and 'SheateHandle' Motor6Ds on the left arm, so the sword can be drawn and sheathed inside the clip.",
+      "ServerStorage holds MoonAnimator2Saves (autosaves of MountainSplitter, about 4,400 Folders and 7,000 CFrameValues of keyframe data) and LunarSound2 folders (Untitled, equip, BarrelHoldNormal, Tired, MountainSplitter).",
+      "Workspace/Camera holds editor leftovers: PhaseAnimator_EditorObjects and Phobos Motion Graphs."
+    ],
+    "parts": [
+      "Workspace: HumanoidCameraRig, KatanaRig (AnimSaves: ConstantFlux 349 keyframes, KeyframeSequence 331, MountainSplitter 129), Slash (SpecialMesh 4572036304), Building1-3 and unions, Baseplate",
+      "ServerStorage: MoonAnimator2Saves, LunarSound2",
+      "Lighting: Sky, SunRays, Atmosphere, Bloom (Size 24), DepthOfField"
+    ],
+    "install": [
+      { "from": "Workspace/HumanoidCameraRig", "to": "Workspace" },
+      { "from": "Workspace/KatanaRig", "to": "Workspace" },
+      { "from": "ServerStorage/MoonAnimator2Saves", "to": "ServerStorage" }
+    ],
+    "needs": [
+      "Moon Animator 2 (Studio plugin) to open, edit or play the saves; without it only the three KeyframeSequences are usable.",
+      "A small player script to play a cutscene at run time: load the camera clip on the camera rig, set Camera.CameraType Scriptable and copy the CamPart CFrame every RenderStepped.",
+      "Katana and sheath meshes 123971234254575 and 109073041571327 (the author's uploads)."
+    ],
+    "risks": [
+      "No run-time code at all: it is an editor scene, not a cutscene system.",
+      "The 4,400 Folders of Moon saves bloat any place they are inserted into; copy only the KeyframeSequences.",
+      "R6 rig only; the camera rig has no FieldOfView track, so FOV changes need extra code.",
+      "Overlap: RoMaker has no Cutscene system; CharacterAnims plays clips but not camera moves."
+    ],
+    "licence": "No licence text in the place.",
+    "safety": "clean - no scripts at all, only rigs, animation data and editor saves.",
+    "decision": "study-only - take the camera-rig technique and the three katana clips (via the Animate page); a one-prompt game needs a small RoMaker Cutscene player that plays a camera KeyframeSequence from a rig, which this pack does not contain.",
+    "use": "use Cutscene Template: the MountainSplitter katana clip and the CamPart camera-rig idea for an intro cutscene",
+    "lessons": [
+      "Camera cutscene = animate a hidden rig part (Motor6D 'CamPart') like any limb, then at run time set CameraType Scriptable and copy that part's CFrame every RenderStepped.",
+      "Sword draw/sheath inside one clip: give the sword and the sheath their own Motor6Ds ('KatanaHandle', 'SheateHandle') on the arm/torso and animate them as joints.",
+      "Cinematic look used here: Bloom Size 24 + SunRays + Atmosphere + DepthOfField; fine for cutscenes, too heavy as gameplay default on mobile.",
+      "Never ship Moon Animator save folders (thousands of Folder/CFrameValue instances); export the KeyframeSequence and delete the saves."
+    ]
+  },
+  "wall-climb-r6-r15": {
+    "title": "R15 and R6 Wall Climbing (stamina climb)",
+    "author": null,
+    "category": "traversal",
+    "what": "Hold W while facing a wall to run straight up it at 10 studs/s while a vertical stamina bar drains; at zero stamina you drop and must wait 2 s. Works on R6 and R15 and uses the default Animate climb clip. Four test walls are in the place.",
+    "how": [
+      "One LocalScript in StarterCharacterScripts (Climb) plus a StaminaBar module and a BillboardGui 'Stamina' on the character.",
+      "Every Heartbeat: a 1.3-stud ray forward from the left foot (R15) or right leg (R6); if it hits and W is held and stamina > 0, HumanoidRootPart.Velocity is set to (0, 10, 0), R15 is forced into the Climbing state and the climb animation plays.",
+      "Stamina: max 100, drains 15/s while climbing, refills 12/s otherwise, 2 s lockout at zero; stored in the character attributes Stamina and Climbing (set on the client, so the server never sees them).",
+      "Bar: fill tweened over 0.2 s Quint; red at <= 30, yellow at <= 55, the original gradient above; hidden when full."
+    ],
+    "parts": [
+      "StarterPlayer/StarterCharacterScripts: Climb (LocalScript) > StaminaBar (ModuleScript); Stamina (BillboardGui with Frame/Bar, UIGradient, UICorner)",
+      "Workspace: four tall test walls"
+    ],
+    "install": [
+      { "from": "StarterPlayer/StarterCharacterScripts/Climb", "to": "StarterPlayer/StarterCharacterScripts" },
+      { "from": "StarterPlayer/StarterCharacterScripts/Stamina", "to": "StarterPlayer/StarterCharacterScripts" }
+    ],
+    "needs": [
+      "The default Animate script (it loads Animate.climb.ClimbAnim); a custom Animate without a 'climb' child breaks it.",
+      "Keyboard: only the W key starts a climb."
+    ],
+    "risks": [
+      "No mobile or gamepad support: climbing is tied to KeyCode.W, so thumbstick players can never climb.",
+      "Straight up only (no sideways, no ledge grab or vault); climbing any part including other players' characters and thin poles.",
+      "Uses deprecated Velocity and Humanoid:LoadAnimation, and builds a new RaycastParams every frame.",
+      "Overlap: wall-climb-r15 (wave 3) is the planned Climb rewrite base; RoMaker Sprint already has a stamina model."
+    ],
+    "licence": "No licence text in the place.",
+    "safety": "clean - one client script and one module, no remotes, no network calls.",
+    "decision": "study-only - too simple and keyboard-only; fold its stamina limit (drain/refill/lockout) and coloured vertical bar into the planned R15 Climb rewrite built from wall-climb-r15.",
+    "lessons": [
+      "Climb stamina that feels fair: max 100, drain 15/s, refill 12/s, 2 s lockout at zero (about 6.7 s of climbing from full).",
+      "Bar colour thresholds red <= 30 %, yellow <= 55 %, normal above; hide the bar when stamina is full.",
+      "Detect walls from the feet, not the root: a 1.3-stud forward ray from the foot catches low walls the root ray misses.",
+      "Never bind movement abilities to a raw KeyCode only; read Humanoid.MoveDirection or an Input Action so touch and gamepad work."
+    ]
+  },
+  "advanced-movement": {
+    "title": "Advanced Movement System (duplicate of Apex Studios Movement Kit)",
+    "author": "@a2x4440 (Apex Studios), credit line removed in this copy",
+    "category": "movement",
+    "what": "The same pack as apex-movement (wave 3): Shift to run (30 speed, FOV 80) with a mobile run button, a lagging smooth camera, a spring shift lock on Ctrl, a custom Animate, a 1 s jump cooldown, a client ragdoll on death and muted character sounds. Every script is byte-identical to apex-movement except ShiftToRun, which only lost its 'Made by @a2x4440' header.",
+    "how": [
+      "See apex-movement: ShiftToRun tweens WalkSpeed and FOV over 0.5 s Sine; SmoothCameraScript (Script with RunContext Client in ReplicatedStorage) lags the camera behind root velocity (max 8 studs, lerp 20 / 5 per second); SmoothShiftLock uses a spring offset (1.75, 0.25, 0) toggled by Left/Right Ctrl.",
+      "Animate plays 6 tracks with the author's ids; JumpCooldown 1 s; Ragdoll clones the dead R6 character locally with BallSocketConstraints; DisablePlayerSounds destroys every Sound added to the character.",
+      "Server: DisableShiftLock sets StarterPlayer.EnableMouseLockOption = false."
+    ],
+    "parts": [
+      "MovementSystem/ReplicatedStorage: SmoothCameraFolder (Script, Settings, ClampMagnitude), RunConfig",
+      "MovementSystem/StarterPlayerScripts: CustomShiftLock > SmoothShiftLock (Maid, Spring, Signal, 2 BindableEvents)",
+      "MovementSystem/StarterCharacterScripts: Animate, DisablePlayerSounds, JumpCooldown, Ragdoll, ShiftToRun",
+      "MovementSystem/StarterGui/MobileGui; MovementSystem/ServerScriptService/DisableShiftLock"
+    ],
+    "install": [
+      { "from": "MovementSystem/ReplicatedStorage/SmoothCameraFolder", "to": "ReplicatedStorage" },
+      { "from": "MovementSystem/StarterPlayerScripts/CustomShiftLock", "to": "StarterPlayer/StarterPlayerScripts" }
+    ],
+    "needs": [
+      "Run/sprint animation ids are empty placeholders; the 6 Animate ids belong to the author."
+    ],
+    "risks": [
+      "Duplicate: same scripts as library/imports/systems/apex-movement (different file hash only because the credit line was removed).",
+      "Known bugs from apex-movement: JumpCooldown disables the Jumping state and never re-enables it; ShiftToRun calls task.cancel(t) on a nil thread from the mobile button; client-only R6 ragdoll; muting all character sounds fights RoMaker SoundFX.",
+      "Overlap: RoMaker Sprint, CharacterAnims and Ragdoll cover run, animation and ragdoll already."
+    ],
+    "licence": "No licence text; the original (apex-movement) credits @a2x4440. This copy strips that credit, so treat it as a re-upload.",
+    "safety": "clean - client scripts plus one server line that disables shift lock; no remotes or dynamic code.",
+    "decision": "exclude - duplicate of apex-movement (wave 3, study-only); keep the notes there.",
+    "lessons": [
+      "Hash the scripts, not just the file: re-uploads differ by one removed credit line, so compare dump/scripts folders to catch duplicates.",
+      "A jump cooldown must never call SetStateEnabled(Jumping, false) without a guaranteed re-enable; use a server-trusted timestamp check instead."
+    ]
+  },
+  "kart-system": {
+    "title": "Kart System (Vanta Systems drivable go-karts)",
+    "author": "Vanta Systems",
+    "category": "vehicles",
+    "what": "Drivable go-karts with kart-racer handling: press F to run up and jump in, drive with hop, drift, three-stage mini-turbos (blue, orange, purple), ramp tricks, boost pads, offroad slowdown, skid marks, tyre fire, backfires, speed lines, a driver body that holds the wheel and leans, three cameras (chase, helmet, cinematic), gamepad and mobile buttons. One meshed kart (Kart99), a test track and a modular track kit.",
+    "how": [
+      "Server (KartServer): karts are Models tagged 'Kart'. A ProximityPrompt (F, 10 studs) seats the player after a server distance check (MaxActivationDistance + 4); seating sets the driver's parts Massless and into the 'KartDriver' collision group, unanchors the root and gives network ownership to the driver; it re-grabs ownership if it resets.",
+      "Physics runs on the driver's client (Shared/Drive: raycast springs 3 rays per tyre, 90 Hz substeps, gravity 110 instead of 196, impulses applied once per frame). Empty karts are simulated by the server in PreSimulation and parked (anchored) after 0.4 s still.",
+      "Input relay: the driver sends steer/throttle/brake/drift/stage/boost/hops/tricks over an UnreliableRemoteEvent; the server checks the sender is the seated driver, type-checks and clamps every number (num(x, lo, hi), NaN rejected) and copies them to kart attributes so other clients can animate wheels and effects. The only reliable remote carries 'exit', which only works for the seated driver.",
+      "Handling numbers: top 88 studs/s, accel 62, brake 95, reverse 24; drift from 30 studs/s, charge 0.5/s (+0.65 steering in), stages at 1.0/2.15/3.4 charge give 0.75/1.35/2.1 s boosts; boost top x1.32, kick 9; offroad 55 % top speed; trick window 0.45 s after a ramp.",
+      "Fall recovery: below FallenPartsDestroyHeight + 50 the kart is pivoted back to its home CFrame. Getting out picks a ground spot beside the kart with a raycast; slow (< 14 studs/s) plays a 0.55 s hop-out.",
+      "Config.Driver.Slim narrows every R15 avatar on spawn (BodyWidthScale <= 0.63, BodyDepthScale <= 0.71) so bulky avatars fit the seat."
+    ],
+    "parts": [
+      "ReplicatedStorage/Kart: Config, README, Shared (Kart, Body, Drive, Net), Client (KartClient, Visuals, Driver, Effects, Skids, KartCamera, Audio), Server (KartServer), Assets (Sounds: Engine, Idle, Wind; VFX)",
+      "ServerScriptService/Kart_Server; StarterPlayer/StarterPlayerScripts/Kart_Client",
+      "Workspace: Kart99 (14 MeshParts with SurfaceAppearance), KartTrack, KartTrackSpawn",
+      "ServerStorage: Kart Originals (wheelfire emitters), KartTrackKit (asphalt curve and straight pieces with KartOffroad attributes), _UIForgeLayerData (plugin leftover)"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/Kart", "to": "ReplicatedStorage" },
+      { "from": "ServerScriptService/Kart_Server", "to": "ServerScriptService" },
+      { "from": "StarterPlayer/StarterPlayerScripts/Kart_Client", "to": "StarterPlayer/StarterPlayerScripts" },
+      { "from": "Workspace/Kart99", "to": "Workspace" },
+      { "from": "ServerStorage/KartTrackKit", "to": "ServerStorage" }
+    ],
+    "needs": [
+      "Current Studio (UnreliableRemoteEvent, PreSimulation, AnimationConstraint-aware joints, string interpolation).",
+      "Kart meshes (76827194054561 and 13 more) and 3 sounds (91481934233804, 106535478991540, 93035214379043) uploaded by the author; re-upload the sounds if they are private.",
+      "A rigged kart: a massive Root, everything else massless on Motor6Ds in a 'Rig' folder, a VehicleSeat 'DriverSeat', a 'Hull' collider and KartMark attachments; the README mentions a Dev/RigKart helper that is NOT in this file."
+    ],
+    "risks": [
+      "Config.Debug = true creates a KartTest BindableFunction in PlayerScripts; set it false before shipping.",
+      "Driver.Slim = true changes the body scale of EVERY R15 player on spawn, even players who never drive; turn it off unless the game is a kart game.",
+      "The driver's client owns the kart physics (normal for vehicles), so speed and position can be faked: race wins, lap times and rewards must be checked on the server (checkpoints in order, minimum lap time).",
+      "Single kart model; making another needs the missing Dev/RigKart rig tool or a manual rig.",
+      "Overlap: RoMaker has no vehicle system; hoverboard and mounting (wave 3) were the only references."
+    ],
+    "licence": "No licence text; README signed 'Vanta Systems - Systems that feel finished.'",
+    "safety": "clean - the only remotes accept input from the seated driver only, every value is type-checked and clamped, exit is owner-checked; no HTTP, no require ids, no hidden admins.",
+    "decision": "use-as-is - the cleanest and most complete system in the wave; install for kart or racing games with Debug off and Slim off (unless karts are the game), and add RoMaker server-side lap/checkpoint validation for rewards. Later: wrap it as a RoMaker 'Karts' system with a rig helper.",
+    "use": "use Kart System: Kart99 plus the track kit for a kart racing round, rewards from server-checked laps",
+    "lessons": [
+      "Vehicle network pattern: give the driver network ownership, re-claim it every step (ownership resets when the assembly changes), simulate and park empty vehicles on the server.",
+      "Relay driver input for other clients' visuals over an UnreliableRemoteEvent, accept it only from the seated driver and clamp every number (reject NaN with x ~= x).",
+      "Kart feel: gravity 110 studs/s^2 (not 196), top 88 studs/s, accel 62, brake 95, drift from 30 studs/s, mini-turbo stages 1.0/2.15/3.4 charge -> 0.75/1.35/2.1 s boost, boost top x1.32.",
+      "Make the driver Massless and put them in a collision group that collides with nothing so every avatar handles the same and doesn't snag walls.",
+      "Give a slick hull a thin grippy invisible 'Deck' plate on top (friction 0.8) so players can stand on parked karts without skating.",
+      "Park idle vehicles by anchoring them after 0.4 s below 1 stud/s; respawn them at home when they fall below FallenPartsDestroyHeight + 50."
+    ]
+  },
+  "pirate-combat-kit": {
+    "title": "Pirate Anime Combat Kit (devil fruits, fighting styles, quests, boats)",
+    "author": null,
+    "category": "combat",
+    "what": "A One Piece style combat framework: five devil fruits (Rubber, Bomb, Gravity, Light, Flame) and three fighting styles (Combat, BlackLeg, OneSwordStyle) with 4-hit combos and VFX-heavy moves, Haki armour, Geppo air jump and dash, stats, mastery levels, allies, NPC dialogue with fruit shops and quests, mobs rendered on the client, safe zones and buyable boats, saved with ProfileService.",
+    "how": [
+      "ServerScriptService/Framework requires every ModuleScript below it. Each skill module listens on its own RemoteEvent and runs module[action](player, info) for ANY function name the client sends.",
+      "Damage is server-side: melee uses a server hitbox in front of the root (getGTP 5x5x5), fruit moves aim at a mouse position fetched with GetMouse:InvokeClient, projectiles use server HitDetection, and damage = base + the player's stat. Combo: 4 hits, 0.8 s window, 0.25 s per hit, +1-5 damage and knockback on hit 4.",
+      "Player data lives as attributes on Character.Data mirrored into a ProfileService profile (store 'Testing.043', key Name_UserId); Template starts with 1,500,000 Beli, 50 stat points and four fruits (test values).",
+      "Mobs: the server moves one 'PseudoTorso' part per mob with Health as an attribute and the clients render the full model (MobRendering).",
+      "NPCs get a header billboard and a ClickDetector; dialogue, shops (PurchaseItem), quests, boats (BoatSpawn) and spawn islands (SetSpawn) are remotes."
+    ],
+    "parts": [
+      "ServerScriptService/Framework: Skills (FightingStyles, DemonFruits), Misc (Damage + Logia, Movement, Loadout + Races + Inventory, Haki, StatsChange, PlayerCollision, Safezones), Systems (Datastore + ProfileService + Template + LevelUp, Allies, Dialogue + DFRates, Mobs + Information + Class), Handlers (State, Cooldown, Mastery, Quest, Boat)",
+      "ReplicatedStorage: Modules (SharedFunctions, GlobalFunctions, VFX handlers, HitDetection, CameraShaker, ZonePlus, RichText, Manager/AttackData, Manager/Dialogue + Conversations), Assets, PlayerStates, Remotes (DemonFruits, FightingStyles, Misc, Functions)",
+      "StarterPlayerScripts/ClientFramework (Visuals for every fruit and style, UserInput, MobRendering); StarterCharacterScripts (Animate, Tilt, Swim); StarterGui HUD, Mastery, Dialogue",
+      "StarterPack Flame and Gravity tools; ServerStorage Tools, BlackLeg, Combat, OneSwordStyle; StarterCharacter; 49 R6 KeyframeSequences, 87 sounds"
+    ],
+    "install": [],
+    "needs": [
+      "Workspace.World with Visual, NPCs, Map (islands with IslandCenter), Boats folders.",
+      "R6 StarterCharacter; 49 animation ids and 87 sound ids uploaded by the author."
+    ],
+    "risks": [
+      "Every handler runs module[action](player, ...) with client arguments, which exposes helper functions that were never meant for clients.",
+      "MasteryHandler: a client can call IncreaseMastery(player, ability, any amount) and AddMastery for any name: unlimited mastery levels.",
+      "QuestHandler: StartQuest takes the NPC data table from the client (QuestMax can be set to 1) and IncrementQuest(target) is callable directly, so a client can start, 'kill' and complete quests in a loop: unlimited Beli and Experience.",
+      "Allies: DecisionMade(caller, 'Accept', anyPlayer) sets the alliance without an invite; Damage skips allies, so an exploiter can make himself immune to any player.",
+      "BoatSpawn checks Beli but never subtracts it (free boats) and spawns the boat at any NPC or character the client names.",
+      "Any player can fire every devil-fruit remote, whether or not they own that fruit; Inventory.LoadItem can be fired repeatedly to clone the equipped weapon again and again; Dash has no cooldown.",
+      "GetMouse:InvokeClient on the server: a client that never answers hangs that skill thread, and the answer is any position.",
+      "Datastore.SetData only assigns a local variable (does nothing); Haki requires a StarterPlayerScripts VFX module on the server; deprecated wait/spawn/BodyVelocity everywhere.",
+      "Review flags: Datastore lines 76 and 91 are normal ProfileService session kicks (profile released / not loaded), not a backdoor.",
+      "Overlap: RoMaker Combat, Quests, NpcDialogue, PlayerData and Shop cover the safe parts."
+    ],
+    "licence": "No licence text in the place.",
+    "safety": "unsafe - not malicious (no require ids, HTTP or hidden admins), but the module[action] remotes let a client grant itself unlimited mastery, complete quests for unlimited Beli/XP, force alliances for damage immunity and spawn free boats.",
+    "decision": "study-only - keep the move list, combo timing, VFX choreography and the PseudoTorso mob idea for a RoMaker anime-combat genre built on Combat; never install the framework.",
+    "lessons": [
+      "Never route remotes through module[action](player, ...): whitelist the callable actions in a table and validate every argument for each one.",
+      "Never accept a config table (NPC data, prices, quest maximum) from the client; send an id and look the data up on the server.",
+      "M1 combo feel: 4 hits, 0.8 s combo window, 0.25 s between hits, hit 4 adds 1-5 damage and knockback.",
+      "Cheap mobs: the server simulates one anchored 'PseudoTorso' part with Health as an attribute and clients render the full model and animations.",
+      "Never call RemoteFunction:InvokeClient for gameplay data (it can hang forever and returns anything); have the client send aim in the action remote and clamp range on the server.",
+      "Every purchase handler must subtract the price in the same step that grants the item."
+    ]
+  },
+  "pirate-starter": {
+    "title": "Pirate Anime Starter Pack (full game)",
+    "author": "SherrKar (copyright line in the quest UI script)",
+    "category": "full-game",
+    "what": "A complete One Piece style starter game: an island map with ocean waves, R6/R15 characters, weapons (Combat, Club, Katana), nine devil fruits as items (Gomu, Mera, Hie, Goro, Magu, Pika, Yami, Mochi, Paw; Pika, Mochi, Hie and Club have full skill sets), bandit NPCs with AI and item drops, three quest givers, a rotating dealer shop with Gold and Gems and gifting, stat points, parties, swimming, water walking and a reset-stats developer product. Saved with ProfileService + ReplicaService.",
+    "how": [
+      "Combat: one 'Attack' RemoteEvent. The server checks the weapon is a child of the character, then runs the weapon module (M1 with server hitboxes via RaycastHitboxV4) or the skill module (Hold/Release keys, stamina costs, cooldown tags). Fruit skills get a client mouse position; Pika X moves the character along a Bezier to it, capped at 450 studs, 8 s cooldown, 35 stamina.",
+      "Damage skips party members (CollectionService tag per party id). Parties: Create, Invite, Join, Leave, Kick over the 'Party' remote.",
+      "UIReplicator remote: Equip, Discard, Use, Buy (Dealer deals, Gold or Gems price from the server item table, optional gift to a named player), AddPoint (stat name whitelist, amount > 0 and <= StatPoints), ResetStats (prompts product 1312141846), Store, EatDevilFruit; AcceptQuest checks the level requirement.",
+      "Quest progress is counted on the server when an NPC dies (NPCModule); quest givers are ProximityPrompts.",
+      "Ocean: a Wave module (Gerstner style GetHeightAtXZ) shared by server and client for floating objects; ProcessReceipt in a Marketplace module records PurchaseIds in a 'PreviousPurchases' DataStore.",
+      "Start data: Gold 100,000, Gems 10, StatPoints 3 (test values)."
+    ],
+    "parts": [
+      "Workspace: Map, Ocean, NPCs (Bandit, Quests: Carlos, Jorge, Robert), Floatables, Debris/Drops, Characters, Effects",
+      "ServerScriptService: ServerData (CombatFramework + Weapons + Skills, Inventory + Items, PartyFramework, QuestsHandler, WaterHandler, FallService), PlayerDataManager (+ SaveStructure), NPCModule (NPCs, Weapons, ItemDrop), R6Ragdoll, R15Ragdoll, ServerLookupTest",
+      "ReplicatedStorage: Replica, promise, Remotes, Modules (Items, Quests, Zone, FastCastRedux, RaycastHitboxV4, BezierCurve, Marketplace, UIModules, RichText, NumberSpinner, BoatTween), Hitboxes, FX, Sounds, ItemStockage (fruit tools), Deals, Wave",
+      "StarterGui: UI (HUD, Inventory, Party, Status), Dealer, Quests, Combat, ItemDrop; StarterPlayerScripts Replicator, PlayerModule fork; 274 animations, 70 sounds"
+    ],
+    "install": [],
+    "needs": [
+      "Your own developer product for the stat reset (1312141846 is the author's).",
+      "All 274 animation ids and the sound ids belong to the author; R6 and R15 both partly supported.",
+      "workspace.ServerHeightSphere for ServerLookupTest (a test script; delete it)."
+    ],
+    "risks": [
+      "Party 'Join' adds the caller to any party whose host they name, with no invite check; party members cannot damage each other, so any player can make themselves immune to a stranger and his party.",
+      "Pika X is a designed teleport to a client-chosen point (capped 450 studs, ignores walls); fine for an anime game, but it crosses any barrier or locked area.",
+      "WaterWalk RemoteEvent relays any client arguments to every client (spam); Swim 'Damage' is self-reported by the client, so skipping it avoids drowning.",
+      "UIReplicator handlers wait in 'repeat task.wait() until inventory ~= nil' loops that never end if the profile is missing; ProcessReceipt marks every receipt granted even when no handler matched and runs handlers in fire-and-forget coroutines.",
+      "'if Holding.Value == \"None\" or \"V\"' is always true; QuestsHandler's first line is a broken copyright template.",
+      "Review flags: PlayerDataManager lines 87 and 106 are normal ProfileService kicks; Inventory line 511 prompts the author's product 1312141846.",
+      "Overlap: RoMaker Combat, Quests, Shop, Monetization, PlayerData and Notify cover the safe parts."
+    ],
+    "licence": "No licence text; one script says 'Copyright 2022, SherrKar, All rights reserved'; credits Halalaluyafail3 for a module.",
+    "safety": "unsafe - not malicious, but the Party 'Join' remote lets anyone join any party without an invite, which turns off damage between them; also an unvalidated WaterWalk relay, a self-reported drowning remote and the author's product id 1312141846.",
+    "decision": "study-only - the most complete anime starter in the wave (quests, dealer rotation, parties, ocean waves, skill hold/release); use it as the reference for a RoMaker anime-pirate genre plan built from RoMaker systems, never install it.",
+    "lessons": [
+      "Party/ally joins must check a pending invite stored on the server (inviter, invitee, expiry ~30 s) before adding anyone, because party membership changes who can be damaged.",
+      "Hold-and-release skills: server stores Holding = key and charges stamina on Hold, checks Holding == key and a cooldown tag on Release; costs here Z 25 stamina/5 s, X 35 stamina/8 s.",
+      "Movement skills to a mouse point: clamp the distance on the server (450 studs here) and raycast for walls if barriers matter.",
+      "Rotating shop: a server 'Deals' folder plus a ShopResetTime value; Buy checks the item is in today's deals and reads the price from the server item table.",
+      "ProcessReceipt must return PurchaseGranted only after the grant ran and was saved; unknown product ids should still return granted only after logging.",
+      "Strip test start values (100,000 Gold, 1,500,000 Beli) from save templates before shipping."
+    ]
+  },
+  "slime-rpg": {
+    "title": "Slime RPG Kit (cute stud slimes with evolutions)",
+    "author": null,
+    "category": "enemies",
+    "what": "A collection of cute part-built jelly slimes: 17 colour slimes (Strawberry, Peach, Lemon, Lime, Sky, Blueberry, Lavender, Grape, Rose, Vanilla, Chocolate, Rainbow, Cherry, Pearl, Midnight, Blossom, Emerald), 34 evolutions (V2 and V3 with crowns and extras) and a display gallery. Every slime squash-and-stretch hops; the Emerald family has health bars, gets angry and grows when players come close, and the V3 king spits projectiles.",
+    "how": [
+      "Each slime is a Model with a RootPart, Motor6Ds for Body, Puddle, Flower, JellyCrest, eyes, pupils and brows, and 'DetailWeld' welds; attributes HopEnabled, HopHeight (2.5), HopSpeed (1).",
+      "Server Script CuteHop on every slime animates the Motor6D C0s and resizes detail parts at 30 Hz: a 1.85 s cycle of squash (0.22 s to 0.78), stretch (0.08 s to 1.13), parabolic hop (0.86 s), landing squash with a blink (0.18 s) and a decaying wobble; width = 1/sqrt(height) to keep volume.",
+      "Client SlimeAnimationClient + ReplicatedStorage.SlimeVisualAnimation run the same motion locally with distance LOD (off beyond 75 studs, 20 Hz within 30, else 8 Hz) and an angry pose (brows -0.4 rad, up to 3x size).",
+      "Emerald: ProximityMood checks players every 0.2 s (angry within AggroRadius 18, calm beyond CalmRadius 24); SlimeHealth exposes an ApplyDamage BindableFunction that validates the amount; SlimeSpitAttack fires a 26 studs/s projectile at the nearest player within 38 studs every 3 s for 12 damage, hit test by segment-to-point distance 2.2.",
+      "No remotes, no saving, no player progression: despite the name it is an enemy/pet art kit."
+    ],
+    "parts": [
+      "Workspace: BlossomSlime, EmeraldSlime, CuteSlimeCollection (16 slimes), SlimeEvolutions (34), SlimeDisplayGallery",
+      "ReplicatedStorage/SlimeVisualAnimation; ServerStorage/SlimeProjectileTemplate",
+      "StarterPlayerScripts: SlimeAnimationClient, SlimeHealthBars, PlayerHealthHUD; 51 animations"
+    ],
+    "install": [
+      { "from": "Workspace/CuteSlimeCollection", "to": "Workspace" },
+      { "from": "Workspace/EmeraldSlime", "to": "Workspace" },
+      { "from": "ReplicatedStorage/SlimeVisualAnimation", "to": "ReplicatedStorage" },
+      { "from": "ServerStorage/SlimeProjectileTemplate", "to": "ServerStorage" },
+      { "from": "StarterPlayer/StarterPlayerScripts/SlimeAnimationClient", "to": "StarterPlayer/StarterPlayerScripts" },
+      { "from": "StarterPlayer/StarterPlayerScripts/SlimeHealthBars", "to": "StarterPlayer/StarterPlayerScripts" }
+    ],
+    "needs": [
+      "Nothing external: parts only, no meshes or uploaded images needed for the slimes.",
+      "Game logic (spawning, rewards, XP) from RoMaker Combat/Pets."
+    ],
+    "risks": [
+      "The server CuteHop resizes parts and moves joints 30 times a second on every slime (50+ in the place): heavy replication traffic and doubled animation, because the client module animates the same rigs. Delete the server CuteHop scripts and keep the client animation.",
+      "SlimeAnimationClient scans every workspace descendant every 2 s forever; each CuteHop prints a line at start.",
+      "The spit projectile hurts only players and ignores walls; slimes have no movement or pathing.",
+      "Overlap: RoMaker Pets (could use them as pets) and Combat (as enemies); stud-animals is a separate Blender pipeline."
+    ],
+    "licence": "No licence text in the place.",
+    "safety": "clean - no remotes, no network calls, the damage BindableFunction validates its amount.",
+    "decision": "study-only - keep the slime models as enemy/pet art (Modeling) and the squash-and-stretch hop maths; run animation on clients only and put spawning and rewards in RoMaker Combat/Pets.",
+    "use": "use Slime RPG Kit: the 17 colour slimes as field enemies, Emerald V3 as the boss",
+    "lessons": [
+      "Cute hop cycle (1.85 s): squash to 0.78 over 0.22 s, stretch to 1.13 over 0.08 s, parabolic air 0.86 s, landing squash 0.76 with a blink over 0.18 s, wobble 0.025*sin(22t)*e^(-8t); keep volume with width = 1/sqrt(height).",
+      "Animate cosmetic creatures on the client only, with distance LOD (none beyond 75 studs, 20 Hz within 30, 8 Hz otherwise); never resize parts on the server every frame.",
+      "Aggro with hysteresis: angry within 18 studs, calm only beyond 24, checked every 0.2 s, so moods don't flicker at the edge.",
+      "Cheap projectile hit test: step the projectile each Heartbeat and hit a player if the root is within 2.2 studs of the travelled segment (closest point on segment).",
+      "Expose NPC damage through a server-only BindableFunction that rejects non-numbers, NaN, <= 0 and math.huge, and caps at MaxHealth."
+    ]
+  },
+  "fishing-system": {
+    "title": "Complete Fishing System (V1.0, V1.5 and V2.0)",
+    "author": null,
+    "category": "fishing",
+    "what": "A fishing rod system in three versions. V2.0 (final): hold to charge a power bar, release to cast a bait on a rope beam, wait for a bite in tagged water parts or terrain water, win a reel minigame, get a fish Tool sized by its random weight; sell fish at a Sell prompt, buy rods at a Buying Rack, coins and inventory saved in a DataStore. 87 fish tools with rarity, region and cash attributes, R6 and R15 animations.",
+    "how": [
+      "V2.0 server: the rod's FishinfRodScript handles CastEvent (owner check, Equipped, power > 5), creates the bait with BaitHandler (impulse toward MaxDistance * Power/100), detects water by the 'WaterBody' tag on touch or by reading terrain voxels after 4 s, then FishEvent (BindableEvent) starts the bite timer.",
+      "After TimeBeforePlayerGetsFish the server fires MiniGame 'Start'; the client plays the minigame and fires MiniGame(true/false); true gives a fish (FishHandler: rarity weights from rod attributes Common 75, UnCommon 50, Rare 30, Epic 20, Legendary 10, Mythical 3, filtered by water region; random weight per rarity; Tool:ScaleTo(weight * multiplier)).",
+      "Sell: ProximityPrompt adds Cash + Weight * WeightMultiplier per fish; Buy: price attribute (default 999) against leaderstats Coins.",
+      "DataSaverModule: DataStore 'FS_DS', key UserId, saves Coins, Rods and Fish on PlayerRemoving only.",
+      "V1.0 and V1.5 are older copies kept in the same model (StarterPack rod, separate remotes)."
+    ],
+    "parts": [
+      "Complete Fishing Model/V2.0 (FINAL)/System: Ungroup_me_in_workspace (BuyingRack, Sell, WaterParts), Ungroup_me_in_ServerStorage (FishModels, Modules_S: DataSaverModule, BaitHandler, FishHandler; Rods/StarterRod), Ungroup_me_in_ServerScriptService (Leaderstats), Ungroup_me_in_ReplicatedStorage (BaitTemplates, Modules_C: PowerBarHandler, MiniGameHandler, AnimationHandler; Remotes)",
+      "V-1.0 and V-1.5 (Recommended) folders with their own rods, Animate scripts for R6/R15 and instructions",
+      "68 animations, 6 sounds, 9 GUIs, 87 fish tools"
+    ],
+    "install": [
+      { "from": "Complete Fishing Model/V2.0 (FINAL)/System/Ungroup_me_in_workspace", "to": "Workspace" },
+      { "from": "Complete Fishing Model/V2.0 (FINAL)/System/Ungroup_me_in_ServerStorage", "to": "ServerStorage" },
+      { "from": "Complete Fishing Model/V2.0 (FINAL)/System/Ungroup_me_in_ReplicatedStorage", "to": "ReplicatedStorage" }
+    ],
+    "needs": [
+      "Publish the rod animations yourself (the V1.5 folder says so); water parts tagged 'WaterBody' named after a region (Lake, Ocean, River, Pond, Glaciers) or terrain water.",
+      "A leaderstats Coins value (its own Leaderstats script conflicts with RoMaker Currency)."
+    ],
+    "risks": [
+      "V1.0 ServerToolScript: after one bite WaterType and fishtype are never reset, so firing MiniGame 'Complete' once a second gives a new fish every second: unlimited fish and coins.",
+      "V2.0: the client alone decides the minigame result (MiniGame(true) right after 'Start' always wins), and CastEvent's power has no upper bound, so a client can cast thousands of studs into the rarest water region.",
+      "V2.0 DataSaverModule: when GetAsync fails it loads the default data (0 coins, starter rod) and PlayerRemoving then saves it over the real data: a data wipe. SetAsync errors are swallowed; no BindToClose, no session lock.",
+      "Items are given on load and again on every CharacterAdded (duplicate rods/fish on first spawn); Sell stops at the first rod in the character ('return' instead of 'continue').",
+      "Overlap: RoMaker has no fishing system; Currency and PlayerData replace its leaderstats and DataStore."
+    ],
+    "licence": "No licence text; the instructions manual only explains setup.",
+    "safety": "unsafe - not malicious, but V1.0's minigame remote hands out a fish every second (unlimited coins), V2.0 trusts the client's minigame win and unbounded cast power, and V2.0 saves default data over a failed load (data wipe).",
+    "decision": "rewrite - fishing is a popular genre with no RoMaker system; build a server-owned Fishing module (server bite timer, server-timed reel window, clamped power, rarity/region tables, weight-based sell price through Currency and PlayerData) with this pack's feel and numbers.",
+    "lessons": [
+      "Fishing loop numbers: cast power must exceed 5 %, bite check 4 s after the bait lands, rarity weights Common 75 / UnCommon 50 / Rare 30 / Epic 20 / Legendary 10 / Mythical 3 (Mythical about 1.6 %).",
+      "Sell price = base Cash + Weight * WeightMultiplier, and scale the fish Tool with ScaleTo(weight * k) so big catches look big.",
+      "Detect water two ways: a 'WaterBody' tag on parts (name = region) or Terrain:ReadVoxels around the bait for Enum.Material.Water.",
+      "A minigame result from the client is a request, not a fact: the server starts a timer when the bite begins and only accepts a 'win' inside the allowed window, once per bite.",
+      "Reset per-catch state (water type, fish type, bite flag) on the server immediately after granting, or one bite becomes unlimited catches.",
+      "Never treat a failed DataStore read as a new player; keep the player unsaved (or kick) until a load succeeds."
+    ]
+  },
+  "npc-dialogue-quests": {
+    "title": "NPC Dialogue Quests (talk prompts, collect and kill quests)",
+    "author": null,
+    "category": "npc",
+    "what": "Four talkable R15 NPCs (Intro, Wizard, Hunter, Duelist) with a cinematic dialogue UI: the player is moved to a talk point, the camera cuts to a dialogue camera, text typewrites and answers slide in. Quests: collect 5 Fragments, collect 3 Crystals (Wizard), defeat 5 Slimes (Hunter, gives a Sword), defeat 3 players (Duelist), with Coins and EXP rewards, a quest tracker UI, collectibles that respawn and a ClassicSword.",
+    "how": [
+      "DialogueServer and QuestServer both hook every ProximityPrompt named 'TalkPrompt' (an attribute stops double hooks): the server saves the player's pivot, moves them to the NPC's 'TalkPoint' part, disables the prompt while busy and fires StartDialogue with the NPC, its 'DialogueCamera' part and a start label; EndDialogue (or a 90 s timeout) moves them back.",
+      "Dialogue trees live in ReplicatedStorage/Dialogues/<NPC> modules; options call QuestAction:InvokeServer('Get' | 'Start' | 'TurnIn', questId).",
+      "QuestService (server, in memory): Quests/Items/Kills per player, objectives Collect (item count) or Kill (kill count via the 'creator' tag on death), rewards Coins/EXP leaderstats and Tools cloned to Backpack and StarterGear. Collectibles are CollectionService tags (Fragment, Crystal) with a server prompt (12 studs) and 20 s respawn.",
+      "Client: typewriter 0.03 s per character, camera tween Quint, answers slide in with Quint tweens; NPC idle and talk animations on the server."
+    ],
+    "parts": [
+      "Workspace: NPCs (Intro, Wizard, Duelist, Hunter, each with Script, Animate, TalkPrompt, TalkPoint, DialogueCamera), Collectibles, Monsters (6 Slimes)",
+      "ServerScriptService: DialogueServer, QuestServer, QuestService; ServerStorage/QuestItems/Sword",
+      "ReplicatedStorage: DialogueRemotes (StartDialogue, EndDialogue), QuestRemotes (QuestAction RemoteFunction, QuestUpdate), Dialogues (Temp, Wizard, Hunter, Duelist), QuestConfig",
+      "StarterGui: DialogueGui (Dialogue, 775 lines), QuestGui; StarterPack ClassicSword"
+    ],
+    "install": [
+      { "from": "Workspace/NPCs", "to": "Workspace" },
+      { "from": "ReplicatedStorage/Dialogues", "to": "ReplicatedStorage" },
+      { "from": "StarterGui/DialogueGui", "to": "StarterGui" }
+    ],
+    "needs": [
+      "NPC idle/talk animation ids from the author (re-upload from the 98 included clips).",
+      "Nothing is saved: quests and coins reset when the player leaves."
+    ],
+    "risks": [
+      "Quest farming through QuestAction: Start accepts a quest that was already turned in (Repeatable is never checked) and Kill counts are never consumed on turn-in, so after 5 slime kills a client can call Start + TurnIn in a loop for unlimited Coins, EXP and Swords (StarterGear grows each time). The same works for the 3-player-kill quest.",
+      "QuestAction works from anywhere (no distance or 'talking to the giver' check); quest order (Fragments before Crystals) is not enforced.",
+      "The 90 s timeout of an old conversation can end a newer one early; the Died hook is added again every time a humanoid model is re-parented in Workspace (double kill credit).",
+      "Two server scripts duplicate the whole dialogue code; quest ids in the Wizard dialogue ('Wizard_Fragments') don't match QuestConfig ('Fragments'), so the custom success lines never show.",
+      "Overlap: RoMaker NpcDialogue (server-validated actions) and Quests already cover this safely."
+    ],
+    "licence": "No licence text (the ClassicSword says 'Made by Luckymaxer', the Roblox gear script).",
+    "safety": "unsafe - not malicious, but the QuestAction remote lets a client restart and turn in completed quests in a loop for unlimited Coins/EXP/Swords because kill counts are never spent and Repeatable is never checked.",
+    "decision": "study-only - RoMaker NpcDialogue and Quests already cover dialogue and quests server-side; take the TalkPoint/DialogueCamera staging, the 90 s safety timeout and the slide-in answer feel into NpcDialogue.",
+    "lessons": [
+      "Dialogue staging: put a 'TalkPoint' part and a 'DialogueCamera' part inside each NPC; the server moves the player to TalkPoint, the client cuts the camera to DialogueCamera, both restore on end or after a 90 s timeout.",
+      "Count busy players per prompt (n += 1 / n -= 1, Enabled = n == 0) instead of a single boolean when several players can talk.",
+      "On quest turn-in, spend what was counted (items and kills) and store a TurnedIn flag that Start checks unless the quest is Repeatable.",
+      "Quest config shape that scales: Objective {Type = 'Collect'|'Kill', Item/Target, Required}, Reward {Coins, EXP, Items}, Dialogues {Offer, InProgress, TurnIn, Done}, plus QuestChains per giver.",
+      "Server-side collectibles: tag parts, add a prompt (12 studs, HoldDuration 0) from the server, hide on pickup and respawn after 20 s."
+    ]
+  },
+  "admin-panel": {
+    "title": "Admin Panel (Lemonade UI Builder + OnyxUI/Fusion)",
+    "author": null,
+    "category": "admin",
+    "what": "A generated admin panel UI (Lemonade UI Builder template on OnyxUI and Fusion 0.3) with Kick, Ban and Global Announce, an open button on every player's screen, an announcement banner and five UI themes (Arcade, Industrial, Lemonade, Midnight, Pastel).",
+    "how": [
+      "Client AdminPanel_UIBuilder builds the panel with Fusion scopes and a DynamicScale = clamp(1 / max(1920/width, 1080/height), 0.5, 2); the open button is created for every player.",
+      "Buttons fire ReplicatedStorage.AdminPanelRemote KickPlayer(username, duration), BanPlayer(username, duration) and GlobalAnnounce(message).",
+      "Server AdminHandler kicks or 'bans' (in-memory table, lost on restart) the named player and fires the message to all clients; the comment says 'For this demo, we'll allow anyone to use it'.",
+      "AnnouncementClient shows the raw message in a banner."
+    ],
+    "parts": [
+      "ServerScriptService/AdminHandler; ReplicatedStorage/AdminPanelRemote (3 RemoteEvents)",
+      "ReplicatedStorage/Packages/OnyxUI (Fusion 0.3, colour-utils and other packages, 175 modules), ReplicatedStorage/UITemplates (AdminPanel, IconButton, UILibrary + 5 themes)",
+      "StarterPlayerScripts: AdminPanel_UIBuilder, AnnouncementClient; SoundService Open/Close/Select/Collect (empty ids)"
+    ],
+    "install": [],
+    "needs": [
+      "Everything a real admin tool needs is missing: permission list, persistent bans, logging, rate limits, text filtering."
+    ],
+    "risks": [
+      "Any player can kick or ban any other player and broadcast any text to everyone: the server has no permission check at all.",
+      "Announcements are not filtered with TextService (breaks Roblox rules).",
+      "Bans live in memory only (gone after the server closes); the ban message includes the client-sent duration text.",
+      "Review flags: AdminHandler kick lines 47, 105, 136, 143 are the real (unguarded) features; the two elttob.uk URLs in Fusion External/formatError are documentation links in error messages, harmless.",
+      "Overlap: vantage-admin (wave 3, study-only) and zombie-keyboard-escape's AdminService are better references; RoMaker has no Admin system yet."
+    ],
+    "licence": "No licence text for the template; OnyxUI/Fusion packages are MIT (colour-utils says so).",
+    "safety": "unsafe - every player gets the panel and the server lets anyone kick or ban anyone and broadcast unfiltered text to all players.",
+    "decision": "exclude - a demo with no permissions; for UI look use RoMaker UI kits, for admin logic use the zombie-keyboard-escape AdminService pattern with a whitelist, TextService and persistent bans.",
+    "blocked": "Never install: any player can kick or ban every other player and send unfiltered announcements to the whole server; the open button is given to everyone.",
+    "lessons": [
+      "Every admin remote checks the caller against a server-side UserId/group-rank list first; the client hiding a button is not a permission check.",
+      "Persistent bans belong in Players:BanAsync (or a DataStore keyed by UserId), never an in-memory table.",
+      "Responsive scale for a 1920x1080 design: scale = clamp(1 / max(1920 / viewport.X, 1080 / viewport.Y), 0.5, 2)."
+    ]
+  },
+  "treadmill-progression": {
+    "title": "Treadmill Progression Pack (15 tiered voxel treadmills)",
+    "author": null,
+    "category": "progression",
+    "what": "A row of 15 chunky voxel treadmills spaced 16 studs apart, each a higher tier with its own theme (Gold, Copper, Silver, Jade, Turquoise, Sapphire, Amethyst, Ruby, Royal Gold, Arctic, Candy, Obsidian, Solar, Prismatic, RAINBOW), an animated belt of 24 slats and tier effects that grow with the tier: sparkles, rising voxels with trails, flames, comets, coloured smoke, a soft light and a hue-cycling rainbow body on tier 15. Each treadmill has an 'UPGRADE' SurfaceGui button.",
+    "how": [
+      "One client LocalScript (TreadmillProgressionClient) waits for workspace.TreadmillProgression, builds local effect parts per treadmill and moves everything with one workspace:BulkMoveTo per frame.",
+      "Belt: 24 slats follow a stadium path (two straights of BeltStraight, two half circles of BeltRadius) at 6 studs/s.",
+      "Effects scale by tier: sparkle emitters from tier 2 (1, 2 or 4), motes from tier 4 (2 up to 28 on tier 15) with trails from tier 6, flares from tier 6 (8) or 12 (24), comets from tier 10 (up to 7), smoke and a PointLight from tier 12; mobile multiplies counts and rates by 0.55.",
+      "LOD: update every frame under 100 studs, at 30 Hz under 220, at 15 Hz beyond; effects hidden beyond 260 studs; colours repaint every 0.075 s; it reports MeanClientUpdateMS as an attribute every 2 s.",
+      "There is no server script: the UPGRADE buttons, speed, tiers and rewards are not wired to anything."
+    ],
+    "parts": [
+      "Workspace/TreadmillProgression (Treadmill01-15 with attributes Tier, Theme, AccentColor, MainColor, DarkColor, BeltStraight, BeltRadius, FXRadius, BuildScale; PuffyChassis parts with TintRole/TintSeed; AnimatedBelt; UpgradeSurface SurfaceGui)",
+      "StarterPlayer/StarterPlayerScripts/TreadmillProgressionClient"
+    ],
+    "install": [
+      { "from": "Workspace/TreadmillProgression", "to": "Workspace" },
+      { "from": "StarterPlayer/StarterPlayerScripts/TreadmillProgressionClient", "to": "StarterPlayer/StarterPlayerScripts" }
+    ],
+    "needs": [
+      "Game logic: which treadmill a player may use, what standing on it gives (speed/XP per tick) and what UPGRADE costs, from RoMaker Currency/Rebirth or a treadmill sim system.",
+      "Only built-in particle textures (rbxasset), no uploads."
+    ],
+    "risks": [
+      "Visual only: the belt does not move players and the UPGRADE SurfaceGui buttons do nothing; a SurfaceGui TextButton in the world also needs a remote with server checks.",
+      "It asserts all 15 treadmills exist and waits up to 10 s for each belt; renaming or removing one breaks the script.",
+      "Many anchored effect parts per treadmill on the client (tier 15: 28 motes, 24 flares, 7 comets); fine with its LOD, heavy without it.",
+      "Overlap: zombie-keyboard-escape has a working server TreadmillService (XP while standing); RoMaker has no treadmill/speed-sim system."
+    ],
+    "licence": "No licence text in the place.",
+    "safety": "clean - one client script, no remotes, no network calls.",
+    "decision": "use-as-is - safe tiered treadmill art with good client LOD; install as the visual layer of a speed/treadmill simulator and wire RoMaker server logic (XP per tick, tier unlocks with Currency/Rebirth) behind it.",
+    "use": "use Treadmill Progression Pack: the 15 tiered treadmills as the speed-sim training row, unlocks through Rebirth",
+    "lessons": [
+      "Tier ladder that reads at a glance: 15 named material themes ending in a hue-cycling RAINBOW tier, with effects added every 2-3 tiers (sparkles 2, motes 4, trails 6, comets 10, smoke and light 12).",
+      "Animate many client parts with one workspace:BulkMoveTo(parts, cframes, FireCFrameChanged) per frame instead of setting CFrame part by part.",
+      "Distance LOD for decorative animation: every frame < 100 studs, 30 Hz < 220, 15 Hz beyond, hidden > 260; multiply particle counts by 0.55 on touch devices.",
+      "Conveyor belt slats on a stadium path: two straights plus two half circles, s = (time * speed + offset) % length, CFrame.fromMatrix for the curved parts."
+    ]
+  },
+  "zombie-keyboard-escape": {
+    "title": "Zombie Keyboard Escape v6 (full game template + Rojo project)",
+    "author": "GhaithhDev (GitHub remote in the bundled .git)",
+    "category": "full-game",
+    "what": "A complete 'keyboard escape' obby/speed simulator: run across a giant keyboard while zombies and boss zombies chase you, press keys and stand on treadmills to gain Speed XP, level up walk speed from 16 to 300 over 150 levels, earn Wins at 15 stage finishes, rebirth for multipliers, buy trails, auras, keycap sounds and shop items (rarity stock with restocks), gift items, group rewards, a UFO event, server boosts, admin events, global leaderboards, revive and skip-to-stage products. Ships as an .rbxl, a Rojo project with its .git history, a setup guide (HTML + PDF) and 13 keycap .wav sounds.",
+    "how": [
+      "Rojo layout: src/server (one service per feature with Init/Start), src/client (one controller per feature), src/shared (Configs, Packages: ProfileStore, Net, NumberFormat; Utils). The .rbxl scripts are identical to src (AdminService compared byte for byte).",
+      "Net creates named RemoteEvents/RemoteFunctions from RemoteConfig; handlers validate types (Speed: number, not NaN, between BaseSpeed and the level cap), prices come from configs, Wins/XP come from server Touched parts with 1 s debounces and from treadmills (server GetPartBoundsInBox standing check, XP tick 0.05 s).",
+      "Data: ProfileStore StartSessionAsync(UserId) with AddUserId, Reconcile and a kick on session end/load fail.",
+      "Monetization: ProcessReceipt returns NotProcessedYet until the profile is loaded; passes are granted then confirmed saved before PurchaseGranted; consumables store PurchaseId in the profile to avoid double grants; unknown ids are logged.",
+      "Admin: AdminAction (multipliers, event treadmill, UFO event, announcement) is applied locally and broadcast to every server with MessagingService, JobId-guarded; a whitelist exists but WHITELIST_ACTIVE = false.",
+      "Zombies: pathfinding agents think every 0.08-0.15 s (randomised), steer every 0.1 s, repath only when the target moved 6 studs, with a global compute budget of 8."
+    ],
+    "parts": [
+      "files/Zombie_Keyboard_Escape V6/Zombie Keyboard Escape - Roblox Studio file.rbxl (9,453 instances, 121 scripts, 4,817 parts, 34 sounds, 86 GUIs)",
+      "files/.../Rojo - vs code file: default.project.json, aftman.toml (rojo 7.7.0, rokit), src/server (36 services), src/client (31 controllers), src/shared, sourcemap.json, docs (SetupGuide.html, PDF), .git (156 files: the author's history, remote URLs and his name and e-mail in the logs), and an EMPTY .claude/ directory (the zip has only the directory entry, no files: nothing to read or act on)",
+      "+1 Zombie escape SoundsFile (13 .wav keycap sounds), Thumbnail.png, Setup & Customization Guide.pdf"
+    ],
+    "install": [],
+    "needs": [
+      "Every id must be replaced (the guide says so): about 40 product/pass ids in MonetizationConfig (3609493313 and others), group 423275116 in GroupRewardsConfig, admin UserId 4176117504 in AdminConfig.",
+      "MessagingService and DataStores enabled (published place); Rojo 7.7 only if editing the src folder (do not run its toolchain from the pack folder)."
+    ],
+    "risks": [
+      "AdminConfig.WHITELIST_ACTIVE = false: any player can fire AdminAction to set server-wide XP or Wins multipliers of any size for any duration, spawn event treadmills, start UFO events and broadcast announcements, and MessagingService repeats it in EVERY live server.",
+      "Admin announcements go to all servers without TextService filtering.",
+      "RequestRevive takes the stage number from the client: buying the cheap shared revive product teleports the player to any stage (including the last one) instead of the stage they died on.",
+      "ToggleSpawn (personal treadmill) has no cooldown, so a client can spawn and destroy models as fast as it likes.",
+      "The bundled .git holds the author's personal e-mail and repository remotes: never commit, publish or share the files/ folder (it is git-ignored; keep it that way) and never run git or rojo inside it.",
+      "Review flags: Data lines 37 and 56 are normal ProfileStore kicks; MonetizationService line 41 prompts config product ids that belong to the author.",
+      "Overlap: RoMaker PlayerData, Currency, Rebirth, Leaderboard, Monetization, Shop, Inventory, Notify and Rounds cover most services; treadmill-progression is a matching visual tier set."
+    ],
+    "licence": "No licence file; it is sold/shared as a template (the guide tells buyers to replace all ids before publishing). Source history is the author's GitHub repo, so keep it local.",
+    "safety": "unsafe - not malicious and otherwise well validated, but the admin remote is open to every player by default (server-wide multipliers in every server via MessagingService, unfiltered global announcements), the revive remote teleports to a client-chosen stage, and all product, group and admin ids are the author's.",
+    "decision": "study-only - the best-architected full game in the wave and the reference for a RoMaker 'speed/treadmill escape' genre plan; copy its ProcessReceipt, MessagingService admin and pathfinding-budget patterns into RoMaker systems, never install the place.",
+    "lessons": [
+      "ProcessReceipt done right: NotProcessedYet until the profile is loaded; for passes grant then wait for a confirmed save; for consumables store PurchaseId in the profile and skip repeats; log unknown ids.",
+      "Cross-server admin actions: validate the caller, apply locally, PublishAsync {Action, Data, JobId} and ignore messages whose JobId equals game.JobId.",
+      "Any 'revive/continue' product must use the stage the server recorded at death, never a stage number from the client.",
+      "Speed-sim curve: WalkSpeed 16 -> 300 over 150 levels (~1.9 per level), XP thresholds 250 * 1.2^n, Wins per stage 1, 3, 10, 20, 50 ... 150,000 for 15 stages, rebirth needs level 5, 10, 15, 20, 30 ... for multipliers x2 ... x95.",
+      "Zombie chase AI: think every 0.08-0.15 s with random jitter, steer every 0.1 s, recompute a path only when the target moved > 6 studs, and cap path computations per frame (8) across all agents.",
+      "Treadmill XP on the server: every 0.05 s find players in the treadmill bounding box (+4 studs vertical) with GetPartBoundsInBox and grant XP; no client remote involved.",
+      "Ship-safe defaults: admin whitelists ON, placeholder ids = 0 with a startup warning per placeholder (this template warns for every 0 id)."
+    ]
+  }
+}

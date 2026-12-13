@@ -1,0 +1,721 @@
+{
+  "3d-game-menu": {
+    "title": "3D Game Menu (SCP-style deploy screen)",
+    "author": null,
+    "category": "menu",
+    "what": "A title/deploy menu drawn on two SurfaceGui parts in Workspace (left 7.5x9 studs, right 7x9 studs) viewed by a scripted camera with mouse parallax. Left board: Play (team carousel + DEPLOY), Store (gamepass grid), Credits, Settings; right board: profile, special deal, update log.",
+    "how": [
+      "Camera is locked to Workspace.3DMenu.CameraPart; mouse X moves it along Z by offset/1000 for parallax.",
+      "Pages live in a Scroll frame 4x wide; switching tweens it 0.5s Circular per page of distance.",
+      "Team carousel uses Left/Right arrows; DEPLOY fires Menu_Deploy with the chosen TeamColor.",
+      "Store reads Gamepasses from MainMenuSettings and calls GetProductInfo (no pcall), then PromptGamePassPurchase.",
+      "Settings toggles Blur/Sunrays/Shadows; knob tweens 0.5s Circular, green on, red off.",
+      "Hides Backpack, PlayerList and Chat while open; key M returns to the menu."
+    ],
+    "parts": ["Workspace/3DMenu (two SurfaceGui parts + CameraPart)", "ReplicatedStorage/Menu_Deploy RemoteEvent", "ServerScriptService/3DMenu Script", "StarterPlayerScripts/MainMenuSettings module + Main LocalScript"],
+    "install": [
+      {"from": "Workspace/3DMenu", "to": "Workspace"},
+      {"from": "ReplicatedStorage/Menu_Deploy", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/3DMenu", "to": "ServerScriptService"},
+      {"from": "StarterPlayerScripts/MainMenuSettings", "to": "StarterPlayer/StarterPlayerScripts"}
+    ],
+    "needs": ["Teams set up to match the carousel", "Own gamepass ids and deal product id in MainMenuSettings", "Own group ids for team locks"],
+    "risks": [
+      "Server sets plr.TeamColor straight from the client with no check; group locks are client-only, so exploiters pick any team.",
+      "Hard-coded gamepass 642870326 (listed twice) and placeholder deal id 123456789; group ids 12585602 and 1550.",
+      "All sizes are Offset (21 Offset vs 4 Scale) on SurfaceGuis; no UIScale.",
+      "Deprecated GetMouse, :Remove(), old http://www.roblox.com/asset/?id= images; no touch parallax.",
+      "CustomSettings edits script.Setting without Clone."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "review - Menu_Deploy remote trusts the client's TeamColor and bypasses group locks; purchase prompts use hard-coded ids",
+    "decision": "rewrite - the 3D SurfaceGui menu idea and page slide are worth keeping, but the team remote must be validated on the server and sizes redone.",
+    "style": {
+      "colours": "Dark greys #282828 / #323232 / #464646, white text, toggle #37C648 on / #C63636 off",
+      "fonts": "GothamSSm 400 and 700",
+      "corners": "UICorner 8px everywhere",
+      "strokes": "none",
+      "nineSlice": "none",
+      "sizes": "Offset pixels on SurfaceGui, buttons 180px wide",
+      "devices": "PC only in practice; parallax needs a mouse"
+    },
+    "lessons": [
+      "A SurfaceGui menu on 2 parts plus a fixed camera gives a cheap 3D title screen.",
+      "One 4x-wide scroll frame tweened 0.5s Circular is an easy page switcher.",
+      "Never let the client send its own TeamColor; send a team name and check rank on the server.",
+      "Divide mouse offset by about 1000 for subtle camera parallax."
+    ]
+  },
+  "vehicle-dealership": {
+    "title": "Car Dealer System (dealership + spawner + A-Chassis cars)",
+    "author": "9ine",
+    "category": "dealership",
+    "what": "A full car dealership: buy cars with bank money, spawn owned cars on plots, with a ViewportFrame preview and colour picker. Ships six A-Chassis 6.81 cars with ELS, Police/Civilian teams, a Wallet/Bank data system and a toast notification UI (235 scripts, 2763 instances).",
+    "how": [
+      "Everything sits in Models named UnGroupInReplicatedStorage / ServerScriptService / ServerStorage / StarterGui / Workspace that must be ungrouped into each service.",
+      "Dealer ProximityPrompt opens VehicleSpawnerUI (slides in from y=-0.4, Sine 0.6s).",
+      "RemoteFunctions Vehicle_Purchase, Spawn_Vehicle, Own_Vehicle; server checks Bank >= Cost and saves ownership to VehicleDataStore.V4.1.",
+      "Spawned car is cloned onto a Plot part (11.75x19.75) with the colour sent by the client.",
+      "Notification_Event(title, time, hex) shows bottom-left toasts."
+    ],
+    "parts": ["Vehicle_Spawner (Spawners, Dealers)", "Guis/VehicleSpawnerUI", "NotificationUI", "SpawnerHandler + PlayerDataHandler", "Six A-Chassis cars with ELS", "Teams Police/Civilian"],
+    "install": [
+      {"from": "Car Dealer System/UnGroupInReplicatedStorage/*", "to": "ReplicatedStorage"},
+      {"from": "Car Dealer System/UnGroupInServerScriptService/*", "to": "ServerScriptService"},
+      {"from": "Car Dealer System/UnGroupInServerStorage/*", "to": "ServerStorage"},
+      {"from": "Car Dealer System/UnGroupInStarterGui/*", "to": "StarterGui"},
+      {"from": "Car Dealer System/UnGroupInWorkspace/*", "to": "Workspace"},
+      {"from": "Teams/Police, Teams/Civilian", "to": "Teams"}
+    ],
+    "needs": ["Studio API access for DataStores", "Teams Police and Civilian", "Credit for ELS (Etienne_S, OfficerVargas) and A-Chassis authors"],
+    "risks": [
+      "A-Chassis AC6_FE_Sounds handler runs F[Fnc](...) for any client with no driver check: anyone can play any SoundId at any volume on any car.",
+      "Lightbar and SmeersLights remotes let any player toggle any car's lights.",
+      "Purchase/spawn remotes skip the team check, so exploiters can buy and spawn Police cars; prompt check errors if a player has no team.",
+      "New player: Wallet_Data.Value = nil errors, Bank is never set and 0 is saved on leave; a failed load also saves 0 and wipes data.",
+      "Client hex colour goes unchecked into Color3.fromHex; spawns are not rate-limited.",
+      "Real car brands (Ferrari, Ford) are a trademark risk; deprecated MakeJoints, SetPrimaryPartCFrame, TweenSize."
+    ],
+    "licence": "Notes say: \"RESELL IS NOT ALLOWED\"; ELS models require crediting Etienne_S and OfficerVargas.",
+    "safety": "unsafe - not malicious, but several remotes trust the client (car sounds, lights, Police cars) and the bank save wipes data",
+    "decision": "study-only - the dealer UI flow and ViewportFrame preview are good references, but the server code, cars and branding should not ship.",
+    "style": {
+      "colours": "Greys #787878 / #363636, accent blue #0083FD, buy green #6BDE8C, bank text yellow #FFF823",
+      "fonts": "Nunito 600/700, HighwayGothic, SourceSansPro",
+      "corners": "5-8px; colour swatches fully round (1,0)",
+      "strokes": "few; a grey-white-grey UIGradient sheen instead",
+      "nineSlice": "none",
+      "sizes": "Main panel 0.533x0.48 Scale; toasts Offset 200x35",
+      "devices": "PC and mobile for the panel; toasts do not scale"
+    },
+    "lessons": [
+      "A ViewportFrame + WorldModel per card previews a car without spawning it.",
+      "Slide a big panel from y=-0.4 over 0.6s Sine for a calm entrance.",
+      "Every vehicle remote needs a server check: is this player the driver, on the right team, under a rate limit.",
+      "Never save after a failed load; one nil default wiped every new player's 5000 starting money."
+    ]
+  },
+  "zxgly-ui-pack-6": {
+    "title": "Zxgly UI Pack 6",
+    "author": "Zxgly",
+    "category": "pack",
+    "what": "A big simulator-style ScreenGui with 13 panels (Inventory, Settings, Codes, Quests, Stats, DailyRewards, Store, Spins, Rebirth, Playtime, Worlds, SeasonPass, Gifting) and left/right button columns. Comes with a strict-typed MenuController that animates every panel and button.",
+    "how": [
+      "Each panel is an outer coloured Frame plus an inner Frame at 0.959 height, giving a chunky 3D lip.",
+      "MenuController keeps a state per panel: Closed, Opening, Open, Closing.",
+      "Open: scale 0.92 to 1 over 0.25s Quart Out with background and stroke fading in; close 0.2s Quart In.",
+      "Buttons: hover 1.05, press 0.9, 0.2s Quad InOut, touch handled correctly.",
+      "Gamepad B closes the open panel and SelectedObject is set; the button bar hides while a panel is open.",
+      "DescendantAdded binds buttons added later; old per-button Tween scripts are disabled."
+    ],
+    "parts": ["ScreenGui Main with 13 panel frames", "Buttons/Left and Buttons/Right columns", "MenuController LocalScript", "Open/Close/Hover sounds"],
+    "install": [
+      {"from": "ScreenGui Main", "to": "StarterGui"}
+    ],
+    "needs": ["Game logic for each panel (no server side included)"],
+    "risks": [
+      "Visual only: codes, store, spins etc. do nothing until wired.",
+      "Hover sound reuses the open sound 83465157817014.",
+      "1938 instances; heavy for a HUD if every panel is kept."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - client-only tweens, no remotes, HTTP or purchase prompts",
+    "decision": "use-as-is - a solid, fully Scale-based visual shell with a good controller; wire real logic behind it.",
+    "style": {
+      "colours": "Per-panel pairs, e.g. Inventory #3503A8/#4E2CE8, Store #009296/#03CEA4, Stats #FF951F/#FFC41D, Settings #1A1A1A/#2F3A4D, Codes #A1ABB5/#D1DEEB",
+      "fonts": "FredokaOne (183 uses), SourceSansPro, LegacyArial",
+      "corners": "UICorner default 8px (277)",
+      "strokes": "325 UIStroke, scaled thickness 0.01-0.1",
+      "nineSlice": "none",
+      "sizes": "Panels 0.611x0.611 Scale (Settings 0.333x0.701); 419 UIAspectRatioConstraint, 144 UITextSizeConstraint",
+      "devices": "PC, mobile, console (gamepad B to close)"
+    },
+    "lessons": [
+      "A 0.959-height inner frame on a darker outer frame makes a cheap 3D lip.",
+      "Open from 0.92 over 0.25s Quart Out and close over 0.2s Quart In feels snappy.",
+      "Multiply on top of an existing UIScale instead of replacing it.",
+      "Give each panel a 4-state machine so fast clicks never break tweens."
+    ]
+  },
+  "ui-templates": {
+    "title": "UI Templates (7 card styles)",
+    "author": null,
+    "category": "templates",
+    "what": "A place showing 7 card styles side by side in a grid: Modern, ModernV2, Simple, Moving, Faded, DarkMode and more. It is a style sample sheet, not a working menu.",
+    "how": [
+      "Holder 0.871x0.834 with a UIGridLayout of cards 0.269x0.25.",
+      "Moving card spins a stroke gradient with while wait() do Rotation += 1.",
+      "Faded card uses a transparency gradient from 0 to 1.",
+      "Every label has a UITextSizeConstraint."
+    ],
+    "parts": ["StarterGui/UI Templates ScreenGui", "One rotating-gradient Script"],
+    "install": [
+      {"from": "StarterGui/UI Templates", "to": "StarterGui"}
+    ],
+    "needs": ["Nothing; copy a card style into your own UI"],
+    "risks": [
+      "The spin loop uses deprecated wait() and runs forever.",
+      "Cards are samples only, with no buttons wired."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - one cosmetic rotation loop, nothing else",
+    "decision": "study-only - useful as a palette of card looks to rebuild in our own kit.",
+    "style": {
+      "colours": "Modern #1E1E1E; ModernV2 #191919 at 0.25 with stroke #848484; Simple swatches #FD757D #44B7FF #5AFF8F #CC8EFF #FEA353 #2B73FF; Moving #3FB4FF to #EE8FFF; DarkMode #16171B to #34393E, button #0364AA to #02A3F5",
+      "fonts": "GothamSSm 700",
+      "corners": "Modern 0.15 scale, ModernV2 0.02 scale, DarkMode round buttons",
+      "strokes": "Modern white 1px, ModernV2 2px #848484, Moving gradient stroke",
+      "nineSlice": "none",
+      "sizes": "All Scale; cards 0.269x0.25 in a grid",
+      "devices": "Any"
+    },
+    "lessons": [
+      "A rotating UIGradient on a UIStroke (1 degree per frame) makes a moving border.",
+      "Transparency gradient 0 to 1 gives a faded edge card with no image.",
+      "Use RenderStepped or a tween, not while wait(), for constant rotation."
+    ]
+  },
+  "your-ui-pack": {
+    "title": "Your UI Pack (Figma export)",
+    "author": null,
+    "category": "pack",
+    "what": "A static Figma-exported ScreenGui with simulator screens: DailyRewards, Discover (rarity rows), Index, PlaytimeRewards, Rebirth, Rewards and side buttons. No scripts at all.",
+    "how": [
+      "Exported from Figma; nodes keep Figma Id attributes.",
+      "Every screen root has a UIAspectRatioConstraint; children are pure Scale.",
+      "Discover lists rarity rows Candy, Diamond, Gold, Normal, Rainbow, Vulcan, each 0.987x0.12.",
+      "LeftSide buttons: Backpack, Index, Rebirth, Shop, with a Ready badge; LeftBottomBar has 5 icon buttons."
+    ],
+    "parts": ["ScreenGui YourUIPack!", "92 images, 9 ViewportFrames", "8 screen frames"],
+    "install": [
+      {"from": "ScreenGui YourUIPack!", "to": "StarterGui"}
+    ],
+    "needs": ["Own open/close and game logic", "A custom font asset 11702779517"],
+    "risks": [
+      "No logic; every button is decoration.",
+      "Art is uploaded PNGs we do not own the source of."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - no scripts",
+    "decision": "study-only - good reference for Figma-to-Roblox layout; the art can be reused as-is if the owner accepts the unknown source.",
+    "style": {
+      "colours": "Bright simulator palette from images; rarity colours per row",
+      "fonts": "FredokaOne, custom font 11702779517, GothamSSm",
+      "corners": "0.076-0.115 scale",
+      "strokes": "Scaled 0.05-0.148",
+      "nineSlice": "none",
+      "sizes": "All Scale; DailyRewards 0.591x0.66, Discover 0.597x0.773",
+      "devices": "Any (aspect locked roots)"
+    },
+    "lessons": [
+      "Lock only the screen root with an aspect constraint and keep children in Scale.",
+      "Rarity lists work as stacked rows of about 0.12 height each.",
+      "Scaled strokes 0.05-0.15 keep outlines the same weight on every screen."
+    ]
+  },
+  "ultra-ui-pack": {
+    "title": "Ultra UI Pack (simulator HUD + 15 menus)",
+    "author": null,
+    "category": "pack",
+    "what": "A full simulator interface: a HUD (top buttons, money, progress bar, multipliers, gamepass buttons) and 15 menus (Shop, Rebirth, Index, Upgrade, DailyRewards, Settings, StockShop, Trade, Teleport, Codes, Playtime, SellItems and more) with a polished MenuController and TopbarPlus settings icon.",
+    "how": [
+      "Menu open: blur to 24 over 0.18s, FOV +8 (max 110) over 0.2s Sine.",
+      "HUD groups slide off screen in 0.21s Cubic and come back in 0.27s Back.",
+      "Menu pops from scale 0.74 and +32px, 0.17s Cubic to 1.025, then 0.13s Sine to 1; close 0.12s Quad In.",
+      "Buttons: hover 1.10 over 0.105s Back, press 0.91 over 0.045s, rebound 1.14.",
+      "Sound pools with 4 voices; gamepad B closes; WindowFocusReleased resets buttons.",
+      "ClickDetector parts in Workspace (CodesPart etc.) open menus."
+    ],
+    "parts": ["StarterGui/HUD with MenuController + BGMusicClient", "StarterGui/ShopGUI MenuFrames", "ReplicatedStorage/TopbarPlus", "StarterPlayerScripts/SettingsTopbar", "SoundService sounds", "Lighting/UIBlur", "Workspace click parts"],
+    "install": [
+      {"from": "StarterGui/HUD", "to": "StarterGui"},
+      {"from": "StarterGui/ShopGUI", "to": "StarterGui"},
+      {"from": "ReplicatedStorage/TopbarPlus", "to": "ReplicatedStorage"},
+      {"from": "StarterPlayer/StarterPlayerScripts/SettingsTopbar", "to": "StarterPlayer/StarterPlayerScripts"},
+      {"from": "SoundService/* (6 sounds)", "to": "SoundService"},
+      {"from": "Lighting/UIBlur", "to": "Lighting"}
+    ],
+    "needs": ["Workspace parts named like CodesPart, or remove PART_MENUS", "Game logic for every menu"],
+    "risks": [
+      "PART_MENUS WaitForChild calls have no timeout and hang if the parts are missing.",
+      "TopbarPlus does a harmless GetProductInfo version check.",
+      "Visual only; 3010 instances."
+    ],
+    "licence": "No licence text in the pack; bundled TopbarPlus/GoodSignal say \"Licenced under the MIT licence.\"",
+    "safety": "clean - client tweens and sounds only; no remotes, purchase prompts or HTTP",
+    "decision": "use-as-is - the best-animated HUD+menu shell in this wave; wire our own logic behind it.",
+    "style": {
+      "colours": "Header blue #0059A6, white panels, gradients (400 UIGradient)",
+      "fonts": "GothamSSm (293 uses), BuilderSans",
+      "corners": "Rounded scale corners",
+      "strokes": "738 UIStroke, scaled 0.03-0.1; double stroke 0.01 black + white at 0.85",
+      "nineSlice": "none",
+      "sizes": "Menus 0.5x0.8 Scale with UIScale; 229 aspect constraints, 210 UIPadding, 17 UIShadow",
+      "devices": "PC, mobile, console"
+    },
+    "lessons": [
+      "Blur 24 plus FOV +8 when a menu opens makes the world feel pushed back.",
+      "Pop to 1.025 then settle to 1 (0.17s + 0.13s) feels springy without a spring library.",
+      "Pool 4 voices per UI sound so fast clicks never cut off.",
+      "Slide HUD groups off in 0.21s and back in 0.27s Back to clear space for menus."
+    ]
+  },
+  "stud-packs": {
+    "title": "Stud GUI Packs",
+    "author": null,
+    "category": "hud",
+    "what": "A bright simulator HUD with menu buttons (Shop, Codes, Invite, Rebirth), cash and friend boost display, Home/Buy/Sell top buttons, a pack card with sunburst, and image panels for Shop, Rebirth and Codes. Uses the spr spring library for open/close and button feel.",
+    "how": [
+      "FrOn opens a frame with spr (damping 0.8, frequency 5) from +0.5 scale, +450px, -4 degrees; HUD groups slide off (0.7 / 2.5).",
+      "BlackFrame fades to 0.5 over 0.25s Quad behind the menu.",
+      "UiEf: hover 1.04 and 1.5 degrees, press 0.93 and -2 degrees, release 1.07 then back after 0.12s; icon moves more.",
+      "Sunburst rays pulse 1+sin(t*3)*0.1 and turn 20 degrees per second.",
+      "Invite calls SocialService:PromptGameInvite."
+    ],
+    "parts": ["ReplicatedStorage/Modules (FrOn, UiEf, Spr, SprHelper)", "StarterGui/Main ScreenGui with Ui script"],
+    "install": [
+      {"from": "StudGuiPacks/ReplicatedStorage/Modules", "to": "ReplicatedStorage"},
+      {"from": "StudGuiPacks/StarterGui/Main", "to": "StarterGui"}
+    ],
+    "needs": ["New Luau (const and require by string path)", "Custom font 12187607287", "Own shop/codes/rebirth logic"],
+    "risks": [
+      "Each sunburst gets its own RenderStepped that is never disconnected.",
+      "PacksFrame.ChildAdded re-inits every button, stacking duplicate connections.",
+      "Visibility reset relies on task.delay(0.35).",
+      "Placeholder text: '$ 676,767', 'FIRENDS BOOST' typo."
+    ],
+    "licence": "No licence text in the pack; bundled spr says \"Released under the MIT license.\"",
+    "safety": "clean - only UI animation and a game invite prompt",
+    "decision": "use-as-is - nice art and spring feel; fix the connection leaks before shipping.",
+    "style": {
+      "colours": "Rainbow and per-button UIGradients, green cash gradient",
+      "fonts": "Custom font 12187607287 weight 900, text stroke 0.1",
+      "corners": "Image-based buttons",
+      "strokes": "White 0.03 scaled stroke on buttons",
+      "nineSlice": "none",
+      "sizes": "Scale image panels with CloseButton",
+      "devices": "PC and mobile"
+    },
+    "lessons": [
+      "Spring damping 0.8 at frequency 5 gives a lively but controlled menu entrance.",
+      "Move the icon more than its button (1.08 vs 1.04) for depth on hover.",
+      "Sunburst: rotate 20 deg/s and pulse scale by 10 percent.",
+      "Disconnect RenderStepped when an effect is hidden."
+    ]
+  },
+  "your-trade-ui": {
+    "title": "Your Trade UI",
+    "author": null,
+    "category": "trade",
+    "what": "An image-based trade window (two sides with item slots, Add Item slot, Ready button and green Ready overlay) plus an open button. The only script animates opening and closing; there is no trading logic.",
+    "how": [
+      "Trade window 0.662x0.634 with Trade1/Trade2 sides and ScrollingFrames Slots1/Slots2.",
+      "Hover: 1.045 scale and -3px over 0.18s Quad; press 0.86 and -2 degrees over 0.07s; release 1.06 Back 0.22s then 1 over 0.16s.",
+      "Open: from 0.62 scale, +42px, -7 degrees, overshoot to 1.08 in 0.18s, then 0.34s Back Out to rest.",
+      "Close: 0.22s Quad In to 0.68, +36px, +5 degrees.",
+      "Named tweens are cancelled before new ones start."
+    ],
+    "parts": ["ScreenGui YourTradeUI! (HolderFrame/Trade, HolderFrame/Button)", "LocalScript (257 lines)"],
+    "install": [
+      {"from": "ScreenGui YourTradeUI!", "to": "StarterGui"}
+    ],
+    "needs": ["A full server-side trade system (requests, item lock, both-confirm, atomic swap)"],
+    "risks": [
+      "Open button hitbox Button1 is Offset 107x103 px while its frame is Scale.",
+      "Header has placeholder '@ItsArab'.",
+      "Trading needs strong server validation that this pack does not provide."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - open/close animation only",
+    "decision": "study-only - the window art and open animation are good references; real trading must be written server-first.",
+    "style": {
+      "colours": "Image art; item name green #02D360, Ready text #0BE400",
+      "fonts": "FredokaOne-style cartoon text from images",
+      "corners": "In the images",
+      "strokes": "Text strokes",
+      "nineSlice": "none",
+      "sizes": "Window 0.662x0.634 Scale; open button 0.036x0.068",
+      "devices": "PC and mobile"
+    },
+    "lessons": [
+      "Overshoot to 1.08 in 0.18s then settle 0.34s Back Out makes a juicy window open.",
+      "Add a few degrees of rotation (-7 in, +5 out) so pops feel hand-made.",
+      "Cancel the previous named tween before starting a new one."
+    ]
+  },
+  "your-upgrades-ui": {
+    "title": "Your Upgrades UI",
+    "author": null,
+    "category": "upgrades",
+    "what": "A static upgrades window with Power, Defense and Magic rows, each with a card, labels, and buy buttons for Robux and in-game money. No scripts.",
+    "how": [
+      "ContainerFrame 0.594x0.919 with an image background.",
+      "Header 'Upgrades' with a stacked drop-shadow text copy and a CloseBtn.",
+      "Each row has BG, Card, Label01/02, ButtonRobux, ButtonMoney and section frames."
+    ],
+    "parts": ["ScreenGui YourUpgradesUI!"],
+    "install": [
+      {"from": "ScreenGui YourUpgradesUI!", "to": "StarterGui"}
+    ],
+    "needs": ["Upgrade data, server purchase checks, developer products for the Robux buttons"],
+    "risks": [
+      "No logic; Robux buttons need real developer product ids and server handling.",
+      "Window is 0.919 of screen height, tall on wide phones."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - no scripts",
+    "decision": "study-only - a clean row layout for upgrade menus; build logic ourselves.",
+    "style": {
+      "colours": "Image-based panel, bright button art",
+      "fonts": "FredokaOne",
+      "corners": "In images",
+      "strokes": "Scaled 0.05-0.111",
+      "nineSlice": "none; images use ScaleType Fit",
+      "sizes": "All Scale; container 0.594x0.919",
+      "devices": "Any"
+    },
+    "lessons": [
+      "Two buy buttons per row (Robux and soft currency) is the standard upgrade layout.",
+      "Fake a drop shadow by stacking a dark text copy 2-3 px under the title.",
+      "ScaleType Fit keeps button art from stretching."
+    ]
+  },
+  "your-rewards-ui": {
+    "title": "Your Rewards UI",
+    "author": null,
+    "category": "rewards",
+    "what": "A static free-rewards window ('Free Rewards!', '0/12 Gifts Claimed', 3 rows of reward slots, X close) and a left-side gift button with a 'Ready!' badge. No scripts.",
+    "how": [
+      "MainHolder 0.361x0.663 with header, subtitle, progress text and Rows 1-3.",
+      "RewardsButton 0.067x0.117 at the left middle with a gift icon."
+    ],
+    "parts": ["ScreenGui YourRewardsUI! (Rewards, RewardsButton)"],
+    "install": [
+      {"from": "ScreenGui YourRewardsUI!", "to": "StarterGui"}
+    ],
+    "needs": ["Playtime tracking and claim logic on the server"],
+    "risks": [
+      "No logic.",
+      "Text mentions a specific prize ('Huge Dog Plush') to replace."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - no scripts",
+    "decision": "study-only - reference for a playtime-gift window and side button.",
+    "style": {
+      "colours": "Progress text green #2FFF74, UIGradients on panels",
+      "fonts": "FredokaOne",
+      "corners": "Rounded",
+      "strokes": "Scaled text strokes",
+      "nineSlice": "none",
+      "sizes": "All Scale; window 0.361x0.663, button 0.067x0.117",
+      "devices": "Any"
+    },
+    "lessons": [
+      "Show progress as '0/12 Gifts Claimed' in bright green under the header.",
+      "A side button about 0.067 wide with a 'Ready!' badge pulls players back to the window.",
+      "Lay rewards out in 3 rows of 4 for 12 gifts."
+    ]
+  },
+  "check-ui-pack": {
+    "title": "Check UI Pack (code-built simulator UI)",
+    "author": null,
+    "category": "shop",
+    "what": "A simulator UI built entirely in code: Shop, Rebirth, Codes, Daily, Settings and Invite windows with a checker-pattern look, plus a server that owns cash, upgrades, rebirths, codes and daily streaks with DataStore saving.",
+    "how": [
+      "Builder + Theme create every window at runtime; Main LocalScript wires them.",
+      "One RemoteFunction CheckUIRemote (created by the server) handles Tap, Buy, Rebirth, Code, Daily.",
+      "Upgrade cost Base*Growth^level; rebirth cost 5000*2.2^n; multiplier 1+0.5n; tap cooldown 0.05s.",
+      "Daily streak of 7 rewards (100 to 10000), 86400s cooldown, reset on a missed day.",
+      "Passive income every 1s, autosave every 120s, save on BindToClose; a saveable flag blocks saving after a failed load.",
+      "Window UIScale fit: clamp(min(vp.X/1050, vp.Y/620), 0.52, 1.18)."
+    ],
+    "parts": ["StarterGui/CheckUIPack/Main", "ReplicatedStorage/CheckUIConfig", "ReplicatedStorage/CheckUIPack (Theme, Builder, Windows)", "ReplicatedStorage/CheckUI/UIKit (unused)", "ServerScriptService/CheckUIServer"],
+    "install": [
+      {"from": "StarterGui/CheckUIPack", "to": "StarterGui"},
+      {"from": "ReplicatedStorage/CheckUIConfig", "to": "ReplicatedStorage"},
+      {"from": "ReplicatedStorage/CheckUIPack", "to": "ReplicatedStorage"},
+      {"from": "ServerScriptService/CheckUIServer", "to": "ServerScriptService"}
+    ],
+    "needs": ["Studio API access for DataStores"],
+    "risks": [
+      "All codes (CHECKUI=500, WELCOME=1000, RELEASE=2500) sit in ReplicatedStorage config, readable by every client.",
+      "SetAsync with no session locking; UpdateAsync would be safer.",
+      "UIKit module (589 lines) is dead code."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - server is authoritative; only issue is codes visible to clients",
+    "decision": "use-as-is - good server-authoritative base; move the code list to ServerStorage first.",
+    "style": {
+      "colours": "Slate #3B5866, outline #181E22, panel #14222A; headers Shop #FF1496-#E10019, Codes #00CDFF-#0082F5, Rebirth #A000FF-#6000C8, Daily #98FF00-#50D000, Invite #00E6BE-#00968C; buttons Lime #B4FF19-#69E100, Gold #FFD000-#FF8C00",
+      "fonts": "GothamBlack",
+      "corners": "4px",
+      "strokes": "3.5px outlines; 5px offset shadow frame under elements",
+      "nineSlice": "Checker texture 385956923 tiled at 19px",
+      "sizes": "Offset windows scaled by a UIScale fit (design 1050x620)",
+      "devices": "PC and mobile (scale clamp 0.52-1.18)"
+    },
+    "lessons": [
+      "Design at 1050x620 and fit with UIScale clamped 0.52-1.18.",
+      "Pop windows from 0.35 over 0.45s Back Out, icons staggered 0.05s apart.",
+      "Never save after a failed load; a saveable flag is enough.",
+      "Keep code lists on the server, never in ReplicatedStorage."
+    ]
+  },
+  "rebirth-gui": {
+    "title": "Rebirth GUI (Framewisp pixel style)",
+    "author": null,
+    "category": "rebirth",
+    "what": "A pixel-art rebirth panel exported with the Framewisp Figma plugin: header with close, speed and strength stat boxes (1x to 2x), a level bar 'Level 1 0/70', a warning line, and Rebirth / Skip buttons. A generated Framewisp runtime adds button and card effects.",
+    "how": [
+      "Design size 1508x1306; root 0.427x0.752 with an aspect constraint.",
+      "Framewisp runtime (3857 lines): ButtonFX magnet pull 0.35 within 60px, turn -5 degrees over 0.14s, lean -8 degrees.",
+      "Card3D tilt max 8 degrees, smooth 10, sway 2 on touch.",
+      "Gleam sweeps, swing, drift and jelly (amp 0.5, speed 0.7) effects.",
+      "TextScaler keeps text and stroke sizes right at any resolution."
+    ],
+    "parts": ["ScreenGui Framewisp_BRDWDP", "Frame Group 24", "LocalScript Framewisp"],
+    "install": [
+      {"from": "Folder/Framewisp_BRDWDP", "to": "StarterGui"}
+    ],
+    "needs": ["Rebirth logic on the server", "Framewisp plugin to edit the design comfortably"],
+    "risks": [
+      "No logic; buttons do nothing.",
+      "Typos in the art: 'Strenght', 'Doesnt'.",
+      "Runtime is large generated code, hard to edit by hand."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - generated UI effects only; HttpService used just for JSON",
+    "decision": "study-only - a good example of what Framewisp exports; reuse the art only after fixing the typos.",
+    "style": {
+      "colours": "Close red #7D2F2F, stat green-yellow #A6B224, yellow bolt icons, red warning text",
+      "fonts": "PressStart2P",
+      "corners": "Pixel-art images",
+      "strokes": "Scaled 0.024-0.092",
+      "nineSlice": "none",
+      "sizes": "Root 0.427x0.752 Scale, design 1508x1306",
+      "devices": "PC and mobile (touch sway)"
+    },
+    "lessons": [
+      "Magnet pull 0.35 within 60px makes buttons feel alive under the mouse.",
+      "Card tilt up to 8 degrees reads as 3D without looking broken.",
+      "Show before and after stats (1x to 2x) with an arrow so the rebirth gain is clear."
+    ]
+  },
+  "health-bar": {
+    "title": "Health Bar V1",
+    "author": null,
+    "category": "health",
+    "what": "A compact player health card at the bottom left: avatar headshot with a coloured ring, name, HP tag, '100 / 100' text and a glossy bar that tweens and changes colour with health.",
+    "how": [
+      "Fill width and colour tween over 0.35s Quart Out on every change.",
+      "Colour: green #50D282 above 65 percent, blends to yellow-orange down to 35 percent, red below.",
+      "Right-side corner of the fill is squared off unless health is above 97 percent.",
+      "Ring and HP tag colours follow the fill.",
+      "Server also fires UpdateHealth on HealthChanged (redundant, the client listens itself)."
+    ],
+    "parts": ["HealthBarGui ScreenGui", "HealthBarRemotes folder", "HealthBarServer Script", "Client LocalScript"],
+    "install": [
+      {"from": "HealthbaruiV1/HealthBarGui", "to": "StarterGui"},
+      {"from": "HealthbaruiV1/HealthBarRemotes", "to": "ReplicatedStorage"},
+      {"from": "HealthbaruiV1/HealthBarServer", "to": "ServerScriptService"}
+    ],
+    "needs": ["Nothing else; works with the default Humanoid"],
+    "risks": [
+      "Offset 298x80 at the bottom left overlaps the mobile thumbstick.",
+      "No UIScale, so it looks tiny on 4K and big on small phones.",
+      "Server remote is unneeded network traffic."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - server only sends health to the client; nothing is read from the client",
+    "decision": "use-as-is - drop the server remote, move it off the thumbstick and add a UIScale.",
+    "style": {
+      "colours": "Base #0A0A10 with gradient #1A1A24-#0E0E14, accent line #50D282-#1E8CD2, white stroke at 0.86",
+      "fonts": "GothamSSm 700 (name 13px, HP 9px, numbers 10px)",
+      "corners": "Rounded; fill right corner squared under 97 percent",
+      "strokes": "White 0.86 transparent outline, avatar ring 2px",
+      "nineSlice": "Shadow image 6015897843 sliced 49-450 at 0.65",
+      "sizes": "Offset 298x80, bar 10px tall, avatar 54px",
+      "devices": "PC good; mobile needs moving"
+    },
+    "lessons": [
+      "Tween fill over 0.35s Quart Out so damage reads clearly.",
+      "Green above 65 percent, yellow to 35, red below is an instant read.",
+      "Square the fill's right corner until it is nearly full so the end does not look clipped.",
+      "A gloss frame at 0.82 transparency on the top half adds shine cheaply."
+    ]
+  },
+  "spooky-ui": {
+    "title": "Spooky UI (Halloween)",
+    "author": null,
+    "category": "theme",
+    "what": "A Halloween-themed HUD: left icon grid (Shop, Stats, Settings), right currency labels, and dark purple-green Shop, Settings and Stats popups with a skull music toggle. Small strict-Luau UI modules drive popups and buttons.",
+    "how": [
+      "PopupManager opens a popup from 0.8 to 1 over 0.18s Back and closes over 0.12s Sine to 0.8.",
+      "Buttons: hover 1.1 over 0.15s Sine, press 0.9 over 0.08s, release back to 1.1.",
+      "Toggle slides the skull between 0.117 (off #460000) and 0.73 (on #104600) over 0.2s Quad.",
+      "Hover and Click sounds live in SoundService."
+    ],
+    "parts": ["StarterGui/MainUI", "StarterPlayerScripts/Modules/UI (UIEffects, UIUtility, PopupManager, Toggle)", "SoundService Hover/Click"],
+    "install": [
+      {"from": "StarterGui/MainUI", "to": "StarterGui"},
+      {"from": "StarterPlayer/StarterPlayerScripts/Modules", "to": "StarterPlayer/StarterPlayerScripts"},
+      {"from": "SoundService/Hover, SoundService/Click", "to": "SoundService"}
+    ],
+    "needs": ["Real currency and shop logic", "PopupOpen/PopupClose sounds (missing)"],
+    "risks": [
+      "Close tween Completed hides the popup even if a quick reopen cancelled it.",
+      "Only the first settings template is wired; currencies are hard-set to 0.",
+      "Hover scale sticks on touch devices.",
+      "Left icons are Offset 61x68."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - client UI only",
+    "decision": "study-only - nice seasonal palette; the code has small bugs we would rewrite.",
+    "style": {
+      "colours": "Dark purple-green gradient #1B0028 / #041802 / #2E0741; toggle off #460000, on #104600",
+      "fonts": "PressStart2P for currency",
+      "corners": "Rounded frames with deco images",
+      "strokes": "Light",
+      "nineSlice": "none",
+      "sizes": "Side panels Scale (0.177x0.398, 0.196x0.242); icons Offset 61x68",
+      "devices": "PC; touch hover bug"
+    },
+    "lessons": [
+      "Deep purple plus dark green reads as Halloween without orange.",
+      "Check tween PlaybackState before hiding in Completed, or quick reopens vanish.",
+      "Toggle knob from 0.117 to 0.73 over 0.2s Quad feels right."
+    ]
+  },
+  "notifications-v3": {
+    "title": "RBLX Essentials Notifications System v3.3.3",
+    "author": null,
+    "category": "notifications",
+    "what": "A large notification framework (42 scripts, about 8000 lines) on the RBLX Essentials kernel: toasts, chat messages and banners with Toy and Sleek templates, stacking, timers and triggers for announcements, friends joining, gifts and purchases.",
+    "how": [
+      "Server API Notify.Toast / ToastAll / Chat / ChatTo / Banner / BannerAll with Title, Subtitle, Image, ImageUserId, Color.",
+      "Server only fires a Show RemoteEvent; there is no OnServerEvent.",
+      "Toaster: in 0.4s Quint Out, out 0.35s Quint In, reflow 0.15s Quad, gap 16/1080 of screen, pop UIScale 0.25s Back.",
+      "At MaxOnScreen the oldest card of the same template is removed; no queue.",
+      "Timer bar fills linearly over Duration (3-8s).",
+      "Triggers: Announcements (min 30s), FriendJoined, Gifts, JoinLeave (off), Purchases."
+    ],
+    "parts": ["RBLXE_Pack/ReplicatedStorage (Kernel, Packs)", "RBLXE_Pack/ServerScriptService", "KernelClient", "StarterGui/NotificationsSystem templates"],
+    "install": [
+      {"from": "RBLXE_Pack/ReplicatedStorage", "to": "ReplicatedStorage/RBLXEssentials"},
+      {"from": "RBLXE_Pack/ServerScriptService", "to": "ServerScriptService/RBLXEssentials"},
+      {"from": "KernelClient", "to": "StarterPlayer/StarterPlayerScripts"},
+      {"from": "StarterGui/NotificationsSystem", "to": "StarterGui/RBLXEssentials"}
+    ],
+    "needs": ["Exact RBLX Essentials folder layout (normally done by its plugin)", "Optional Sound System pack for sounds", "Datastore & Purchase System pack for Gifts/Purchases triggers"],
+    "risks": [
+      "Heavy kernel for a notification feature; breaks if folders are not exactly right.",
+      "Offline 'review' flag came from long FNV hash tables in Migrations/Keep, not obfuscation.",
+      "Commercial ecosystem; no licence text included."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - corrected from review: long lines are hash data; server-to-client only, HttpService only for JSON",
+    "decision": "rewrite - keep the templates and tween numbers in a small module of our own and drop the kernel.",
+    "style": {
+      "colours": "Toy gradients purple #BEA0FF-#7850F0, teal #6EECDC-#14A0AC, green #96F06E-#28AF46, blue #6ECDFF-#2878FF, banner gold #FFD640-#FF8C1A, alert red #FF6060-#D61E34; outline #040435",
+      "fonts": "FredokaOne with text stroke 0.09",
+      "corners": "Rounded cards",
+      "strokes": "Scaled 0.06-0.093; UIShadow drop shadow",
+      "nineSlice": "none; shine frame at 0.78 over top 37 percent",
+      "sizes": "Toast 0.2x0.063 Scale at (0.975, 0.1) top-right with aspect constraint; IgnoreGuiInset true",
+      "devices": "Any"
+    },
+    "lessons": [
+      "Toast in 0.4s Quint Out, out 0.35s Quint In, reflow 0.15s Quad.",
+      "Space stacked toasts by 16/1080 of the screen height so the gap scales.",
+      "A white shine at 0.78 transparency over the top 37 percent makes cards look glossy.",
+      "Limit on-screen toasts per template and drop the oldest."
+    ]
+  },
+  "notifications-v2": {
+    "title": "Notification System V2",
+    "author": null,
+    "category": "notifications",
+    "what": "A small notification system: centred top messages with a faded black bar, typewriter text and a sound. Server can notify one player or all; the client can also request a message to itself.",
+    "how": [
+      "Module NotificationSystem: Notify (client FireServer), NotifyPlayer and NotifyAll (server).",
+      "Server echoes client messages back to the same player only and greets each joining player for 4s.",
+      "Card pops UIScale 0.1 to 1 over 0.2s Back; background fades to 0.7 over 0.5s.",
+      "Typewriter via MaxVisibleGraphemes at 0.012s per character; sound 18595195017 at 0.5.",
+      "Fades out over 0.6s after its lifetime; also exposes _G.CreateNotification."
+    ],
+    "parts": ["ReplicatedStorage/ModuleScripts/NotificationSystem", "ReplicatedStorage/Remotes/Notification", "ServerScriptService/Scripts/NotificationServer", "StarterGui/NotificationUI", "StarterGui/ScreenGui (demo button)"],
+    "install": [
+      {"from": "Notification System V2/ReplicatedStorage/ModuleScripts", "to": "ReplicatedStorage"},
+      {"from": "Notification System V2/ReplicatedStorage/Remotes", "to": "ReplicatedStorage"},
+      {"from": "Notification System V2/ServerScriptService/Scripts", "to": "ServerScriptService"},
+      {"from": "Notification System V2/StarterGui/NotificationUI", "to": "StarterGui"}
+    ],
+    "needs": ["Custom font 12187362892"],
+    "risks": [
+      "Echo remote accepts any message, colour and lifetime (self only, low risk); a non-string message errors on the client.",
+      "Demo button uses while true ... wait() rotation; skip it and the ThumbnailCamera.",
+      "Uses the _G global."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - client can only message itself; no HTTP, purchases or privileges",
+    "decision": "use-as-is - small and pleasant; add type checks on the echo remote and drop _G.",
+    "style": {
+      "colours": "Black bar at 0.7 with horizontal fade (transparency 1/0/0/1 at 0, 0.275, 0.775, 1); greeting colour (1, 0.733, 0.27)",
+      "fonts": "Custom font 12187362892 weight 900, TextScaled, stroke 2 black",
+      "corners": "none (faded edges instead)",
+      "strokes": "Text stroke 2px",
+      "nineSlice": "none",
+      "sizes": "Holder 0.5x0.05 at y 0.157 with UIListLayout; UIScale per card",
+      "devices": "Any"
+    },
+    "lessons": [
+      "A fade gradient 1/0/0/1 makes a borderless banner that fits any background.",
+      "Typewriter at 0.012s per character reads fast but still animated.",
+      "Pop from UIScale 0.1 over 0.2s Back for a lively entrance."
+    ]
+  },
+  "codes-system": {
+    "title": "Codes System",
+    "author": "MaxRblx",
+    "category": "codes",
+    "what": "A redeem-code window with a server that validates codes, limits global uses and remembers who redeemed what. Includes a shake effect for wrong codes and a CODES toggle button.",
+    "how": [
+      "Server Codes module: codes are lower-cased, each has isValid(player), numberOfUses (-1 infinite) and reward(player).",
+      "Global use count is kept with UpdateAsync in CodesAmountStore; per-player list saved with SetAsync in PlayersRedeemedStore.",
+      "RemoteFunction RedeemCode with a 1s per-player debounce.",
+      "UI opens/closes with TweenPosition y 0.6 to 0.5 over 0.2s Quint; valid sound 2789426791, invalid 2390695935.",
+      "GuiShakerModule shakes position and rotation on invalid codes."
+    ],
+    "parts": ["CodesServer Script + Codes module", "CodesUI ScreenGui", "RedeemCode RemoteFunction", "READ.ME (disabled)"],
+    "install": [
+      {"from": "CodesServer", "to": "ServerScriptService"},
+      {"from": "RedeemCode", "to": "ReplicatedStorage"},
+      {"from": "CodesUI", "to": "StarterGui"}
+    ],
+    "needs": ["Studio API access for DataStores", "Own codes and reward functions"],
+    "risks": [
+      "Invoking before data loads hits table.find(nil), errors and leaves that player's debounce stuck forever.",
+      "Global-use check races between servers; code argument is not type-checked.",
+      "GuiShaker leaks: spawn/while wait() loops never end and RenderStepped is never disconnected.",
+      "'Find Codes @Twitter' text to replace."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - server-side validation, no HTTP or privileges; only reliability bugs",
+    "decision": "use-as-is - fix the load race, type-check the argument and replace the shaker before shipping.",
+    "style": {
+      "colours": "Title gradient #38C4FF-#5EEFFF, outline #2A2B31, Redeem lime #64F003-#9AFB18, Close pink gradient",
+      "fonts": "FredokaOne with text stroke 2.9",
+      "corners": "CanvasGroup 0.06 scale; TextBox 0.5 (pill)",
+      "strokes": "Window 7.5px #2A2B31, TextBox 3.5px",
+      "nineSlice": "none; button images 18604783365 and 18605285170",
+      "sizes": "Container 0.5x0.45 Scale; CODES button 0.15x0.1 bottom-left",
+      "devices": "PC and mobile"
+    },
+    "lessons": [
+      "Validate codes only on the server and lower-case them first.",
+      "Track global uses with UpdateAsync, not SetAsync.",
+      "Wrap a window in a CanvasGroup so it fades and clips as one piece.",
+      "Slide 0.1 of screen height over 0.2s Quint for a quick open."
+    ]
+  }
+}

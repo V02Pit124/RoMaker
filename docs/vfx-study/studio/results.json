@@ -1,0 +1,1868 @@
+{
+ "vfx/Skill Kits/Skill Kit Day 3 (Dragonwound).rbxm": {
+  "file": "vfx/Skill Kits/Skill Kit Day 3 (Dragonwound).rbxm",
+  "at": "2026-12-05T00:00:26.754Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -4.620606422424316,
+    9.596551895141602,
+    -12.965055465698242,
+    59.74186706542969
+   ],
+   "size": [
+    41.75756072998047,
+    18.02241325378418,
+    128.49920654296875
+   ],
+   "center": [
+    0,
+    9.011207580566406,
+    -8.999996185302734
+   ],
+   "sounds": 2,
+   "trail": 3,
+   "beam": 2,
+   "scripts": 1,
+   "n": 393,
+   "cc": 0,
+   "pe": 30,
+   "parts": 4
+  },
+  "emitted": "512",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2
+ },
+ "vfx/Skill Kits/Skill Kit Day 1 (base place).rbxl": {
+  "file": "vfx/Skill Kits/Skill Kit Day 1 (base place).rbxl",
+  "at": "2026-12-05T00:01:32.800Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    26.816177368164062,
+    36.76277160644531,
+    -89.62652587890625,
+    96.5555648803711
+   ],
+   "size": [
+    2048,
+    224.16629028320312,
+    2048
+   ],
+   "center": [
+    0,
+    128.1822052001953,
+    0
+   ],
+   "sounds": 4,
+   "trail": 3,
+   "beam": 0,
+   "scripts": 3,
+   "n": 797,
+   "cc": 1,
+   "pe": 55,
+   "parts": 55
+  },
+  "emitted": "553",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.5
+ },
+ "vfx/Skill Kits/Skill Kit Day 2 (Flame Grant, Golden Vow).rbxm": {
+  "file": "vfx/Skill Kits/Skill Kit Day 2 (Flame Grant, Golden Vow).rbxm",
+  "at": "2026-12-05T00:00:42.618Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    1.6858137845993042,
+    4.145998954772949,
+    -9.805170059204102,
+    8.395722389221191
+   ],
+   "size": [
+    10.615684509277344,
+    8.422431945800781,
+    10.47815990447998
+   ],
+   "center": [
+    0,
+    4.211215972900391,
+    -8.999996185302734
+   ],
+   "sounds": 4,
+   "trail": 2,
+   "beam": 0,
+   "scripts": 1,
+   "n": 329,
+   "cc": 0,
+   "pe": 56,
+   "parts": 5
+  },
+  "emitted": "693",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.1
+ },
+ "vfx/Skill Kits/Skill Kit Day 4 (Light Thrust).rbxm": {
+  "file": "vfx/Skill Kits/Skill Kit Day 4 (Light Thrust).rbxm",
+  "at": "2026-12-05T00:00:20.620Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -20.636859893798828,
+    8.686198234558105,
+    -10.313238143920898,
+    55.78553009033203
+   ],
+   "size": [
+    68.59176635742188,
+    20.334938049316406,
+    15.10017204284668
+   ],
+   "center": [
+    0,
+    10.167469024658203,
+    -8.999999046325684
+   ],
+   "sounds": 4,
+   "trail": 11,
+   "beam": 8,
+   "scripts": 1,
+   "n": 1958,
+   "cc": 0,
+   "pe": 55,
+   "parts": 4
+  },
+  "emitted": "347",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2
+ },
+ "vfx/Open Source Effects/Acid Crescent.rbxm": {
+  "file": "vfx/Open Source Effects/Acid Crescent.rbxm",
+  "at": "2026-12-04T21:48:57.936Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -4.657020568847656,
+    0.02500021457672119,
+    -9,
+    0
+   ],
+   "size": [
+    15,
+    0.05000000074505806,
+    15
+   ],
+   "center": [
+    0,
+    0.02499997615814209,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 3,
+   "scripts": 0,
+   "n": 71,
+   "cc": 0,
+   "pe": 0,
+   "parts": 1
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 3.1
+ },
+ "vfx/Open Source Effects/Artemis Arrow Rain.rbxl": {
+  "file": "vfx/Open Source Effects/Artemis Arrow Rain.rbxl",
+  "at": "2026-12-04T21:49:13.352Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -26.75564193725586,
+    4.029856204986572,
+    -24.934415817260742,
+    48.309757232666016
+   ],
+   "size": [
+    2048,
+    66.52017211914062,
+    2048
+   ],
+   "center": [
+    0,
+    13.977529525756836,
+    0
+   ],
+   "sounds": 0,
+   "trail": 15,
+   "beam": 0,
+   "scripts": 0,
+   "n": 1497,
+   "cc": 0,
+   "pe": 287,
+   "parts": 102
+  },
+  "emitted": "698",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.8
+ },
+ "vfx/Open Source Effects/Blue Slash.rbxl": {
+  "file": "vfx/Open Source Effects/Blue Slash.rbxl",
+  "at": "2026-12-04T21:49:29.016Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -30.164121627807617,
+    7.195692539215088,
+    67.5328369140625,
+    56.01640319824219
+   ],
+   "size": [
+    2048,
+    132,
+    2048
+   ],
+   "center": [
+    0,
+    24,
+    0
+   ],
+   "sounds": 3,
+   "trail": 6,
+   "beam": 55,
+   "scripts": 2,
+   "n": 1024,
+   "cc": 1,
+   "pe": 225,
+   "parts": 42
+  },
+  "emitted": "1188",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.8
+ },
+ "vfx/Open Source Effects/Clorinde Skill.rbxm": {
+  "file": "vfx/Open Source Effects/Clorinde Skill.rbxm",
+  "at": "2026-12-04T21:49:44.367Z",
+  "stats": {
+   "highlight": 9,
+   "skipped": 0,
+   "fx": [
+    -107.48951721191406,
+    4.581902980804443,
+    313.1180419921875,
+    150
+   ],
+   "size": [
+    120.29559326171875,
+    316.557861328125,
+    32.076141357421875
+   ],
+   "center": [
+    -143.51510620117188,
+    2.250181198120117,
+    414.829345703125
+   ],
+   "sounds": 0,
+   "trail": 9,
+   "beam": 0,
+   "scripts": 1,
+   "n": 4554,
+   "cc": 0,
+   "pe": 194,
+   "parts": 85
+  },
+  "emitted": "744",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.5
+ },
+ "vfx/Open Source Effects/Color Orb.rbxm": {
+  "file": "vfx/Open Source Effects/Color Orb.rbxm",
+  "at": "2026-12-04T21:49:59.367Z",
+  "stats": {
+   "highlight": 3,
+   "skipped": 0,
+   "fx": [
+    -0.016503287479281425,
+    9.98554801940918,
+    -8.598966598510742,
+    6.208496570587158
+   ],
+   "size": [
+    34.99999237060547,
+    23,
+    34.99999237060547
+   ],
+   "center": [
+    0,
+    11.5,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 12,
+   "scripts": 0,
+   "n": 79,
+   "cc": 0,
+   "pe": 44,
+   "parts": 7
+  },
+  "emitted": "112",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.5
+ },
+ "vfx/Open Source Effects/Debris Decals.rbxm": {
+  "file": "vfx/Open Source Effects/Debris Decals.rbxm",
+  "at": "2026-12-04T21:50:14.451Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    36,
+    1,
+    21
+   ],
+   "center": [
+    0,
+    0.5,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 111,
+   "cc": 0,
+   "pe": 0,
+   "parts": 55
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.3
+ },
+ "vfx/Open Source Effects/Domain Expansion Pop.rbxm": {
+  "file": "vfx/Open Source Effects/Domain Expansion Pop.rbxm",
+  "at": "2026-12-04T23:19:29.085Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    4.799999237060547,
+    2.300044536590576,
+    2.3999996185302734
+   ],
+   "center": [
+    0,
+    1.150022268295288,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 15,
+   "cc": 0,
+   "pe": 0,
+   "parts": 4
+  },
+  "ok": false,
+  "error": "[capture] Roblox Studio did not answer tools/call in time",
+  "clean": "kept for video",
+  "seconds": 60.5
+ },
+ "vfx/Open Source Effects/Double Fire Slash.rbxl": {
+  "file": "vfx/Open Source Effects/Double Fire Slash.rbxl",
+  "at": "2026-12-04T21:50:43.450Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -140.99264526367188,
+    2.2086029052734375,
+    -59.325469970703125,
+    18.568622589111328
+   ],
+   "size": [
+    2048,
+    31.931270599365234,
+    2048
+   ],
+   "center": [
+    0,
+    -0.034365177154541016,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 20,
+   "scripts": 0,
+   "n": 3930,
+   "cc": 0,
+   "pe": 409,
+   "parts": 46
+  },
+  "emitted": "462",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.8
+ },
+ "vfx/Open Source Effects/Fancy Slash.rbxl": {
+  "file": "vfx/Open Source Effects/Fancy Slash.rbxl",
+  "at": "2026-12-05T00:01:03.351Z",
+  "stats": {
+   "highlight": 2,
+   "skipped": 151130,
+   "fx": [
+    0.10690810531377792,
+    2.835294008255005,
+    -5.299612998962402,
+    9.652449607849121
+   ],
+   "size": [
+    2048,
+    22.5,
+    2048
+   ],
+   "center": [
+    0,
+    -4.75,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 5,
+   "scripts": 1,
+   "n": 4205,
+   "cc": 1,
+   "pe": 83,
+   "parts": 70
+  },
+  "emitted": "332",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 3.3
+ },
+ "vfx/Open Source Effects/Flame Spell.rbxm": {
+  "file": "vfx/Open Source Effects/Flame Spell.rbxm",
+  "at": "2026-12-04T23:58:18.641Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    1.544055461883545,
+    12.602185249328613,
+    -7.851158618927002,
+    25.013591766357422
+   ],
+   "size": [
+    61.90666961669922,
+    52.50000762939453,
+    72.38288879394531
+   ],
+   "center": [
+    8.167316991603002e-7,
+    26.250003814697266,
+    -9.000000953674316
+   ],
+   "sounds": 0,
+   "trail": 10,
+   "beam": 0,
+   "scripts": 0,
+   "n": 172,
+   "cc": 0,
+   "pe": 48,
+   "parts": 29
+  },
+  "emitted": "254",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.2
+ },
+ "vfx/Open Source Effects/Force and Reactor Presets.rbxm": {
+  "file": "vfx/Open Source Effects/Force and Reactor Presets.rbxm",
+  "at": "2026-12-04T21:51:30.294Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    0,
+    13.500014305114746,
+    -330,
+    0.0000019073486328125
+   ],
+   "size": [
+    2048,
+    188.00001525878906,
+    2048
+   ],
+   "center": [
+    0,
+    75.00000762939453,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 126,
+   "cc": 0,
+   "pe": 11,
+   "parts": 93
+  },
+  "emitted": "44",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.5
+ },
+ "vfx/Open Source Effects/Hanami Lotus Swarm.rbxl": {
+  "file": "vfx/Open Source Effects/Hanami Lotus Swarm.rbxl",
+  "at": "2026-12-04T21:51:45.031Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    38.736534118652344,
+    0.20926515758037567,
+    288.8589782714844,
+    10.651678085327148
+   ],
+   "size": [
+    2048,
+    21.000667572021484,
+    2048
+   ],
+   "center": [
+    0,
+    -5.499666213989258,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 3087,
+   "cc": 0,
+   "pe": 1260,
+   "parts": 51
+  },
+  "emitted": "1800",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.6
+ },
+ "vfx/Open Source Effects/Ink Swing.rbxl": {
+  "file": "vfx/Open Source Effects/Ink Swing.rbxl",
+  "at": "2026-12-04T21:51:59.977Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    73.26634216308594,
+    2.0776193141937256,
+    -391.2220764160156,
+    10.174164772033691
+   ],
+   "size": [
+    2048,
+    27.805084228515625,
+    2048
+   ],
+   "center": [
+    0,
+    -2.0974578857421875,
+    0
+   ],
+   "sounds": 0,
+   "trail": 5,
+   "beam": 0,
+   "scripts": 1,
+   "n": 1436,
+   "cc": 0,
+   "pe": 171,
+   "parts": 48
+  },
+  "emitted": "236",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.6
+ },
+ "vfx/Open Source Effects/Jaxelos Cosmo.rbxl": {
+  "file": "vfx/Open Source Effects/Jaxelos Cosmo.rbxl",
+  "at": "2026-12-05T00:01:11.468Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -0.0350000262260437,
+    -0.8811081647872925,
+    -15.525155067443848,
+    1.9788521528244019
+   ],
+   "size": [
+    2048,
+    22.637001037597656,
+    2048
+   ],
+   "center": [
+    0,
+    -4.68149995803833,
+    0
+   ],
+   "sounds": 0,
+   "trail": 1,
+   "beam": 0,
+   "scripts": 1,
+   "n": 146,
+   "cc": 0,
+   "pe": 90,
+   "parts": 4
+  },
+  "emitted": "217.05",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.4
+ },
+ "vfx/Open Source Effects/Jaxelos Explosion.rbxm": {
+  "file": "vfx/Open Source Effects/Jaxelos Explosion.rbxm",
+  "at": "2026-12-04T21:52:30.109Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    1324.3194580078125,
+    116.2467041015625,
+    220.58474731445312,
+    150
+   ],
+   "size": [
+    690.6359252929688,
+    507.47314453125,
+    219.99786376953125
+   ],
+   "center": [
+    1326.565185546875,
+    307.9054870605469,
+    325.7555236816406
+   ],
+   "sounds": 1,
+   "trail": 1,
+   "beam": 27,
+   "scripts": 0,
+   "n": 283,
+   "cc": 3,
+   "pe": 167,
+   "parts": 30
+  },
+  "emitted": "309",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.7
+ },
+ "vfx/Open Source Effects/Lava Mesh Wall.rbxm": {
+  "file": "vfx/Open Source Effects/Lava Mesh Wall.rbxm",
+  "at": "2026-12-04T21:52:45.145Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    0.39999985694885254,
+    0.09999996423721313,
+    0.19999992847442627
+   ],
+   "center": [
+    0,
+    0.05000019073486328,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 7,
+   "cc": 0,
+   "pe": 0,
+   "parts": 2
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.3
+ },
+ "vfx/Open Source Effects/Lotus Slash.rbxl": {
+  "file": "vfx/Open Source Effects/Lotus Slash.rbxl",
+  "at": "2026-12-05T00:01:18.551Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    37.329349517822266,
+    1.3722432851791382,
+    277.8049011230469,
+    14.205571174621582
+   ],
+   "size": [
+    2048,
+    28.443096160888672,
+    2048
+   ],
+   "center": [
+    0,
+    -1.7784523963928223,
+    0
+   ],
+   "sounds": 0,
+   "trail": 6,
+   "beam": 40,
+   "scripts": 4,
+   "n": 6493,
+   "cc": 0,
+   "pe": 521,
+   "parts": 77
+  },
+  "emitted": "664",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.7
+ },
+ "vfx/Open Source Effects/Mesh Flip.rbxm": {
+  "file": "vfx/Open Source Effects/Mesh Flip.rbxm",
+  "at": "2026-12-04T23:57:28.179Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    77.1584701538086,
+    10.299999237060547,
+    21.080677032470703
+   ],
+   "center": [
+    0.000011444091796875,
+    5.149999618530273,
+    -9.00001335144043
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 1,
+   "n": 8,
+   "cc": 0,
+   "pe": 0,
+   "parts": 6
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 1.9
+ },
+ "vfx/Open Source Effects/Mesh Flipbook.rbxm": {
+  "file": "vfx/Open Source Effects/Mesh Flipbook.rbxm",
+  "at": "2026-12-04T21:53:30.223Z",
+  "stats": {
+   "highlight": 1,
+   "skipped": 0,
+   "fx": [
+    1.0756146907806396,
+    55.83921432495117,
+    -11.605284690856934,
+    0.15999603271484375
+   ],
+   "size": [
+    168.14273071289062,
+    120.26640319824219,
+    169.35464477539062
+   ],
+   "center": [
+    -0.000003581783857953269,
+    60.133201599121094,
+    -8.999999046325684
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 62,
+   "cc": 0,
+   "pe": 15,
+   "parts": 16
+  },
+  "emitted": "83",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.7
+ },
+ "vfx/Open Source Effects/Mesh Pack.rbxm": {
+  "file": "vfx/Open Source Effects/Mesh Pack.rbxm",
+  "at": "2026-12-04T21:53:45.392Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    215.9805908203125,
+    19.750019073486328,
+    45.46063995361328
+   ],
+   "center": [
+    -0.0000152587890625,
+    9.875009536743164,
+    -9.000011444091797
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 26,
+   "cc": 0,
+   "pe": 0,
+   "parts": 25
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 3.2
+ },
+ "vfx/Open Source Effects/Milio Impact.rbxm": {
+  "file": "vfx/Open Source Effects/Milio Impact.rbxm",
+  "at": "2026-12-04T21:54:01.139Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    0,
+    0.5217182636260986,
+    -9,
+    4.501066207885742
+   ],
+   "size": [
+    13,
+    1,
+    13
+   ],
+   "center": [
+    0,
+    0.5,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 41,
+   "cc": 0,
+   "pe": 31,
+   "parts": 1
+  },
+  "emitted": "128.5",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.7
+ },
+ "vfx/Open Source Effects/Number Pack.rbxm": {
+  "file": "vfx/Open Source Effects/Number Pack.rbxm",
+  "at": "2026-12-04T21:54:16.043Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 50272,
+   "size": [
+    17.674610137939453,
+    7.706351280212402,
+    2.650667190551758
+   ],
+   "center": [
+    0,
+    3.853175640106201,
+    -9.00000286102295
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 1,
+   "n": 18002,
+   "cc": 0,
+   "pe": 0,
+   "parts": 12
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 4.3
+ },
+ "vfx/Open Source Effects/Orb.rbxm": {
+  "file": "vfx/Open Source Effects/Orb.rbxm",
+  "at": "2026-12-04T21:54:33.488Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    0,
+    0.5,
+    -9,
+    0
+   ],
+   "size": [
+    1,
+    1,
+    1
+   ],
+   "center": [
+    0,
+    0.5,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 19,
+   "cc": 0,
+   "pe": 17,
+   "parts": 1
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.4
+ },
+ "vfx/Open Source Effects/Phoenix Flames.rbxm": {
+  "file": "vfx/Open Source Effects/Phoenix Flames.rbxm",
+  "at": "2026-12-04T21:54:48.108Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -0.18222461640834808,
+    5.366666793823242,
+    -6.97777795791626,
+    9.147672653198242
+   ],
+   "size": [
+    26.39999771118164,
+    10,
+    15
+   ],
+   "center": [
+    -0.0000019073486328125,
+    5,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 137,
+   "cc": 0,
+   "pe": 45,
+   "parts": 28
+  },
+  "emitted": "235",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.4
+ },
+ "vfx/Open Source Effects/Pure Love Beam.rbxm": {
+  "file": "vfx/Open Source Effects/Pure Love Beam.rbxm",
+  "at": "2026-12-04T21:55:03.075Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    22.46131134033203,
+    55.972373962402344,
+    -19.188623428344727,
+    67.8786849975586
+   ],
+   "size": [
+    33.01512908935547,
+    112.54074096679688,
+    87.82134246826172
+   ],
+   "center": [
+    -2.3588654585182667e-8,
+    56.27037048339844,
+    -8.999996185302734
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 20,
+   "scripts": 0,
+   "n": 150,
+   "cc": 0,
+   "pe": 23,
+   "parts": 23
+  },
+  "emitted": "101",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.5
+ },
+ "vfx/Open Source Effects/QP2V40.rbxm": {
+  "file": "vfx/Open Source Effects/QP2V40.rbxm",
+  "at": "2026-12-04T21:55:18.591Z",
+  "stats": {
+   "highlight": 4,
+   "skipped": 0,
+   "fx": [
+    -338.0632629394531,
+    49.981658935546875,
+    -134.76788330078125,
+    0
+   ],
+   "size": [
+    387.33355712890625,
+    170.60043334960938,
+    772.8466186523438
+   ],
+   "center": [
+    -210.62628173828125,
+    77.55087280273438,
+    -25.767120361328125
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 91,
+   "cc": 0,
+   "pe": 1,
+   "parts": 27
+  },
+  "emitted": "3",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 3
+ },
+ "vfx/Open Source Effects/Raiden Showcase.rbxl": {
+  "file": "vfx/Open Source Effects/Raiden Showcase.rbxl",
+  "at": "2026-12-05T00:00:48.986Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 236456,
+   "fx": [
+    17.2194766998291,
+    50.98041534423828,
+    -18.610095977783203,
+    150
+   ],
+   "size": [
+    2048,
+    427.99725341796875,
+    2048
+   ],
+   "center": [
+    0,
+    197.99862670898438,
+    0
+   ],
+   "sounds": 4,
+   "trail": 8,
+   "beam": 24,
+   "scripts": 0,
+   "n": 22832,
+   "cc": 3,
+   "pe": 89,
+   "parts": 269
+  },
+  "emitted": "521",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 9.5
+ },
+ "vfx/Open Source Effects/Red Cube.rbxl": {
+  "file": "vfx/Open Source Effects/Red Cube.rbxl",
+  "at": "2026-12-04T21:55:57.184Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 12898,
+   "fx": [
+    5.8233113288879395,
+    3.1767444610595703,
+    -22.73802947998047,
+    19.92827796936035
+   ],
+   "size": [
+    2048,
+    41.83293914794922,
+    2048
+   ],
+   "center": [
+    0,
+    4.916470527648926,
+    0
+   ],
+   "sounds": 0,
+   "trail": 1,
+   "beam": 12,
+   "scripts": 1,
+   "n": 18544,
+   "cc": 2,
+   "pe": 227,
+   "parts": 121
+  },
+  "emitted": "1144",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 4.6
+ },
+ "vfx/Open Source Effects/Shadow Slave.rbxm": {
+  "file": "vfx/Open Source Effects/Shadow Slave.rbxm",
+  "at": "2026-12-04T21:56:14.707Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    4.005340576171875,
+    5.940179824829102,
+    1.4239563941955566
+   ],
+   "center": [
+    -0.000003129243850708008,
+    2.970089912414551,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 2774,
+   "cc": 0,
+   "pe": 0,
+   "parts": 18
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.1
+ },
+ "vfx/Open Source Effects/Shape and Value Practice.rbxm": {
+  "file": "vfx/Open Source Effects/Shape and Value Practice.rbxm",
+  "at": "2026-12-04T21:56:29.199Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    14.456135749816895,
+    15.915613174438477,
+    -20.32920265197754,
+    92.21931457519531
+   ],
+   "size": [
+    123.0975570678711,
+    47.5,
+    165.48422241210938
+   ],
+   "center": [
+    0.000004624243501893943,
+    23.75,
+    -8.99999713897705
+   ],
+   "sounds": 0,
+   "trail": 5,
+   "beam": 48,
+   "scripts": 0,
+   "n": 468,
+   "cc": 0,
+   "pe": 140,
+   "parts": 30
+  },
+  "emitted": "421",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2
+ },
+ "vfx/Open Source Effects/Slashboom.rbxl": {
+  "file": "vfx/Open Source Effects/Slashboom.rbxl",
+  "at": "2026-12-05T00:01:26.149Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    417.1202392578125,
+    0.6252108812332153,
+    -0.07635263353586197,
+    7.43302059173584
+   ],
+   "size": [
+    2048,
+    18.90569496154785,
+    2048
+   ],
+   "center": [
+    0,
+    -6.547152519226074,
+    0
+   ],
+   "sounds": 0,
+   "trail": 1,
+   "beam": 4,
+   "scripts": 1,
+   "n": 108,
+   "cc": 0,
+   "pe": 48,
+   "parts": 3
+  },
+  "emitted": "122",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.1
+ },
+ "vfx/Open Source Effects/Sol Badguy.rbxl": {
+  "file": "vfx/Open Source Effects/Sol Badguy.rbxl",
+  "at": "2026-12-05T00:00:32.836Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 42308,
+   "fx": [
+    -3.016990900039673,
+    1.0098094940185547,
+    -12.374580383300781,
+    15.49810791015625
+   ],
+   "size": [
+    2048,
+    33.271026611328125,
+    2048
+   ],
+   "center": [
+    0,
+    0.6355123519897461,
+    0
+   ],
+   "sounds": 0,
+   "trail": 16,
+   "beam": 11,
+   "scripts": 0,
+   "n": 19911,
+   "cc": 1,
+   "pe": 189,
+   "parts": 57
+  },
+  "emitted": "651",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 4.9
+ },
+ "vfx/Open Source Effects/Spiral Trail.rbxm": {
+  "file": "vfx/Open Source Effects/Spiral Trail.rbxm",
+  "at": "2026-12-04T21:57:15.322Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    15.069976806640625,
+    1,
+    2
+   ],
+   "center": [
+    0.0000152587890625,
+    0.5,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 1,
+   "beam": 0,
+   "scripts": 0,
+   "n": 19,
+   "cc": 0,
+   "pe": 0,
+   "parts": 4
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 1.9
+ },
+ "vfx/Open Source Effects/Star Mesh.rbxm": {
+  "file": "vfx/Open Source Effects/Star Mesh.rbxm",
+  "at": "2026-12-04T21:57:29.371Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    0.9999511241912842,
+    0.0999804213643074,
+    1
+   ],
+   "center": [
+    0,
+    0.04998779296875,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 2,
+   "cc": 0,
+   "pe": 0,
+   "parts": 1
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 1.9
+ },
+ "vfx/Open Source Effects/Star Struck.rbxl": {
+  "file": "vfx/Open Source Effects/Star Struck.rbxl",
+  "at": "2026-12-04T21:57:43.746Z",
+  "stats": {
+   "highlight": 10,
+   "skipped": 0,
+   "fx": [
+    -151.56411743164062,
+    7.493680953979492,
+    -150.39447021484375,
+    42.32883834838867
+   ],
+   "size": [
+    2048,
+    79.1659164428711,
+    2048
+   ],
+   "center": [
+    0,
+    7.2156782150268555,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 28,
+   "scripts": 0,
+   "n": 1278,
+   "cc": 0,
+   "pe": 660,
+   "parts": 169
+  },
+  "emitted": "1419.5614441832274",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.4
+ },
+ "vfx/Open Source Effects/Stuff Pack.rbxm": {
+  "file": "vfx/Open Source Effects/Stuff Pack.rbxm",
+  "at": "2026-12-04T21:57:58.429Z",
+  "stats": {
+   "highlight": 1,
+   "skipped": 0,
+   "size": [
+    4.112513542175293,
+    5.950005531311035,
+    2
+   ],
+   "center": [
+    4.76837158203125e-7,
+    2.9750027656555176,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 9512,
+   "cc": 0,
+   "pe": 0,
+   "parts": 19
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.3
+ },
+ "vfx/Open Source Effects/Water Pack.rbxl": {
+  "file": "vfx/Open Source Effects/Water Pack.rbxl",
+  "at": "2026-12-04T21:58:13.069Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    182.6449432373047,
+    2.9502437114715576,
+    -78.7088394165039,
+    13.142250061035156
+   ],
+   "size": [
+    2048,
+    29.037601470947266,
+    2048
+   ],
+   "center": [
+    0.6403312683105469,
+    -1.4811992645263672,
+    1.5162181854248047
+   ],
+   "sounds": 0,
+   "trail": 2,
+   "beam": 0,
+   "scripts": 0,
+   "n": 1163,
+   "cc": 0,
+   "pe": 42,
+   "parts": 49
+  },
+  "emitted": "134",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.9
+ },
+ "vfx/Open Source Effects/Water Practice.rbxm": {
+  "file": "vfx/Open Source Effects/Water Practice.rbxm",
+  "at": "2026-12-04T21:58:28.513Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    0,
+    3.1074986457824707,
+    -9,
+    4.8424973487854
+   ],
+   "size": [
+    19.999996185302734,
+    10.449995994567871,
+    19.999996185302734
+   ],
+   "center": [
+    0,
+    5.2249979972839355,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 2,
+   "beam": 0,
+   "scripts": 0,
+   "n": 52,
+   "cc": 0,
+   "pe": 20,
+   "parts": 4
+  },
+  "emitted": "86",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.2
+ },
+ "vfx/Open Source Effects/Water Trails.rbxm": {
+  "file": "vfx/Open Source Effects/Water Trails.rbxm",
+  "at": "2026-12-04T21:58:42.927Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    4,
+    1.000003457069397,
+    2.0000059604644775
+   ],
+   "center": [
+    0,
+    0.5000038146972656,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 2,
+   "beam": 0,
+   "scripts": 0,
+   "n": 39,
+   "cc": 0,
+   "pe": 0,
+   "parts": 2
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 1.9
+ },
+ "vfx/Open Source Effects/Water Wheel.rbxm": {
+  "file": "vfx/Open Source Effects/Water Wheel.rbxm",
+  "at": "2026-12-04T21:58:57.151Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    0,
+    5.015721797943115,
+    -9.33382511138916,
+    8.69461441040039
+   ],
+   "size": [
+    2,
+    8.999643325805664,
+    6.784470558166504
+   ],
+   "center": [
+    0,
+    4.499821662902832,
+    -9.000000953674316
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 4,
+   "scripts": 0,
+   "n": 116,
+   "cc": 0,
+   "pe": 54,
+   "parts": 3
+  },
+  "emitted": "383",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.1
+ },
+ "vfx/Open Source Effects/Wind and Smoke.rbxm": {
+  "file": "vfx/Open Source Effects/Wind and Smoke.rbxm",
+  "at": "2026-12-04T21:59:11.369Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    21.62162208557129,
+    5.501622200012207,
+    -9,
+    129.93511962890625
+   ],
+   "size": [
+    1,
+    51.73256301879883,
+    201
+   ],
+   "center": [
+    0,
+    25.866281509399414,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 91,
+   "cc": 0,
+   "pe": 74,
+   "parts": 5
+  },
+  "emitted": "225",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 1.9
+ },
+ "vfx/Open Source Effects/_projects/VFX Forge Preview Setup.rbxm": {
+  "file": "vfx/Open Source Effects/_projects/VFX Forge Preview Setup.rbxm",
+  "at": "2026-12-04T21:59:25.510Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    32.79999923706055,
+    16.399999618530273,
+    167.79998779296875
+   ],
+   "center": [
+    0,
+    8.199999809265137,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 29,
+   "cc": 0,
+   "pe": 0,
+   "parts": 8
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 1.9
+ },
+ "animations/Open Source/Animation Pack.rbxl": {
+  "file": "animations/Open Source/Animation Pack.rbxl",
+  "at": "2026-12-04T21:59:39.667Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    2048,
+    21.710205078125,
+    2048
+   ],
+   "center": [
+    0,
+    -5.144896984100342,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 3468,
+   "cc": 0,
+   "pe": 0,
+   "parts": 28
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.3
+ },
+ "animations/Open Source/Cool Slash Animation.rbxl": {
+  "file": "animations/Open Source/Cool Slash Animation.rbxl",
+  "at": "2026-12-04T21:59:54.191Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    2048,
+    21.456737518310547,
+    2048
+   ],
+   "center": [
+    0,
+    -5.271630764007568,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 2914,
+   "cc": 0,
+   "pe": 0,
+   "parts": 19
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.5
+ },
+ "models/Open Source Maps/Archipelago.rbxl": {
+  "file": "models/Open Source Maps/Archipelago.rbxl",
+  "at": "2026-12-04T22:00:08.890Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    101.99169158935547,
+    591.505615234375,
+    255.18853759765625,
+    150
+   ],
+   "size": [
+    1004.576171875,
+    372.8582763671875,
+    1161.52880859375
+   ],
+   "center": [
+    73.27407836914062,
+    533.5978393554688,
+    350.5
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 9,
+   "n": 8200,
+   "cc": 1,
+   "pe": 26,
+   "parts": 4308
+  },
+  "emitted": "78",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 3.8
+ },
+ "models/Open Source Maps/Church Ceiling.rbxl": {
+  "file": "models/Open Source Maps/Church Ceiling.rbxl",
+  "at": "2026-12-04T22:00:25.490Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    2048,
+    80.00050354003906,
+    2048
+   ],
+   "center": [
+    0,
+    24.0002498626709,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 2249,
+   "cc": 0,
+   "pe": 0,
+   "parts": 523
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.4
+ },
+ "models/Open Source Maps/Corinthian Pillar.rbxm": {
+  "file": "models/Open Source Maps/Corinthian Pillar.rbxm",
+  "at": "2026-12-04T22:00:40.307Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    5.06807279586792,
+    24.00000762939453,
+    5.068320274353027
+   ],
+   "center": [
+    0,
+    12.000003814697266,
+    -9
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 7,
+   "cc": 0,
+   "pe": 0,
+   "parts": 2
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.1
+ },
+ "models/Open Source Maps/Hallways.rbxl": {
+  "file": "models/Open Source Maps/Hallways.rbxl",
+  "at": "2026-12-04T22:00:54.889Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    272,
+    20,
+    259
+   ],
+   "center": [
+    -102.5,
+    9,
+    -90
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 24319,
+   "cc": 1,
+   "pe": 0,
+   "parts": 20470
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 4
+ },
+ "models/Open Source Maps/Horror Assets.rbxl": {
+  "file": "models/Open Source Maps/Horror Assets.rbxl",
+  "at": "2026-12-04T22:01:12.755Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    237.2716522216797,
+    156.47828674316406,
+    113.5745849609375
+   ],
+   "center": [
+    -38.98435974121094,
+    15.739141464233398,
+    -28.364177703857422
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 0,
+   "n": 133,
+   "cc": 1,
+   "pe": 0,
+   "parts": 39
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 1.9
+ },
+ "models/Open Source Maps/Little Nightmares Assets and Environment.rbxl": {
+  "file": "models/Open Source Maps/Little Nightmares Assets and Environment.rbxl",
+  "at": "2026-12-04T22:01:26.888Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "fx": [
+    -26.953502655029297,
+    133.5269775390625,
+    -41.29540252685547,
+    62.691898345947266
+   ],
+   "size": [
+    2048,
+    316,
+    2048
+   ],
+   "center": [
+    0,
+    142,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 8,
+   "scripts": 3,
+   "n": 858,
+   "cc": 1,
+   "pe": 1,
+   "parts": 382
+  },
+  "emitted": "30",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.8
+ },
+ "models/Open Source Maps/Windy Sakura Tree.rbxl": {
+  "file": "models/Open Source Maps/Windy Sakura Tree.rbxl",
+  "at": "2026-12-04T23:58:24.474Z",
+  "stats": {
+   "highlight": 0,
+   "skipped": 0,
+   "size": [
+    2048,
+    69.078125,
+    2048
+   ],
+   "center": [
+    0,
+    18.5390625,
+    0
+   ],
+   "sounds": 0,
+   "trail": 0,
+   "beam": 0,
+   "scripts": 32,
+   "n": 552,
+   "cc": 0,
+   "pe": 0,
+   "parts": 156
+  },
+  "emitted": "0",
+  "ok": true,
+  "clean": "kept for video",
+  "seconds": 2.2
+ }
+}

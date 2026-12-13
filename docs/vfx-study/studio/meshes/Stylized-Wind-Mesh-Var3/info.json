@@ -1,0 +1,32 @@
+{
+ "file": "<romaker>\\library\\vfx\\Open Source Effects\\Stylized Wind Mesh Var3.fbx",
+ "objects": 1,
+ "meshes": [
+  {
+   "name": "Mesh",
+   "tris": 3500,
+   "verts": 1872,
+   "size": [
+    103.225,
+    27.585,
+    97.117
+   ],
+   "obj": "Mesh.obj",
+   "materials": []
+  }
+ ],
+ "actions": [],
+ "frame_range": [
+  1,
+  250
+ ],
+ "fps": 25,
+ "materials": [
+  "Dots Stroke",
+  "Material"
+ ],
+ "images": [
+  "Render Result",
+  "Viewer Node"
+ ]
+}

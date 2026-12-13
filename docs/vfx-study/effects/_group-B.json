@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Double Fire Slash",
+    "element": ["fire", "slash"],
+    "skillType": "dash + melee slash combo",
+    "description": "Two-hit R6 katana combo: a dash with wind beams, then up and down fire slashes made of tapered beam cuts, crescent sprites and half-disc fire bursts, synced to Moon Animator markers.",
+    "tags": ["fire", "slash", "katana", "combo", "dash", "melee", "moon-animator", "crescent", "r6", "sword"],
+    "bestTrick": "Fire licks from 6 hidden parts with half-disc emitters (Disc, ShapePartial 0.5, VelocityParallel, Speed 25-45, Drag 7, Acc (0,30,-35)) whose colour starts blue #1e29ff and turns red #ff3b21 by 20 % of life.",
+    "score": 4,
+    "weak": "~460 particles and 20 beams per combo, LE 10 floor layer, needs Moon Animator markers and a missing shared.vfx module."
+  },
+  {
+    "name": "Lotus Slash",
+    "element": ["slash", "fire", "other"],
+    "skillType": "AoE spin slash / ultimate",
+    "description": "R6 katana spin slash: wind-up swirl, blade glint, then a 360-degree cut that blooms a ring of curved petal beams, fire bursts and popping lotus meshes (red and mint). CC BY-NC.",
+    "tags": ["slash", "spin", "lotus", "flower", "fire", "aoe", "ultimate", "katana", "beams", "r6"],
+    "bestTrick": "Lotus petals from 8 attachments on a 12-stud ring, each with S-curved beams (CurveSize -2.88/+2.88, Width 10.8-12.24) and a black fog beam under-layer, alive 1-1.4 s.",
+    "score": 5,
+    "weak": "CC BY-NC licence; ~660 particles, 40 beams with up to 1000 segments and ~20 meshes in one frame."
+  },
+  {
+    "name": "Ink Swing",
+    "element": ["ink", "dark/shadow"],
+    "skillType": "melee slash",
+    "description": "Black calligraphy ink swing for R6: brush trails and smear meshes on the wind-up, then an ink crescent, flung ink tendrils, splats and a floor stain.",
+    "tags": ["ink", "dark", "slash", "brush", "calligraphy", "melee", "splash", "moon-animator", "r6", "monochrome"],
+    "bestTrick": "An all-black effect stays readable by adding one white air ring (LE 1, Br 0.3-0.44, 16.8-18.8 studs) and a blue #2d11ff tint layer (LE 0.4-0.75) behind the black crescent at ZOffset -0.2.",
+    "score": 4,
+    "weak": "Many black layers with LE 0.9-1 and Brightness ~0 are nearly invisible; reuses the fire rig's textures in black."
+  },
+  {
+    "name": "Blue Slash",
+    "element": ["slash", "beam", "impact/explosion"],
+    "skillType": "projectile slash with delayed AoE",
+    "description": "Blue-violet projectile slash: a crescent at the player, a 50-stud flying slice with beam wake, then a chromatic flower explosion 60 studs away at 0.8 s, with FOV/blur/colour punches and sounds.",
+    "tags": ["slash", "projectile", "energy", "blue", "purple", "explosion", "chromatic", "camera-punch", "forge", "ranged"],
+    "bestTrick": "Two-beat camera punch: FOV 70->60 in 0.1 s with Blur 7 and CC Contrast 0.1 at the cast, then FOV 65, Blur 10, Contrast 0.5 for 0.3 s around the 0.8 s explosion, released over 1.2 s Circular Out.",
+    "score": 4,
+    "weak": "~550 particles, 60-stud sprites with ZOffset 35, Blur/CC created on every key press with no cooldown, volume-10 sound."
+  },
+  {
+    "name": "Acid Crescent",
+    "element": ["other"],
+    "skillType": "technique demo",
+    "description": "Looping acid-green crescent: a 60-frame pre-rendered decal sequence (30 fps) on a 15-stud plane with three flat scrolling glow beams. Needs a flipbook player script.",
+    "tags": ["acid", "poison", "crescent", "slash", "flipbook", "decal", "pre-rendered", "green", "beam", "technique"],
+    "bestTrick": "Beam transparency keys of 1.1 at both ends and 0.1 at 65-70 % give a soft band with no hard caps, coloured by a 20-key ramp #f3ff6b -> #49931e -> #001e1a.",
+    "score": 2,
+    "weak": "60 separate decal uploads, invisible from the side (0.01-stud plane), and no player script included."
+  },
+  {
+    "name": "Slashboom",
+    "element": ["slash", "impact/explosion"],
+    "skillType": "projectile slash",
+    "description": "Compact projectile slash: a green-gold beam crescent flies 75 studs in 0.5 s, then a staged ground impact (star flash, rings, spikes, sparks, dust, point light).",
+    "tags": ["slash", "projectile", "crescent", "beam", "green", "gold", "impact", "cheap", "ranged", "starter"],
+    "bestTrick": "A crescent from only 4 beams: tips at (0,+-5,2.2) curve into a centre with CurveSize1 +-3, Width 2.25 bright (Br 10) over a Width 2.35 Brightness-0 copy at 80 % transparency as a dark outline.",
+    "score": 3,
+    "weak": "EmitCount 0 on flight emitters (works only via Rate), light tween uses the wrong TweenInfo variable, no hit detection."
+  },
+  {
+    "name": "Water Wheel",
+    "element": ["water", "slash"],
+    "skillType": "technique demo",
+    "description": "Looping water wheel showcase: stacked water slash sprites, a curved flowing beam arc with a black core line, splashes, droplets and mist, all with a white-to-navy ramp.",
+    "tags": ["water", "wheel", "slash", "beam", "loop", "showcase", "breathing-style", "blue", "splash", "technique"],
+    "bestTrick": "Water colour ramp #ffffff 0 -> #6ba4ff 0.1 -> #558bff 0.22 -> #3a6aee 0.36 -> #081232 1 at Brightness 15, used on almost every layer.",
+    "score": 3,
+    "weak": "Rate-based loop of ~1490 particles/s for 3 s, beam flipbooks need a missing player, no trigger script."
+  },
+  {
+    "name": "Hanami Lotus Swarm",
+    "element": ["other", "fire"],
+    "skillType": "AoE",
+    "description": "AoE ground eruption: 18 small lotus flowers pop up in three rows 0.06 s apart, each with red-to-mint flame petals, a ground ring, wind puffs and dust. Very heavy (1800 particles).",
+    "tags": ["lotus", "flower", "aoe", "ground", "eruption", "nature", "fire", "swarm", "wave", "heavy"],
+    "bestTrick": "One 70-emitter lotus unit (Lotus Slash scaled x0.15 in size and speed) instanced 3 rows x 6 with row EmitDelay 0, 0.06, 0.12 s makes a sweeping wave.",
+    "score": 3,
+    "weak": "1260 emitters / 1800 particles in 0.12 s; most particles are 0.2-2.6 studs and invisible at play distance."
+  }
+]

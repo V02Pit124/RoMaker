@@ -1,0 +1,518 @@
+{
+  "backrooms": {
+    "title": "Backrooms",
+    "author": "BZ1 Studios (bz1studios.com)",
+    "category": "horror",
+    "what": "The Backrooms Map V1.3 by BZ1 Studios: a single-floor yellow-wallpaper office maze, 806 x 856 studs with an 18-stud ceiling, lit by ceiling panels that flicker at random. It is a ready exploration level with 20 working doors and a few hidden rooms but no monster and no objective, made for backrooms walk, chase or escape games.",
+    "how": [
+      "Footprint 806 x 856 studs on one floor: all 4,223 visible parts sit between y 0 and 18, so the ceiling is 18 studs (about 3.6x a character's height)",
+      "Spawn at (105, 0, -255), inside the maze about 255 studs off-centre, not at an outer wall, so players start lost",
+      "Floor plan (cut at y 12): an irregular grid of rooms about 30-35 studs across joined by 8-14-stud gaps; a denser corner block of about 240 x 280 studs with tighter cells; a pillar hall with columns on a ~30-stud grid; long parallel corridors down one side; a 53-stud strip along one edge; an open irregular area of about 240 x 180 studs",
+      "Zones are layers, not areas: Lights 1,498 parts at ceiling height, Walls 1,192, Details 838 (stains, outlets, switches, vents, baseboards), Main Ceiling Items 467, Scripted Doors 198 (20 doors), HiddenRooms 30 parts spread over 537 x 198 studs",
+      "Atmosphere carries the level: 653 PointLights, 29 panels with a Flicker attribute that burst on and off, one looping ambience at volume 0.18, custom Lighting and post effects"
+    ],
+    "parts": [
+      "Workspace/Walls, Details, Main Ceiling Items, Lights: the maze shell, 4,091 plain Parts plus 112 unions and 40 MeshParts (only 2 unique meshes: door frame and leaf)",
+      "Workspace/Scripted Doors: 20 Wooden Door models (Leaf, Hinge, Door, Frame, PromptPoint), each with its own 100-line DoorController (Open/Close prompt within 8 studs)",
+      "Workspace/HiddenRooms: small secret rooms off the main grid",
+      "StarterPlayerScripts/Ambience: one client script that loops the ambience and flickers every part with the Flicker attribute",
+      "MaterialService 'Backrooms Wallpaper' MaterialVariant; READ ME!! and License scripts (text only)"
+    ],
+    "needs": [
+      "Nothing server-side: doors and lights work on their own",
+      "An ambience sound id (the SoundService sound has none in the file)",
+      "A game loop of your own (entity AI, exits, objectives)",
+      "CC BY 4.0 credit lines if the wallpaper or door is reused"
+    ],
+    "risks": [
+      "653 PointLights is far too many for phones; budget lights or fake the look with Neon/emissive panels",
+      "20 copies of the same DoorController: a change must be made 20 times; one tagged script is better",
+      "NPC pathfinding through 8-14-stud doorways and a maze this size needs waypoints or PathfindingLinks",
+      "No remotes, no ids, no http"
+    ],
+    "licence": "BZ1 Studios Free Use License: use the map and its assets in your own free or monetised games and modify anything; do not sell the map or its assets as-is and do not claim you made them; credit appreciated, not required. The wallpaper texture (Huuxloc) and the wooden door meshes (HASSAN) are CC BY 4.0: credit the artist, link the licence and say changes were made.",
+    "safety": "clean - 20 door scripts and 1 client ambience script, no remotes, no ids, no http",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the room-and-gap grid, the flicker-by-attribute trick, the door model and the wallpaper MaterialVariant (with CC BY credit); rebuild the lighting with a far smaller light budget",
+    "lessons": [
+      "Horror maze: rooms 30-35 studs, door gaps 8-14 studs, ceiling 18 studs; one 806 x 856 floor is already a long wander",
+      "Spawn players inside the maze (here ~255 studs off-centre), never against the outer wall, so the first view has no exit",
+      "Fake most light with emissive panels and keep real lights under ~60 in view; make only ~2% of panels (29 of 1,498) flicker",
+      "Drive repeated behaviour from an attribute or tag read by one script (Flicker), not one script per object",
+      "Group by layer (Walls, Details, Ceiling, Lights, Doors) so layers can be toggled, streamed or swapped",
+      "About 6 parts per 1,000 sq studs is enough for a liminal space; empty repetition is the point"
+    ]
+  },
+
+  "city-of-japan": {
+    "title": "City of Japan",
+    "author": "unknown (a SaveInstance copy of someone else's game; materials credit the SteaveTech MaterialService Texture Pack V1.6)",
+    "category": "city",
+    "what": "A detailed Japanese city of about 980 x 1,220 studs: a shopping street, a road/river channel with a bridge, a traditional village with castle, temples and shrines, a zen pond with waterfall, a sakura garden and Tokyo Tower. It was the world of a hangout and driving roleplay game (district badges, JDM cars, traffic, fireworks, donor and playtime boards). Every script says 'Saved by StarlightSaveInstance (Join to Copy Games)': it was ripped from another creator's live game.",
+    "how": [
+      "Visible footprint 982 x 1,220 studs, 128 tall (y -40 to 88); with terrain the bounds reach 1,383 x 1,935; 153 KB of smooth terrain underneath",
+      "Spawn at (73, 0, 4) in a shopping street about 40 studs wide between two building rows with covered arcades; Tokyo Tower and tall blocks rise behind it",
+      "A road/river channel about 150 studs wide runs the length of the map one level down (ROAD centre y -66; 1,723 parts sit 25-50 studs below the street) and is crossed by a bridge, splitting the city side from the village side",
+      "Districts as folders: BUILDING 4,003 parts (732 x 738), ZEN POND 1,176 (414 x 465), VILLAGE 1,070 (a 446 x 1,754 strip along the channel), Vechiles 955, ROAD 687, Trees 598, StreetAcc 440, Traffic 216, Sakura Garden 105 (an 83 x 422 strip)",
+      "Detail stays near eye level: 5,836 of 9,831 parts in the 0-25 band, 1,466 in 25-50, only about 120 above 75 (towers and landmarks)",
+      "Invisible badge volumes mark districts (VillageBadge 45 long, ZenPondBadge 80 wide, SakuraGardenBadge 74 x 194, VGarage) so exploring pays out"
+    ],
+    "parts": [
+      "BUILDING: flower store, Japanese shop, small house, VGarage, Tokyo Tower, shop interiors with neon and signs",
+      "VILLAGE: castle, 2 temples, 3 shrines, houses, mini cafe, apartment, side river, power poles, torii gate",
+      "ZEN POND: koi, bonsai, rock path, small temple, red bridge, waterfall, maples, a 37 x 34 torii mesh",
+      "Sakura Garden: garden fence, swing, park lamps, benches",
+      "Vechiles: 7 cars (Supra, RX-7, Skyline R33, GT-R R35, NSX, Lancer Evo X, an A-Chassis truck) and a bicycle; Traffic, TrafficPoints, TrafficCars",
+      "StreetAcc (vending machines, umbrella stand, benches, bins, signs, cats, a dog), 116 FireworkPads, TopDonor and TopPlaytime boards, 25 MaterialVariants"
+    ],
+    "needs": [
+      "All server logic is missing: the 11 scripts are 3-line stubs ('Server Scripts are IMPOSSIBLE to save'), so badges, prompts, traffic, cars and boards do nothing",
+      "StreamingEnabled and LOD (2,462 unique meshes, 1,851 image ids)",
+      "Car chassis and traffic systems written from scratch"
+    ],
+    "risks": [
+      "Stolen content: a StarlightSaveInstance rip of another creator's game; nothing in it was licensed to anyone",
+      "Real brands: Toyota Supra, Mazda RX-7, Nissan Skyline and GT-R, Honda NSX, Mitsubishi Lancer Evo, Panasonic signs, SUPREME lights; Sketchfab-named meshes of unknown licence",
+      "Heavy: 6,337 MeshParts over 2,462 unique meshes (poor reuse), 2,238 SurfaceAppearances, 650 decals and 522 textures, 156 lights, 52 emitters"
+    ],
+    "licence": "No licence text in the pack. The file is a SaveInstance copy of someone else's game, so there is no right to reuse any of its assets.",
+    "safety": "clean - 11 empty 3-line stubs, no remotes, no ids, no http (the problem is ownership, not code)",
+    "decision": "study-only - layout notes only, never shipped 1:1 and never kitbashed: learn district zoning, the street-level detail band, landmark sightlines and badge volumes, then rebuild everything from own or licensed assets",
+    "blocked": "Never install or kitbash: the place was ripped from another creator's live game with StarlightSaveInstance (every script says so); its assets are unlicensed and include real car and shop brands.",
+    "localOnly": true,
+    "lessons": [
+      "Zone a city into named districts of 400-750 studs, each with its own landmark and an exploration badge volume",
+      "Put most detail in the first 25 studs above the street (60% of parts here); only landmarks go above 75 studs",
+      "A 40-stud street (road, sidewalks, arcades) between two building rows reads as a busy shopping street",
+      "Split a big map with a lower channel (road or river ~150 studs wide) and cross it with bridges",
+      "Keep one tall landmark in view from spawn for orientation",
+      "Reuse meshes: aim for 10+ instances per unique mesh; 6,337 parts over 2,462 meshes (2.6 each) is why this place is heavy"
+    ]
+  },
+
+  "escape-water-keyboard": {
+    "title": "Escape Water Keyboard",
+    "author": "unknown (a Read script credits itsnamm @nt_steve; French and German admin scripts by others)",
+    "category": "obby",
+    "what": "A full speed-obby game: gain speed on treadmills and giant keycaps, then run a straight ~1,850-stud course of themed stages over open water to earn wins, rebirths, trails and checkpoints. It ships a heavy monetisation layer (game passes, products, admin-abuse events) and three separate admin systems.",
+    "how": [
+      "Course footprint 698 x 1,948 studs (bounds reach 9,288 because of far storage); everything runs along +Z from a hub at z 13 to z 1,861",
+      "Spawn at (-194, 11, 13) on the HUB platform at the start, with shops and the trail display beside it",
+      "Main lane about 50 studs wide; stage pads 49-54 x 66 studs repeat every ~252 studs (z 108, 360, 612, 865, 1,116); Bridge1 is 22 x 150",
+      "After z ~1,150 the course drops below the water (y -47 to -59) and hairpins: a parallel lane 105 studs over (x -89) continues to z 1,861 with zig-zag beams and pads every 170-220 studs",
+      "Height bands: 6,614 parts at 0-25 (above water) and about 4,200 between -25 and -75 (the underwater half)",
+      "A water plane fills the area; decorative islands sit 100-250 studs either side; the Treadmill folder (188 x 78 x 1,720) runs alongside the course",
+      "Checkpoints are sold: Stage2 costs 2 wins or a Robux product, Stage8 costs 300 wins"
+    ],
+    "parts": [
+      "Workspace/Structure (Stage0_HUB and stages), Scene1-11 models, WinBlock1-6, StagePart, 'wasser' water parts, SharkHome, NPC & Piege traps with a brainrot NPC",
+      "Keycap MeshParts (keycap_A..Z), each with a SurfaceGui letter: 10,368 SurfaceGuis and 11,738 TextLabels in total",
+      "ServerScriptService: DataService, Game/Core (MainServer, RemoteHandler, WinHandler, ProductHandler), XP and wins multiplier managers, Cmdr, 'aaprenium panel', 11 Content Creator scripts, Owner and CO-OWNER tags",
+      "ReplicatedStorage: Config, EventsConfig, a decompiled HD Admin client (HDAdminHDClient) and decompiled UI systems (u1/v2-style names)"
+    ],
+    "needs": [
+      "DataStores (PlayerProgress_v2, KnownPlayers_v1, ordered boards, multiplier stores), MessagingService",
+      "Own ~25 game pass and product ids, group id, 37 animation ids",
+      "Every client remote rebuilt server-side before any of the logic is usable"
+    ],
+    "risks": [
+      "Remote code: the HD Admin client calls InsertService:LoadAsset at run time (SharedCoreFunctions line 38)",
+      "Hidden admins by UserId: 2231653089 and 3261477299 are Cmdr superadmins and own the global-message remote, 3845375404 gets secret commands; Content Creator scripts give named users chat kick/ban backed by a JujuBanSystem DataStore",
+      "Client-trusted remotes: UpdateSpeed takes the treadmill name from the client (AdminTreadmill = 100x XP, no rate limit); TikfinityAction 'Explode' lets any player spawn explosions; TikfinitySaveBinds saves any client table to the DataStore",
+      "Foreign ids: ~25 game passes (1927232556, 1932218555...), checkpoint products 3548700311..., group 898716319, badges",
+      "Perf: 10,591 MeshParts and 10,368 SurfaceGuis; the game needed an AntiLag script that caps SurfaceGui PixelsPerStud"
+    ],
+    "licence": "No licence text in the pack (only HD Admin credits). HD Admin and Cmdr pieces keep their own terms; the rest has no stated licence.",
+    "safety": "unsafe - HD Admin client loads assets from the website (InsertService:LoadAsset), hidden UserId admins, client-trusted XP and explosion remotes",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the straight-lane stage rhythm (50-stud lane, 66-stud pads every ~250 studs), the dive-below-the-water second half and the buy-a-checkpoint idea; rebuild all code",
+    "blocked": "Never install: the HD Admin client loads code from the website at run time (InsertService:LoadAsset), and the place hides admin UserIds and trusts the client for XP and explosions.",
+    "lessons": [
+      "Linear speed course: 50-stud lane, a checkpoint pad (~50 x 66) every ~250 studs, ~1,850 studs for 8-11 stages",
+      "Reuse space by dropping the second half below the first and hairpinning back ~100 studs over",
+      "Never give every decorative piece a SurfaceGui: 10k of them forced an anti-lag hack; use decals or one texture atlas",
+      "Spawn at the start hub with shops and trails in view; make the goal direction the only open direction",
+      "Decor islands 100-250 studs off the lane fill the horizon cheaply"
+    ]
+  },
+
+  "merge-your-pets": {
+    "title": "Merge Your Pets",
+    "author": null,
+    "category": "tycoon",
+    "what": "A complete merge-tycoon game: each player gets a plot where blocks drop, clicks to earn, drags blocks together to merge into higher pets, upgrades, rebirths and runs two obbies for 2x 'frenzy' boosts. It is compact: a ~270 x 270-stud island with a river ring, six plots and an obby floating high above.",
+    "how": [
+      "Visible size 383 x 295 x 400; the island floor sits at about y -130 (620 parts in the -125/-150 bands); spawn at (11, -127, 119) near the island edge",
+      "A river ring (~220 x 200 studs, water with sand banks) circles a raised ~57-stud central hill; shops (Building2, Building7), chests (23 x 23) and three leaderboards sit around it",
+      "Six Plot folders, renamed '<Player>_Plot' by the server; blocks spawn 8 studs above plot.Base and each plot has a TP part for 'go to plot'",
+      "Obbies hang ~230 studs above the island (y 90-140): ObbyWait volume 120 x 106 x 95 and HardObbyWait 53 x 53 x 61, entered by ObbyTP and HardObbyTP pads; Killbrick folders hold the hazards",
+      "Rewards: the easy obby gives 60 s of 2x frenzy (180 s cooldown), the hard obby 180 s (360 s cooldown)"
+    ],
+    "parts": [
+      "Workspace: island border meshes and trees, Plots (6), Touchables (shop and back pads), Chests with a TimeBoard, 3 leaderboard321 boards, a ThreeDTextObject title, Killbrick and Killbrick2 obbies, CoinReward",
+      "ServerScriptService: main_loop_handler (drop, take, merge, mouse_down, codes, frenzy), data_handler (ProfileService), obby, rebirth, upgrades, rewards, settings, twitter_verify, global, robux and time leaderboards, soft_shutdown, reconnect",
+      "ReplicatedStorage/Framework (shared modules, numbers), Remotes (31), Assets (tutorial billboards)"
+    ],
+    "needs": [
+      "DataStores, own product ids (frenzy 1345102819, products 1345096094/138/173 in NumberValues), game passes, a codes list",
+      "Reserved servers for the soft shutdown"
+    ],
+    "risks": [
+      "Foreign teleport: reconnect_handler sends players to place 11790934325 (the original game) and the soft shutdown passes the same id to the client teleport",
+      "obby_done trusts the client: the easy-obby boost is paid on a remote call without checking that the player was in the obby (the hard obby does check)",
+      "Hard-coded product and game pass ids of the original author",
+      "Light: 934 visible parts, 661 MeshParts, 38 emitters"
+    ],
+    "licence": "No licence text in the pack (only a tutorial script was found as text).",
+    "safety": "unsafe - hard-coded teleport to the original game's place 11790934325 and a client-claimed obby reward",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the compact island with six plots around a river ring and the obby-above-the-hub loop; rebuild the merge logic server-authoritative",
+    "lessons": [
+      "A 6-player merge or tycoon island fits in ~270 x 270 studs: six plots around one central landmark",
+      "Hang the bonus obby ~230 studs straight above the hub, link it with TP pads, and pay a timed boost (60-180 s) with a cooldown of 2-3x the boost",
+      "A river ring around the centre separates the social hub from the plots without walls",
+      "Name plots per player on join (<Name>_Plot) and spawn items ~8 studs above the plot base",
+      "Never hard-code a place id: rejoin and soft shutdown use game.PlaceId"
+    ]
+  },
+
+  "money-sim": {
+    "title": "Money Simulator",
+    "author": null,
+    "category": "simulator",
+    "what": "A full collect-and-hatch simulator: walk a lane of money pickups, buy land doors into the next world, hatch eggs for pets, fight, rebirth and withdraw money into gems. Six themed worlds are stacked in a ~1,100-stud spine built almost entirely from MeshParts.",
+    "how": [
+      "Play area: a spine of 6 worlds along -Z from z -200 to -1,312, each about 480 studs wide and 200-260 deep (farm, cave, desert, candy, canyon, snow colours)",
+      "Two spawns 16.5 studs apart at (8, 16, -259) and (8, 16, -243), at the start of the first (green) world",
+      "Money folder: 4,480 pickup parts in a 175 x 1,051 strip down the centre; Eggs folder: 100 parts in a 116 x 948 strip, so every world has its own egg row on the lane",
+      "Land doors (LandPurchaseEvent) gate each world; teleport unlocks let players jump back",
+      "Bounds look huge (2,292 x 3,749) only because pet showcase models and a 108 x 99 room sit 1,400-2,000 studs away at y -95; the play area is flat (5,489 parts in the 0-25 band)"
+    ],
+    "parts": [
+      "Workspace/Money (pickups, each with a BillboardGui), Eggs, world Region and Platform models, themed props (lollipops, cupcakes, cactus, canyon rocks, pines, clouds), FarmStore, chests, pet showcase rigs",
+      "ServerScriptService: Main (Stats, EventsServer, DoorsServer, RewardsScript, AutoCollect, UpgradePrices), PetSystem, UpgradeServer, Admin_Server, Codes, a withdraw script",
+      "StarterGui Main (shop, boosts) with 247 LocalScripts, many of them per-button copies"
+    ],
+    "needs": [
+      "DataStores (stats, Global_Admin)",
+      "Own game pass and product ids (Passes values, egg product costs), 109 animation ids"
+    ],
+    "risks": [
+      "Client-trusted remote: Rewards.Claim pays money or gems for any reward type with no timer check, so it can be spammed for unlimited currency",
+      "Admin_Server polls the DataStore every 15 s per player and drops the Banned flag on join (bug); its admin list is empty",
+      "Foreign ids: game passes 673468831, 713335433, 790443006 and more; products stored in values",
+      "Perf: 8,250 MeshParts, 635 BillboardGuis (one per pickup), 784 textures, 75 emitters"
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "unsafe - Rewards.Claim trusts the client and pays unlimited currency; also review-level kick/ban and purchase prompts",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the world spine (6 worlds of ~480 x 230 behind land doors), the centre money lane and the per-world egg rows; rebuild every remote server-side",
+    "lessons": [
+      "Simulator worlds: ~480 wide x 200-260 deep, laid end to end behind purchasable doors; 6 worlds fit in ~1,100 studs",
+      "Run a ~175-stud-wide pickup lane down the middle and put each world's eggs on that lane",
+      "Spawn at the start of the first world so the next door is always straight ahead",
+      "Do not give every pickup a BillboardGui (635 here): use one pooled gui or show values on touch",
+      "Keep showcases and storage in ServerStorage, not 2,000 studs away in Workspace"
+    ]
+  },
+
+  "ocean-keyboard-v2": {
+    "title": "Ocean Keyboard v2",
+    "author": "unknown (built on a paid '+1 Speed Template'; pieces credit @FlayoDev, and TopbarPlus and HD Admin by ForeverHD)",
+    "category": "obby",
+    "what": "A '+1 speed' keyboard obby: walk to gain speed, run a ~1,500-stud path of giant keycaps across an ocean, race on a ~4,000-stud walled sky track, then rebirth, hatch brainrot pets and buy treadmills. It is the heaviest file in the batch (218,389 instances) and sits on a paid template plus HD Admin.",
+    "how": [
+      "Ocean plane about 830 x 1,860 studs; the main course is a ~70-stud-wide line of keycap islands running north from the spawn at (-139, -67, 286)",
+      "Keys folder: 15,230 parts over 534 x 1,656 studs (y about -29); every keycap has its own SurfaceGui letter and its own copy of a 37-line script",
+      "A second course floats at y 17,500-17,700 (17.6k studs above spawn): an L-shaped walled track ~120 studs wide and ~4,000 studs long with 51-part gate models along it, used for races",
+      "Visible size 1,584 x 17,929 x 5,173; the densest band is y -75 (14,800 parts); spawn sits at the south end of the ocean",
+      "Hub props are single parts: Shop, Pet, Egg, Trade, SpinWheel, Rebirth, Trophy, SkipStage, WinPad x3, WinMult, Conveyor"
+    ],
+    "parts": [
+      "Workspace/Keys (keycap course), Simulator Icon Pack (156 icon boards), sky race track models, WinPads, Conveyor, Crusher, 'KIT DE SPWAN CAMINADORA ADMINABUSE' (admin treadmill kit)",
+      "Workspace/HD Admin and TopbarPlus; ServerScriptService Components (MainHandler, LeaderboardHandler, DailyRewardServer, TreadmillHandler), CmdrInitializer, AdminPanelScripts, ProfileManager",
+      "StarterGui Main (shop, HUD) and AdminPanelGui; 113 KeyframeSequences (pet idle and walk), 67 animation ids"
+    ],
+    "needs": [
+      "DataStores (ProfileStore plus 7 stores), MessagingService",
+      "Own game pass, product, badge and group ids; an Open Cloud key for gamepass gifting (placeholder in the file)",
+      "Re-upload of 67 animations"
+    ],
+    "risks": [
+      "Remote code: Workspace/HD Admin/Core/MainModule is return require(3239236979)",
+      "Hidden admins by UserId: 8950819332, 2858260819, 9186265436, 10626279987 (admin panel: set stats, reset data, kick, ban, ?global announcements to every server) and 3048364859, 3994739473, 4021679997 (treadmill kit)",
+      "12,436 identical server scripts (one per key) and 13,571 SurfaceGuis: huge load-time and memory cost",
+      "Heavy: 22,600 visible parts, 13,698 MeshParts, 874 WedgeParts, 214 emitters; needs StreamingEnabled and is still too much for phones",
+      "Redistributes a paid template ('Thank you for purchasing this template'); brainrot characters"
+    ],
+    "licence": "No licence text in the pack. The bundled +1 Speed Template README says it was purchased; HD Admin, TopbarPlus, Cmdr and EasyVisuals keep their own terms.",
+    "safety": "unsafe - HD Admin loads its MainModule by asset id (require(3239236979)); hidden UserId admin panel",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: learn the straight keycap path, the far-away sky race track and the hub prop row; build keys as one tagged system (one script, CollectionService)",
+    "blocked": "Never install: HD Admin runs require(3239236979), code its author can change at any time; the place also hides admin UserIds and redistributes a paid template.",
+    "localOnly": true,
+    "lessons": [
+      "One script per mechanic, not per part: tag 12k keys 'InteractiveKey' and drive them from one script",
+      "A keycap path ~70 studs wide and ~1,500 long is a 2-3 minute run at boosted speed",
+      "Put a bonus mode far away vertically (y ~17,600), walled (~120 studs wide), and teleport to it so it never streams in with the hub",
+      "Over ~20k visible parts a map is phone-hostile: keep the hub under 8k",
+      "Letters on keycaps belong in a texture atlas or decals, not 13k SurfaceGuis"
+    ]
+  },
+
+  "punch-simulator": {
+    "title": "Punch Simulator",
+    "author": "unknown (module headers tagged 'Wizernt'; uses Quenty Nevermore and ProfileService)",
+    "category": "simulator",
+    "what": "A full punching simulator with PvP: train strength at 17 training areas, hatch pets from 5 eggs, join clans, trade, spin a wheel, open cases and fight for a king-of-the-hill crown. The hub is a ~900-stud island cluster with the spawn on a central pillar; extra worlds are scattered thousands of studs away.",
+    "how": [
+      "Hub cluster about 900 x 900 studs around (-1,180, -300, -100); a central arena floor about 450 studs across at y -311, ringed by rocks",
+      "Spawn at (-944, -54, -93) on top of a ~200-stud central pillar; the play floor is mostly at y -250 to -300 (1,100+ parts)",
+      "__MAP folders: TrainingAreas 1-17 each paired with a Safezone, KOTH, Eggs (Farm, Desert, Jungle, Toxic, Void), Areas (Spawn, Beach, Nuclear and more), Leaderboards (Time, Strength, Rebirths, Kills, Gems), Interactives (Upgrades, Ranks, Quests, Auras, Discord verification)",
+      "Eight 31-part buildings (60-120 x 82 studs) stand in a ring ~200 studs from the hub centre; Volcano 320 x 379; two portals 104 studs apart",
+      "Other worlds far away: Radioactive Mining Site floating at y +338, rooms and spiral stairs at y -1,200 to -3,775, a tile at z -11,442; this stretches the bounds to 2,211 x 4,108 x 11,946"
+    ],
+    "parts": [
+      "Workspace/__MAP (areas, eggs, training areas, safezones, KOTH, leaderboards, interactives, decor), 3 Image Ad Units, portals, volcano",
+      "ServerScriptService/Server: server-main, Controllers (Player, Orb), Classes (Data, Purchases), ProfileService, a Quenty server-shutdown package",
+      "ReplicatedStorage/Common: Network (one RemoteEvent and one RemoteFunction router), Databases (60 products, 10 game passes, pets, ranks, cases), Loader",
+      "ServerStorage/Tools Fist and Stomp; StarterGui Store and DarkMatterPack"
+    ],
+    "needs": [
+      "DataStores (ProfileService, Clans_001, Join_Codes_001)",
+      "Own 60 product and 10 game pass ids, 4 animations, a Discord verification backend (not included)"
+    ],
+    "risks": [
+      "getfenv(2) in ReplicatedStorage/Loader and the Quenty loader: benign (only reads the caller's script) but never installed by rule",
+      "Client-trusted remotes: S_Damage_Register takes target and damage from the client with no range, cap or cooldown (one-shot anyone outside a safezone); S_Orb_Collect collects any orb uid, including other players' orbs",
+      "PetsFolderManager gives '!givepet' to every player (placeholder pets only); a givePet admin is hard-coded by username (Kurtbatoto11)",
+      "Perf: 923 ParticleEmitters, 3,656 Textures, 119 lights; bounds of 11,946 studs defeat streaming assumptions"
+    ],
+    "licence": "No licence text in the pack. Bundled libraries keep their own licences (Quenty Nevermore MIT, ProfileService).",
+    "safety": "unsafe - getfenv(2) loaders (benign, unsafe by rule) and client-trusted damage and orb remotes",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the ring of training areas with a safezone per station, the egg row, KOTH in the middle and spawn-on-a-pillar; rebuild combat server-authoritative",
+    "blocked": "Never install: getfenv(2) loaders are excluded by rule, and S_Damage_Register lets any client damage any player for any amount.",
+    "lessons": [
+      "Ring the training stations (~60-120 studs each) around the hub at ~200 studs radius so every station is a short walk from spawn",
+      "Give every station near PvP its own safezone volume",
+      "Spawn on a raised central pillar so players see the whole hub before dropping in",
+      "Place extra worlds hundreds of studs away vertically (+338, -3,700) and link them with portals, but keep total bounds sane",
+      "Effects budget: 923 emitters is far too many; keep ~100-200 and disable the ones out of view"
+    ]
+  },
+
+  "simulator-map": {
+    "title": "Simulator Map",
+    "author": null,
+    "category": "simulator",
+    "what": "A bare low-poly simulator hub: a central island with a stepped centrepiece and a Roblox icon statue, six petal-shaped player plots around it, all on a big water plate. Map only, no gameplay, and the cheapest file in the batch at 185 parts.",
+    "how": [
+      "Water plate 1,150 x 1,507 studs; the island cluster is about 420 x 520 in the middle",
+      "Hub about 190 x 240 studs with a stepped square centre (~150 x 150) and the spawn on top at (-9, 48.5, -54)",
+      "Six plots of ~120 x 140 studs radiate around the hub, centres ~170-200 studs from the middle, joined by short bridges (~20 studs long, ~8 wide)",
+      "Heights: island tops between y 25 and 75 (122 parts in 25-50, 54 in 50-75); low-poly rocks and trees in a ring on each plot",
+      "Shops and Upgrades billboards on the hub; 4 'Spawn' parts and Boards folders as game hooks"
+    ],
+    "parts": [
+      "Workspace/MAP: LOW POLY ISLAND models, bridges, floors, grass, rocks, Tree1 and Tree2, Roblox Icon Statue, Water model, ShopsBillboard, UpgradesBillboard, Spawn parts, Boards",
+      "13 one-line ScriptMate leftovers inside HttpService (comments only)"
+    ],
+    "needs": [
+      "Everything: plot ownership, currency, shops, upgrades; the map is a shell"
+    ],
+    "risks": [
+      "The Roblox Icon Statue uses the Roblox logo (brand)",
+      "ScriptMate plugin leftovers in HttpService (harmless comments; delete them)",
+      "Very light: 185 parts, 178 MeshParts from only 16 unique meshes"
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "clean - only 13 one-line comment scripts",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: copy the hub-plus-six-petal plot pattern and its mesh reuse; replace the Roblox statue with an own landmark",
+    "lessons": [
+      "Six plots radiating from a hub at ~170-200 studs centre distance, joined by ~20-stud bridges, give every player the same walk to spawn",
+      "A plot of ~120 x 140 studs fits a ring of resource nodes",
+      "Spawn on the highest hub step so all plots are visible below",
+      "A whole hub can be 185 parts with 16 reused meshes (11 instances per mesh): build kits, not unique props",
+      "A flat water plate hides the map edge for free"
+    ]
+  },
+
+  "steal-a-brainrot": {
+    "title": "Steal a Brainrot Map",
+    "author": null,
+    "category": "tycoon",
+    "what": "A map-only copy of the 'Steal a Brainrot' layout: a fenced rectangular arena with 8 player bases in two rows of four facing a shared central commons, ringed by a terraced forest. There are no game scripts, only a wind effect for the trees.",
+    "how": [
+      "Total 827 x 622 studs; the fenced arena is about 606 x 416, with a forest and cliff belt ~105-110 studs deep around it",
+      "8 bases (Base1-8), each ~69 x 79 studs and ~31 tall, on a ~134-stud pitch (~65-stud gaps), front doors facing the middle",
+      "Central commons ~177 studs wide between the two rows, with dashed lane marks for the conveyor walk; spawn at (-39, 0, -66) in the middle and 3 leaderboards (72 studs wide) next to it",
+      "Each base has a green pad at its front edge on the commons (lock or collect button)",
+      "Flat floor at y 0; terraced cliffs and trees climb to 139 studs at the edges (bands 25-125 hold about 2,000 parts)"
+    ],
+    "parts": [
+      "Workspace/Map (MapBuilds, 100+ models, 1,357 unions of cliffs and trees, clouds), Bases (Base1-8), Light (12 lamp parts), Leaderboards (Money, Rebirths, Steals parts)",
+      "StarterPlayerScripts/WindController with boatbomber's WindShake and Octree; 4 UI sounds without ids"
+    ],
+    "needs": [
+      "The whole game: brainrot conveyor spawner, base locks, stealing, money, data; the leaderboards are empty parts"
+    ],
+    "risks": [
+      "Name and look copy a famous live game (Steal a Brainrot) and its brainrot meme characters",
+      "1,357 UnionOperations: heavy CSG and collision cost; convert to MeshParts or set CollisionFidelity to Box",
+      "60 SpotLights inside the bases"
+    ],
+    "licence": "No licence text in the pack. WindShake is boatbomber's open-source module.",
+    "safety": "clean - only the client WindShake effect (7 modules), no remotes, no ids",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the two-rows-of-four base arena, the commons width and the base pitch; rename and restyle (no brainrot branding)",
+    "lessons": [
+      "8-player base arena: two rows of 4 bases (~70 x 80) on a ~134-stud pitch facing a ~177-stud commons",
+      "Spawn and leaderboards in the dead centre so every base is ~90-200 studs from spawn",
+      "Fence the arena and fill a ~100-stud belt outside it with terraced cliffs and trees to hide the edge",
+      "Put each base's lock or collect pad on the commons edge, where thieves arrive",
+      "Use meshes, not unions, for repeated trees (1,357 unions here)"
+    ]
+  },
+
+  "steal-a-map": {
+    "title": "Steal a ... Map",
+    "author": null,
+    "category": "tycoon",
+    "what": "A map-only 'Steal a ...' template: a semicircular island with a central conveyor running from a spawner gate to a large building, eight two-storey houses for players (four per side) and two shops beside the conveyor. Leaderboard scripts are included but the modules they need are not.",
+    "how": [
+      "Visible size 550 x 516 studs, floor at about y 50-75 (2,111 parts at 50-75, 2,370 at 75-100), water around the island",
+      "Central conveyor 27 studs wide and ~380 long, from a dark spawner gate (north) to a ~400-stud-wide building (south)",
+      "8 houses: footprint ~82 x 49 studs, 4 per side on a ~107-stud pitch, set back ~62 studs from the conveyor edge; two floors (~20-25 studs each) with rows of pet slots, a cash button and a teleport button each",
+      "Shop and RobuxShop stalls face each other across the conveyor at its midpoint, with a teleport pad beside them",
+      "No SpawnLocation: the game puts players at their house"
+    ],
+    "parts": [
+      "Workspace/Map (House 1-7, Base 1, island, trees, rocks), Shops (Shop and RobuxShop with BillboardGuis), Leaderboards (Money, Rebirths, Steals)",
+      "Scripts: GuaranteedRarities and 3 ordered-DataStore leaderboards; ServerStorage is empty, so their modules (Things, Configuration, Numbers, Rarities) are missing"
+    ],
+    "needs": [
+      "Conveyor spawner, stealing, house slots, money and the missing modules; DataStores for the boards"
+    ],
+    "risks": [
+      "Orphaned scripts error on start (missing modules)",
+      "The Robux shop stall expects product ids that are not in the file",
+      "Light: 5,313 parts (4,882 plain Parts), 427 MeshParts, 49 SurfaceLights"
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "clean - 4 scripts (rarity board and 3 leaderboards), no remotes, no ids, no http",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the conveyor spine with houses on both sides and shops at the midpoint; rebuild with own scripts",
+    "lessons": [
+      "Conveyor-spine layout: a 27-stud conveyor down the middle, houses ~62 studs off each side, 4 per side on a ~107-stud pitch",
+      "Put shops at the conveyor midpoint so every player passes them",
+      "Two-storey bases (~20-25 studs per floor) double slot space without widening the map",
+      "Skip the SpawnLocation when every player has a home plot; teleport them there",
+      "A semicircular island of ~550 studs holds 8 players comfortably"
+    ]
+  },
+
+  "tds-map": {
+    "title": "Tower Defense Map",
+    "author": null,
+    "category": "td",
+    "what": "A small hand-built tower defense map sold as a map ('map sell tds'): a 153 x 155-stud grassy plateau with a winding dirt path, a ring of pines, a lake and a beach, plus one R6 NPC rig. Map only, no tower defense logic.",
+    "how": [
+      "Plateau 153 x 155 studs, 56 tall (y 76-133), cliff sides with grass tops and 15-18-stud pine trees around the edge",
+      "Path ~4.5-5 studs wide and ~270 studs long: enters at a rock gate top-left, zig-zags down, crosses the middle, then makes a tall double loop on the right and exits at a rock gate on the right edge",
+      "Open grass between the loops is the tower build space; a hut, a striped tent and a few rocks are the only blockers",
+      "Lake ~80 x 45 studs with a beach along the bottom edge, away from the path",
+      "SpawnLocation left at the origin (0, 0.5, 0), not placed for play"
+    ],
+    "parts": [
+      "2,760 loose Parts directly in Workspace (no folders), 2,900 Welds, one R6 rig with the default Animate script, 2 helper models"
+    ],
+    "needs": [
+      "Path waypoints, enemy spawner, tower placement grid, wave logic; folders and names"
+    ],
+    "risks": [
+      "No organisation: 2,760 loose parts in the Workspace root and 2,900 pointless welds on anchored parts",
+      "Dense: 2,766 plain Parts on 153 x 155 studs (~118 per 1,000 sq studs)",
+      "The rig uses Roblox's public default animation ids (fine)"
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "clean - only the default Animate LocalScript",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the path shape (narrow, long, double loop around a central build area) and the plateau framing; rebuild in folders with waypoint parts",
+    "lessons": [
+      "TD path ~4-5 studs wide and ~270 studs long on a ~150-stud square plateau (path length ~1.8x the map width)",
+      "Loop the path around open grass so a tower in the middle covers two or three passes",
+      "Mark entrance and exit with gates on different edges",
+      "Keep water and decor off the path and the build space; use the edges",
+      "Group parts into Path, Terrain, Decor and Waypoints folders, and drop welds on anchored parts"
+    ]
+  },
+
+  "throw-food-animals": {
+    "title": "Throw Food for Animals",
+    "author": null,
+    "category": "simulator",
+    "what": "A map pack for a throw-for-distance simulator: a lobby with machines, a row of player plots, and a 4,400-stud throwing lane split into ~15 coloured biome bands inside a canyon. Assets only, no scripts, with many SurfaceGui and BillboardGui signs ready to wire.",
+    "how": [
+      "Lane: the Zones folder is 360 x 242 x 4,405 studs, running -Z from the lobby; the floor is ~215 studs wide with a ~95-stud darker centre strip; canyon walls stand 120-190 studs tall",
+      "About 15 biome bands (orange, blue, teal, purple, red, grey, white, green, lavender, pink...), each ~200-470 studs long, so distance reads by colour",
+      "Lobby 410 x 278 studs at the lane start with the spawn at (0, 1, 0); the Machines cluster (168 x 51) beside it: ThrowPad, SeedRollMachine, FuseMachine, SellArea, EventCountdown",
+      "Plots row 938 x 445 studs (~14 plots) next to the lobby; Leaderboards (39 wide) by the machines; Decorations 416 x 275",
+      "Height bands: floor tiles at -25 to 0 (about 9,500 parts), walls and props up to 225"
+    ],
+    "parts": [
+      "MapPack/Zones (lane and canyon), Plots, Machines (throw pad, seed roll with upgrade board, fuse, sell booth, countdown), Decorations, Lobby (Aura & Trail Shop, GroupRewardChest), Leaderboards",
+      "26 GUIs (SurfaceGui and BillboardGui) styled with UIStroke and UIGradient"
+    ],
+    "needs": [
+      "All game code (throw physics, distance, food, animals, seeds, selling, plots)",
+      "Product ids for the aura shop and group chest"
+    ],
+    "risks": [
+      "Heavy: 19,135 parts and 50,754 Textures (several per part) over a 4,778-stud length; needs StreamingEnabled and far fewer textures for phones",
+      "No scripts, no ids"
+    ],
+    "licence": "No licence text in the pack.",
+    "safety": "clean - assets only, no scripts",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the colour-banded distance lane, the lobby-machines-plots cluster and the GUI sign styles; rebuild the lane with far fewer parts and textures",
+    "lessons": [
+      "Distance lane: ~215 studs wide, ~4,400 long, ~15 colour bands of 200-470 studs so players read distance at a glance",
+      "Cluster lobby, machines and plots within ~400 studs of spawn; the lane is the only long axis",
+      "Canyon walls 120-190 studs tall frame a long lane and hide the void",
+      "Use one tiled MaterialVariant per band instead of textures on every face (50k textures here)",
+      "Long lanes need StreamingEnabled; keep the lobby area under 8k visible parts"
+    ]
+  },
+
+  "type-or-die": {
+    "title": "Type or Die",
+    "author": "unknown seller (Discord invite in the README)",
+    "category": "party",
+    "what": "A paid, complete round-based typing game (v1.1): players vote on difficulty, spell words to stack blocks on their own tower while lava rises, and the last tower standing wins; the lobby has pets, block skins, animations and a troll shop. Small and clean: a ~300-stud lobby island with an arena pit and a separate voting island.",
+    "how": [
+      "Lobby island ~300 x 300 studs (green top on a sand rim) with a 124 x 124 arena pit in the middle (ArenaHalfSize 62) behind four invisible PitBarrier walls",
+      "Spawn at (0, 0.5, 91), 91 studs south of the pit centre",
+      "VotingArea island 420 studs north (centre z -420, 250 x 250 model) with 3 vote pads of 26 x 22 (easy, medium, hard)",
+      "Arena rules from GameConfig: tower footprint 7 studs, blocks 3 studs high, tower spacing 15, 6 towers per row (12-18 players fill it), 3 start blocks, lava rises in 1.6 s",
+      "Lobby furniture: 17 block-skin stands in a row, two columns of 6 pedestals beside the pit, shop stalls and gold-framed arches (~50 x 40) on the north edge, a top-3 podium; clouds around",
+      "Visible: 520 parts and 0 MeshParts (1,708 parts in total with hidden ones); shapes come from 268 WedgeParts and 638 SpecialMeshes"
+    ],
+    "parts": [
+      "Workspace/Lobby (Gameplay podium, Environment with RewardsAndPets, PitBarrier) and VotingArea",
+      "ServerScriptService/Server: Main plus 21 services (Round, Voting, Word, Answer, Tower, Lava, Power, Robux, Shop, Data, Pet...); ServerStorage/TypeOrDieCore (Match, word lists, troll words)",
+      "ReplicatedStorage/Shared configs (Game, Economy, Product, Difficulty, UI theme) and 16 client controllers",
+      "Zip extras: documentation (index.html), game pass and product icons"
+    ],
+    "needs": [
+      "Publish and enable Studio access to API services for DataStores",
+      "Own 3 game passes and 15 products in ProductConfig; 2+ players (SR_StudioBots attribute for Studio tests)"
+    ],
+    "risks": [
+      "ProductConfig ships with filled ids (2063021581, 3724285960...), not the 0 placeholders the README promises: replace all 18",
+      "Paid product: local only, never commit or publish; the README carries a private buyer tag",
+      "Kick on data-load failure (intended)"
+    ],
+    "licence": "Paid product ('Thank you for purchasing Type or Die!'); no reuse terms are written, so treat it as no-redistribution: local only.",
+    "safety": "review - server-authoritative (answers checked on the server, receipts recorded by PurchaseId); only foreign product ids and kick-on-data-failure",
+    "decision": "study-only - layout study and kitbash, never shipped 1:1: take the lobby-with-arena-pit plus separate voting island and the tower grid numbers; the code is the best-structured in the batch to learn from",
+    "localOnly": true,
+    "lessons": [
+      "Round-based lobby: a ~300-stud island, an arena pit of ~124 studs in the middle behind invisible walls, a voting island ~420 studs away",
+      "Tower grid: 7-stud footprint, 15-stud spacing, 6 per row; 12-18 players per arena",
+      "Vote pads of 26 x 22 studs, three in a row, colour-coded by difficulty",
+      "Spawn ~90 studs from the arena so the lobby is seen first, then teleport into rounds",
+      "Keep every Robux id in one config module, with 0 meaning not created yet"
+    ]
+  }
+}

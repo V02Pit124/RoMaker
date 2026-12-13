@@ -1,0 +1,754 @@
+{
+  "directional-walk": {
+    "title": "Directional Walk and Run",
+    "author": null,
+    "category": "movement",
+    "what": "Replaces forward-only walking with four-direction walk and run clips (forward, back, left, right) that blend as the player strafes, plus a toggle sprint. The server owns WalkSpeed; the owning client plays the clips at once with no round trip.",
+    "how": [
+      "Server Script (inside the model) creates RemoteEvent ReplicatedStorage.DirectionalWalkRunDemo_Input, creates the Animator on the server so client-played tracks replicate, and clones the LocalScript Client plus the SETUP folder into every character.",
+      "The remote accepts only 'Sprint' (boolean) and 'Intent' (Vector3 move direction, dropped if NaN or magnitude > 1.25). No server rate limit, but the client only sends on a change >= 0.035 or every 0.15 s.",
+      "Server eases Humanoid.WalkSpeed toward 12 (walk), 26 (sprint) or 2 (idle) with alpha = 1 - exp(-3.5*dt); sprinting backwards (dot < -0.5) is x0.75; sprint is cancelled when seated.",
+      "Client classifies MoveDirection against the root look/right vectors with hysteresis (enter at dot 0.5, keep at 0.42), waits 0.065 s before changing direction and 0.10 s before walk/run switches, goes idle after 0.09 s under 1.5 studs/s, ignores Freefall shorter than 0.12 s.",
+      "Crossfades with AdjustWeight (0.27 s between clips, 0.24 s start, 0.20 s stop, 0.08 s when airborne) instead of Stop/Play; run clips play at 0.75 speed; stock looping tracks at Movement priority or lower are stopped while its Action-priority clip plays.",
+      "Input: Left/Right Ctrl and gamepad L3 toggle sprint via ContextActionService at High+100 priority; mobile gets a CAS touch button titled RUN / RUN ON."
+    ],
+    "parts": [
+      "Model DirectionalWalkRunDemo > Script Server > LocalScript Client",
+      "Folder SETUP > ModuleScript AnimationIds (8 rbxassetid strings)",
+      "Folder AnimationSaves: 8 R6 KeyframeSequences (WalkForward 0.83 s, Walk Back/Left/Right 1.17 s, Run x4 0.53 s, Sound markers)"
+    ],
+    "install": [
+      { "from": "DirectionalWalkRunDemo", "to": "ServerScriptService" }
+    ],
+    "needs": [
+      "R6 clips only (poses use Torso, Left Arm...); an R15 game needs 8 new R15 directional clips. The code itself is rig-agnostic.",
+      "The 8 animation ids belong to the author: re-publish the KeyframeSequences under the owner and paste the new ids into SETUP/AnimationIds.",
+      "Keeps the default Animate for idle, jump, climb and swim."
+    ],
+    "risks": [
+      "Clean and server-authoritative for speed; client-owned character physics is normal.",
+      "Overlaps CharacterAnims: both set walk/run, and its stock-track suppression would also stop CharacterAnims' walk/run while strafing.",
+      "RunLeft/RunRight KeyframeSequences are saved with Priority=1000 (odd value; the script forces Action anyway).",
+      "WALK_SPEED/SPRINT_SPEED are duplicated in the server and client scripts; change both.",
+      "Intent remote has no server rate limit (cheap, low impact)."
+    ],
+    "licence": "No licence text in the pack (the SETUP comment only asks you to re-publish the clips under your own account).",
+    "safety": "clean - no HTTP or dynamic code; the only remote is type- and magnitude-checked and the server decides WalkSpeed.",
+    "decision": "rewrite - port its blending and hysteresis into CharacterAnims (directional mode) and a RoMaker Sprint system with R15 clips; the code is good but the clips are R6.",
+    "lessons": [
+      "Crossfade by AdjustWeight(target, 0.27) on already-playing looped tracks and only Stop() a track once WeightCurrent <= 0.01; quick A->B->A reversals never pop.",
+      "Use hysteresis for direction (enter dot 0.5, keep 0.42) plus a 0.065 s direction settle and a 0.10 s walk/run settle so clips don't flap at thresholds.",
+      "Let the server own WalkSpeed and ease it with 1 - exp(-3.5*dt); the client sends intent only (a boolean and a clamped Vector3).",
+      "Ignore Freefall shorter than 0.12 s so stairs and bumps don't cut the locomotion clip.",
+      "Create the Animator on the server so client-played tracks replicate to everyone."
+    ]
+  },
+  "flight-r15": {
+    "author": "SKATER STUDIOS (ForgeVFX module by zilibobi)",
+    "category": "movement",
+    "what": "Toggleable superhero flight for R15: hover, camera-directed cruise and boost, ascend/descend, brake, barrel roll, auto-landing and wall-impact knockback, with limb trails, speed-line screen effects, FOV punches, camera shake and wind sound.",
+    "how": [
+      "Client LocalScript Flight (StarterCharacterScripts) does all movement: Humanoid state Physics (Jumping, Climbing, GettingUp, FallingDown, Ragdoll disabled), one Attachment + LinearVelocity (World, Vector mode, MaxForce inf) + AlignOrientation (OneAttachment, responsiveness 30, 85 during barrel roll), all held in a Trove that is cleaned on landing and death.",
+      "Velocity is a damped spring: cruise 100, boost 200, smooth time 0.22 s (0.16 boost, 0.30 stopping), launch impulse +26 up; diving adds up to 65% speed, climbing costs up to 40%.",
+      "Bank spring max 38 deg (11 deg per unit turn rate, freq 2.6, damping 0.55), pitch max 55 deg (89 deg when ascending), plus turbulence and sway; barrel roll 1 s at 260 speed, 2 s cooldown.",
+      "Auto-land within 4 studs of ground (raycast) after 0.6 s airborne; impact = 3 frames moving under 35% of the commanded speed above 55 studs/s, then knockback 45.",
+      "Camera: FOV 40-100 driven by speed, +22 launch punch, roll 0.65x bank, shake above 15 studs/s.",
+      "Server Script (cloned into each character) only flips VFX attributes through Net remotes FlightTrailSet / FlightFloatVFXSet / FlightForwardVFXSet / FlightTrailBurst, with an owner check, type check and per-second rate limit; other clients draw trails from those attributes.",
+      "Input Action System: V toggle (gamepad Y), Space ascend (R1), LeftCtrl descend (L1), LeftShift boost (L2), E barrel roll (X), Q brake (R2); mobile: hold the jump button 0.21 s to take off, double-tap within 0.3 s to stop."
+    ],
+    "parts": [
+      "ReplicatedStorage > Net (ModuleScript; the server creates RE/<name> RemoteEvents under it)",
+      "StarterCharacterScripts > Flight (LocalScript): Modules (Config with Inputs/Physics/Camera/VFX, AnimationIDs, SoundIDs, ForgeVFX, Trails, BarrelRoll, DampedSpring, ScreenEffect, VFXReplication, InputActionService, Preload), Packages (Trove, Signal, Spring, Shake, Log), Screens and FX particle parts, Scripts > Server",
+      "Workspace > Flight Animations: R15 rig with Fly Idle and Fly Forward KeyframeSequences"
+    ],
+    "install": [
+      { "from": "SKATERSTUDIOS FREE Flight System/ReplicatedStorage/Net", "to": "ReplicatedStorage" },
+      { "from": "SKATERSTUDIOS FREE Flight System/StarterCharacterScripts/Flight", "to": "StarterCharacterScripts" },
+      { "from": "SKATERSTUDIOS FREE Flight System/Workspace/Flight Animations", "to": "Workspace" }
+    ],
+    "needs": [
+      "R15 clips; ids 111789064955259 and 131685175167065 are the author's - re-publish the two KeyframeSequences and edit Modules/AnimationIDs.",
+      "Sounds 596046130 (wind) and 14950556619 (launch/boost/land).",
+      "Current Studio: Luau const and the Input Action System (InputContext/InputAction/InputBinding)."
+    ],
+    "risks": [
+      "Flight is client-owned physics (normal for characters), but nothing on the server decides who may fly; gate it with a server attribute or gamepass in a real game.",
+      "Large: about 16,400 lines, mostly ForgeVFX (Promise, lightning, mesh effects) used for a few trails and screen lines.",
+      "No deprecated movers; cleanup through Trove on death is good.",
+      "Mutes the character's own sounds every frame while flying."
+    ],
+    "licence": "No licence text for the SkaterStudios code. ForgeVFX is VFX-DL 1.1 (copyleft, Roblox experiences only), 'not when loaded by any Roblox Studio plugin or other developer tool'. Signal is MIT.",
+    "safety": "clean - remotes only flip VFX flags with owner check, type check and rate limit; no HTTP or dynamic code.",
+    "decision": "rewrite - the best flight reference in the wave; build a lean RoMaker Flight with the same movers and numbers, a server permission attribute and R15 clips, without the 10k-line VFX library and its tool-restricted licence.",
+    "lessons": [
+      "Drive flight with one Attachment + LinearVelocity (MaxForce inf, World) + AlignOrientation (responsiveness 30) in Physics state; put every created instance and state change in a Trove so landing or death undoes it.",
+      "Smooth velocity with a spring (smooth time 0.22 s cruise, 0.16 s boost, 0.30 s stop) instead of tweens.",
+      "Make speed feel physical: dive +65%, climb -40%, bank up to 38 deg from turn rate, FOV punch +22 on launch.",
+      "Detect crashes as 3 frames below 35% of the commanded speed (above 55) and knock back 45, no extra wall raycasts.",
+      "On mobile, bind to the existing TouchGui JumpButton (InputBinding.UIButton): hold 0.21 s to fly, double-tap to stop."
+    ]
+  },
+  "flight-r6": {
+    "author": null,
+    "category": "movement",
+    "what": "Minimal R6 flight: press F to toggle; the character hovers and flies where the camera looks at 90 studs/s with idle and fly animations, wind sound and FOV 70 -> 85.",
+    "how": [
+      "One LocalScript; per character it clones a BodyVelocity and BodyGyro, sets Humanoid state Physics and disables Running, Climbing, FallingDown and Freefall states while flying.",
+      "Every RenderStepped: BodyGyro.CFrame = camera CFrame, plus a new 0.3 s Tween of BodyVelocity.Velocity to moveDirection x 90 and a new 0.5 s FOV tween (85 moving, 70 hovering).",
+      "Direction is Humanoid.MoveDirection re-projected into camera space, so looking up or down climbs or dives; there are no ascend/descend keys.",
+      "The character attribute Flying is set on the client only (doesn't replicate)."
+    ],
+    "parts": [
+      "LocalScript Flight with BodyVelocity, BodyGyro, Sound Wind, Animations 'Flying Idle' and 'Flying Movement', KeyframeSequence 'Flying Movement' (R6)"
+    ],
+    "install": [
+      { "from": "Flight", "to": "StarterPlayerScripts" }
+    ],
+    "needs": [
+      "R6 only (the KeyframeSequence poses R6 limbs).",
+      "Animation ids 131254122960856 and 126411819442687 are the author's; only 'Flying Movement' is included as a KeyframeSequence, the idle must be remade.",
+      "Sound 3308152153."
+    ],
+    "risks": [
+      "Deprecated BodyVelocity and BodyGyro.",
+      "Creates two new Tweens every frame (about 120 per second): wasteful and jittery.",
+      "The InputBegan connection is never disconnected, so each respawn adds another listener (leak).",
+      "No mobile or gamepad toggle; no server gating (client-owned physics, anyone can fly).",
+      "Stops every playing animation track when flight starts."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - single client script, no remotes, network calls or dynamic code.",
+    "decision": "exclude - deprecated movers, per-frame tween spam and no mobile; flight-r15 covers the same feature far better.",
+    "lessons": [
+      "Re-project MoveDirection into camera space so W flies where the camera looks (simple 3D flight with no extra keys).",
+      "Swap hover/fly clips on input magnitude and pair them with an FOV change (70 -> 85) for a cheap speed feel.",
+      "Never create Tweens inside RenderStepped; update a spring or one persistent mover instead."
+    ]
+  },
+  "sprint-stamina": {
+    "author": null,
+    "category": "movement",
+    "what": "Double-tap W to sprint (WalkSpeed 16 -> 22) with a run animation; stamina drains while sprinting and refills after a short pause, shown as a small vertical bar beside the character that turns yellow, then red.",
+    "how": [
+      "All client-side: LocalScript Run (StarterCharacterScripts) starts a sprint when W is pressed twice within 0.2 s and stops it when W is released; RunClient (ModuleScript in ReplicatedStorage) sets WalkSpeed 22/16 and a Heartbeat loop updates the character attribute 'stamina'.",
+      "Stamina 100 max, drain 10/s (10 s of sprint), regen 20/s after a 1 s delay (Settings module); reaching 0 ends the sprint.",
+      "StaminaBar tweens a BillboardGui bar (0.2 s Quint) and recolours it: red <= 30, yellow <= 55, blue gradient above.",
+      "ReplicatedFirst/preload preloads every Animation in the game with ContentProvider:PreloadAsync.",
+      "No mobile or gamepad input; no server script."
+    ],
+    "parts": [
+      "ReplicatedStorage > Modules > Shared > HelperFunctions; Modules > Run > RunClient (+ Animation Run) and Settings",
+      "StarterCharacterScripts > BillboardGui Stamina and LocalScript Run > ModuleScript StaminaBar",
+      "StarterGui > ScreenGui Info (label 'W + W - Sprint'); ReplicatedFirst > LocalScript preload; Workspace > Map test blocks"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage" },
+      { "from": "StarterPlayer/StarterCharacterScripts/Stamina", "to": "StarterCharacterScripts" },
+      { "from": "StarterPlayer/StarterCharacterScripts/Run", "to": "StarterCharacterScripts" },
+      { "from": "StarterGui/Info", "to": "StarterGui" }
+    ],
+    "needs": [
+      "Run animation 137454594998955 is the author's and not included as a KeyframeSequence; supply your own.",
+      "Works on R6 and R15 (no rig-specific code)."
+    ],
+    "risks": [
+      "Client-only WalkSpeed and stamina: the attribute is set on the client, so other players see a full bar and the server knows nothing.",
+      "LoadAnimation runs again on every sprint (tracks pile up), and StopAllAnimations stops every track except three names, killing tool and emote animations.",
+      "RunClient caches Character/Humanoid when first required and re-fetches with CharacterAdded:Wait() inside Heartbeat.",
+      "No mobile or gamepad sprint."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - client-only, no remotes or dynamic code.",
+    "decision": "rewrite - sprint plus stamina is needed in most games, but this one is client-only and buggy; build a server-owned RoMaker Sprint/Stamina system (with directional-walk's server WalkSpeed approach).",
+    "lessons": [
+      "Stamina numbers that feel right: 100 max, drain 10/s, regen 20/s after a 1 s delay (10 s sprint, 5 s refill).",
+      "Colour thresholds (<= 55 yellow, <= 30 red) with a 0.2 s Quint tween make the bar readable at a glance.",
+      "Load each AnimationTrack once per character and stop only your own track, never every playing track.",
+      "Double-tap detection = two presses within 0.2 s; always also offer a hold key and a mobile button."
+    ]
+  },
+  "ctrl-sprint": {
+    "author": null,
+    "category": "movement",
+    "what": "Hold Left Ctrl (or the on-screen RUN button on touch devices) to walk at 25 instead of 16.",
+    "how": [
+      "One LocalScript inside a ScreenGui: InputBegan/InputEnded on LeftControl set Humanoid.WalkSpeed to 25/16; the TextButton's MouseButton1Down/Up do the same.",
+      "TextButton.Visible = UserInputService.TouchEnabled.",
+      "No animation, stamina, FOV change or server script."
+    ],
+    "parts": [
+      "StarterGui > ScreenGui > Frame (RUN TextButton with UIStroke and corners) + LocalScript Run",
+      "Workspace baseplate and spawn (template place)"
+    ],
+    "install": [
+      { "from": "StarterGui/ScreenGui", "to": "StarterGui" }
+    ],
+    "needs": [
+      "Any rig; nothing else."
+    ],
+    "risks": [
+      "The parent Frame is saved with Visible=false, so the mobile button never appears and touch players can't sprint.",
+      "Client-only WalkSpeed; the hard-coded 16 ignores the game's own walk speed.",
+      "Unused variable Keycode and a global function Toggle."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - a 41-line client script with no remotes.",
+    "decision": "exclude - trivial and broken on mobile; the RoMaker Sprint rewrite replaces it.",
+    "lessons": [
+      "Show touch buttons by device (TouchEnabled), but check that every parent in the chain is visible too.",
+      "Restore the speed the game configured (StarterPlayer.CharacterWalkSpeed or an attribute), not a hard-coded 16."
+    ]
+  },
+  "wall-run-r6": {
+    "author": "SKATER STUDIOS",
+    "category": "traversal",
+    "what": "Hold jump next to a wall while airborne to run along it with a left or right wall-run animation, camera tilt and limb trails; release jump to kick off in a wall jump.",
+    "how": [
+      "Client-only LocalScript Wallrun (StarterCharacterScripts). Raycaster casts 3 side rays (root, +-1.25 studs forward/back) 4 studs left and right; a hit counts as a wall when |normal.Y| <= 0.35.",
+      "Start needs: jump held >= 0.15 s, >= 6 studs above ground, 0.25 s since the last run, not swimming, climbing or seated.",
+      "While running: WalkSpeed 0, AutoRotate off, every character part CanCollide=false, LinearVelocity (World, MaxForce inf) along the wall tangent at 30 plus a PID (Kp 14, Ki 0, Kd 3, clamp 40) holding the root 2 studs off the wall, AlignOrientation responsiveness 35; ends when the side ray misses or ground is within 3.5 studs after 0.2 s.",
+      "Wall jump on release: velocity = normal x 60 + up x 75 + tangent x 15 (50% of run speed), plays Wall Jump Left/Right.",
+      "Camera tilts 20 deg away from the wall, FOV +5, tilt impulse and shake on the jump; footstep sounds come from animation markers.",
+      "Input Action System: Space or gamepad A; mobile binds the TouchGui JumpButton through InputBinding.UIButton."
+    ],
+    "parts": [
+      "StarterCharacterScripts > Wallrun (LocalScript): Modules (Config, Raycaster, Sounds, Trails), Packages (PID, Spring, Shake, Signal, Trove, Log), Animations folder (4 Animation objects)",
+      "Workspace > Wall Run Animations (R6 rig with 4 KeyframeSequences) and a test wall Part"
+    ],
+    "install": [
+      { "from": "SKATER STUDIOS - R6 Wall Run/StarterCharacterScripts/Wallrun", "to": "StarterCharacterScripts" },
+      { "from": "SKATER STUDIOS - R6 Wall Run/Workspace/Wall Run Animations", "to": "Workspace" }
+    ],
+    "needs": [
+      "R6 only: trail limbs and clips use Right Arm, Left Leg etc.",
+      "4 animation ids (131232629152198, 137711855043043, 111048455288189, 99302485980949) are the author's; re-publish from AnimSaves.",
+      "Sounds 121436847518438, 14950556619, 18640055913; walls tall enough to start 6 studs above the floor."
+    ],
+    "risks": [
+      "Client-owned physics (normal); no server involvement at all.",
+      "Turns off CanCollide on every character part during the run, so thin walls and corners can be clipped through.",
+      "Trails and camera effects are local only: others see the replicated animation but no trails.",
+      "Logs every run start through the Log package (noisy output)."
+    ],
+    "licence": "No licence text for the system; the bundled Signal package is MIT.",
+    "safety": "clean - no remotes, no HTTP (the Log package only uses JSONEncode), no dynamic code.",
+    "decision": "rewrite - excellent physics (PID snap plus LinearVelocity) but R6 and client-only; merge with wall-climb-r15 into an R15 RoMaker Parkour module.",
+    "lessons": [
+      "Wall test = 3 parallel side rays (+-1.25 studs) of 4 studs, accept |normal.Y| <= 0.35, use the nearest hit.",
+      "Hold the wall distance with a PID on the normal axis (Kp 14, Kd 3, clamp 40) added to a tangent LinearVelocity of 30, smoothed by a 0.08 s spring.",
+      "Gate the start on a 0.15 s hold, >= 6 studs off the ground and a 0.25 s re-attach cooldown so it never triggers by accident.",
+      "Wall jump vector: 60 out + 75 up + 50% of run speed forward.",
+      "A 20 deg camera tilt away from the wall and +5 FOV sell speed cheaply."
+    ]
+  },
+  "wall-climb-r15": {
+    "author": "SKATER STUDIOS",
+    "category": "traversal",
+    "what": "Press jump facing a wall to grab and climb it in four directions, shimmy along ledges, hang, vault over the top and kick off, with R15 climb, ledge and vault animations and subtle camera FOV, tilt and sway.",
+    "how": [
+      "Client-only: LocalScript Climbing (StarterPlayerScripts) observes the local character and builds ClimbController, LedgeController and CameraController sharing one WallAttachment, all cleaned by a Maid linked to the character.",
+      "WallAttachment anchors the HumanoidRootPart, sets Physics state and AutoRotate off, moves a target CFrame and lerps the root toward it with alpha 1 - exp(-20*dt); detaching unanchors, sets Freefall and an optional velocity.",
+      "Climb: detect within 3.5 studs, facing cone dot 0.5, surfaces up to about 53 deg off horizontal, wall offset 1 stud, 6 studs/s, inner/outer corner wrapping, 0.35 s exit cooldown, kick-off 24 out + 14 up.",
+      "Ledge: scans 5 studs up and 8 forward, grab height 1.5-4.5, hang drop 1.85, shimmy 4 studs/s; vault plays at 1.4x with a Sequencer event at frame 10; grabbing from above only when looking down (dot 0.35).",
+      "Input Action System context (priority 2000): Space/ButtonA toggles, WASD/arrows/D-pad move with a newest-key-wins stack; touch uses JumpRequest (debounced) and the thumbstick via MoveDirection (deadzone 0.3).",
+      "Blockers: character attributes Stunned/Ragdolled/Downed/NoClimb; part attribute Climbable=false or CollectionService tag NoClimb."
+    ],
+    "parts": [
+      "StarterPlayerScripts > Climbing (LocalScript) > Modules (Controllers; Shared: AssetIDs, Util, Configuration with Keybinds/Climb/Ledge/Camera, Blockers, WallAttachment, Sequencer, InputActions; Observer) and Packages (Maid, Observers, Signal)",
+      "Workspace > Climbing Animations (3 R15 rigs, 10 KeyframeSequences) and Mini Map (test walls)"
+    ],
+    "install": [
+      { "from": "StarterPlayer/StarterPlayerScripts/Climbing", "to": "StarterPlayerScripts" },
+      { "from": "Workspace/Climbing Animations", "to": "Workspace" },
+      { "from": "Workspace/Mini Map", "to": "Workspace" }
+    ],
+    "needs": [
+      "R15 clips (climb idle/up/down/left/right, ledge hold/left/right, vault left/right); the ids in AssetIDs are the author's, re-publish from the included rigs.",
+      "Current Studio: string require ('@self/...'), Luau const and the Input Action System.",
+      "Walls with flat faces and ledges to test (Mini Map)."
+    ],
+    "risks": [
+      "Anchors the root on the client and moves it by CFrame; client-side Anchored does not replicate, so other players may see the climber frozen or snapping - test with 2 players and prefer AlignPosition/AlignOrientation.",
+      "Client-only with no server rules (normal for movement); the server can only veto climbing through the blocker attributes.",
+      "Good cleanup: Maid linked to the character, Died stops both controllers."
+    ],
+    "licence": "No licence text; header says 'Made by SKATER STUDIOS'; Sequencer credited to @asphyxihe and @lowspades; Signal is MIT.",
+    "safety": "clean - client-only, no remotes, network calls or dynamic code.",
+    "decision": "rewrite - the most complete climb/ledge/vault logic and already R15, but swap root anchoring for constraint movement and merge with wall-run into a RoMaker Parkour module.",
+    "lessons": [
+      "Separate gameplay from visuals: move a target CFrame at full speed and ease the root toward it with 1 - exp(-20*dt).",
+      "Write thresholds as cosines: facing 0.5 (60 deg), max surface tilt 0.6, ledge top normal >= 0.7.",
+      "Probe a ledge at several approach distances (0.3, 0.7, 1.2, 1.8, 2.5 studs) instead of one fixed distance.",
+      "Expose blockers as attributes and tags (NoClimb, Climbable=false, Stunned) so other systems can veto movement.",
+      "Keep a stack of held directions so the newest key wins instead of opposite keys cancelling out."
+    ]
+  },
+  "wall-walk": {
+    "title": "Naruto Wall Walk (chakra feet gravity controller)",
+    "author": "Unknown pack author; bundles EgoMoose's GravityController",
+    "category": "traversal",
+    "what": "Naruto-style chakra feet: press B to toggle walking on walls and ceilings (gravity follows the surface under you) with blue foot particles, and Z for a chakra super jump. It also ships a sprint, a smooth shift lock, procedural head/torso look and a custom Animate.",
+    "how": [
+      "EgoMoose's GravityController (ReplicatedStorage) replaces humanoid gravity: VectorForce = g*mass*(worldUp - gravityUp) plus a walk force toward WalkSpeed, BodyGyro aligns the body, plus a collider part and camera modifier; bound with BindToRenderStep at Input+1. It needs the bundled modified PlayerScriptsLoader and Animate.",
+      "WallWalk (StarterCharacterScripts) sets GetGravityUp: with chakra feet on, 1 centre ray (25 studs) + 24 angled down rays + 9 feeler rays, hit normals averaged (angle weight 0.25 + 0.75*|cos t|, feelers x8); parts named 'Water' count as flat ground.",
+      "ChakraJump (StarterPlayerScripts): Z, 2 s cooldown, flips gravity to -up x 1.8 for 0.25 s.",
+      "Sprint LocalScript: LeftShift -> WalkSpeed 35 with a run animation. Aesthetics hide every CoreGui except chat and hide the mouse cursor.",
+      "AnimateWork/Camerawork fires ReplicatedStorage.OnServer every 0.1 s with camera CFrame and movement data, but no such remote or server script exists in the pack."
+    ],
+    "parts": [
+      "ReplicatedStorage: GravityController (InitObjects with BodyGyro/VectorForce, CameraModifier, StateTracker, AnimationHandler, LICENSE), DrawClass, AnimationSettings, VFX > ChakraFeet",
+      "StarterPlayerScripts: PlayerScriptsLoader (modified), RbxCharacterSounds, ChakraJump",
+      "StarterCharacterScripts: WallWalk, Animate (R6/R15 modules), Customized ShiftLock, AnimateWork (Camerawork, Mainwork)",
+      "StarterGui: Sprint, Aesthetics (CoreGui, CursorDisable), disabled 'Place me in StarterGUI'; StarterPlayer > StarterCharacter (R6 model); Workspace test models"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/GravityController", "to": "ReplicatedStorage" },
+      { "from": "ReplicatedStorage/DrawClass", "to": "ReplicatedStorage" },
+      { "from": "ReplicatedStorage/VFX", "to": "ReplicatedStorage" },
+      { "from": "StarterPlayer/StarterPlayerScripts/PlayerScriptsLoader", "to": "StarterPlayerScripts" },
+      { "from": "StarterPlayer/StarterPlayerScripts/ChakraJump", "to": "StarterPlayerScripts" },
+      { "from": "StarterPlayer/StarterCharacterScripts/WallWalk", "to": "StarterCharacterScripts" },
+      { "from": "StarterPlayer/StarterCharacterScripts/Animate", "to": "StarterCharacterScripts" }
+    ],
+    "needs": [
+      "R6: chakra feet look for Left Leg/Right Leg, Mainwork waits for Torso/RootJoint, the StarterCharacter is R6.",
+      "Author-owned animation ids (run 89651256350359, walk 77852689958686 and others); no KeyframeSequences included.",
+      "Replaces the default PlayerScriptsLoader and Animate."
+    ],
+    "risks": [
+      "Incomplete: Camerawork waits forever for a missing 'OnServer' RemoteEvent (the server half is not in the pack).",
+      "Hides all CoreGui except chat and hides the mouse cursor for the whole game.",
+      "ChakraJump creates a second GravityController bound to the first character only (breaks after respawn); deprecated Ray.new/FindPartOnRayWithIgnoreList, BodyGyro, tick(), wait(), :connect.",
+      "Chakra VFX are created on the client only, so others don't see them; no mobile toggle for B/Z.",
+      "Its own Animate conflicts with CharacterAnims."
+    ],
+    "licence": "GravityController is MIT ('Copyright (c) 2020 EgoMoose'); one run script asks for credit to 'baffled'; no licence for the rest.",
+    "safety": "clean - client-only, no network calls or dynamic code; the missing remote is a bug, not a risk.",
+    "decision": "study-only - the surface-gravity technique is worth learning, but the pack is an R6 kitchen sink with a missing server part and game-wide UI side effects.",
+    "lessons": [
+      "Surface normal for wall walking: average a centre ray, a ring of 24 angled down rays and 9 feelers, weight by 0.25 + 0.75*|cos t| (feelers x8) so corners blend smoothly.",
+      "Custom gravity = VectorForce of g*mass*(worldUp - gravityUp) plus a walk force toward WalkSpeed * moveDir.",
+      "Treat named surfaces (Water) as flat so the player stays upright on them.",
+      "Always ship the server half of any remote a client waits for; WaitForChild without a timeout hangs silently."
+    ]
+  },
+  "swim": {
+    "author": "SKATER STUDIOS (@skaterstudios)",
+    "category": "traversal",
+    "what": "Custom R15 swimming: tagged water volumes become terrain water; underwater the player swims in 3D toward the camera with idle, forward and dive animations, rises with jump, leaps out at the surface and holds their breath with a bar (then drowns), with underwater tint, vignette, bubbles, motes, trails and muffled audio.",
+    "how": [
+      "Server Script SwimSystem (RunContext Server): WaterVolume fills every part tagged 'Water' with Terrain water (FillBlock in chunks of up to 256 studs) and hides the part; SwimCollision registers group SwimSystemSwimming (not colliding with itself) and moves characters in or out each Heartbeat with a point-in-box test. No remotes.",
+      "Client Script (RunContext Client) in ReplicatedStorage > SwimSystem: SwimController disables the Swimming state, switches to Physics and drives a LinearVelocity (MaxForce 1e5) + AlignOrientation (MaxTorque 1e5, responsiveness 12).",
+      "Speeds: swim 20, ascend 14, accel 2.2 / decel 2.8, leap-out impulse 62, spin 0.45 s (1.2 s cooldown); 1.5-stud exit margin stops surface flicker; breath is tested at the head.",
+      "Breath drains in 24 s, recovers in 4.5 s, strained at 50%, critical at 25%, then 32 damage/s through Humanoid:TakeDamage on the client.",
+      "Input: ContextActionService bound to Enum.PlayerActions.CharacterJump (keyboard, gamepad and the mobile jump button); movement through the normal joystick/MoveDirection.",
+      "Bundled packages: vide 0.4.1 (UI), SignalPlus, Observers, Maid, Log, Packet (not used)."
+    ],
+    "parts": [
+      "ReplicatedStorage > SwimSystem: Client (controller, physics, animator, camera modules, breath GUI, bubbles, trails, audio), Shared (configs, states, WaterVolumes, AssetIDs, Packet), Packages, Script (client entry)",
+      "ServerScriptService > SwimSystem (SwimCollision, WaterVolume)",
+      "Workspace > Water Block (500x500x500 part tagged Water) and Swimming Animations (R15 rig: Swim Idle 3.85 s, Swimming Forward 1.67 s, Dive 0.6 s); ServerStorage > TagList"
+    ],
+    "install": [
+      { "from": "Swimming System Ungroup in Folders/ReplicatedStorage/SwimSystem", "to": "ReplicatedStorage" },
+      { "from": "Swimming System Ungroup in Folders/ServerScriptService/SwimSystem", "to": "ServerScriptService" },
+      { "from": "Swimming System Ungroup in Folders/Workspace/Water Block", "to": "Workspace" },
+      { "from": "Swimming System Ungroup in Folders/Workspace/Swimming Animations", "to": "Workspace" }
+    ],
+    "needs": [
+      "R15 clips; ids 132140652584562, 108421725964814, 123799845630369 are the author's - re-publish from the rig.",
+      "Sounds 391263180, 9125409840, 9120585252, 114387695653355; vignette image 5340755835.",
+      "Parts tagged 'Water'; current Studio (string require with @self/@game, Luau const)."
+    ],
+    "risks": [
+      "Drowning damage runs on the client (Humanoid:TakeDamage): partial health loss doesn't reach the server and a cheater can skip it - move breath and damage to the server.",
+      "A 500-stud water cube is heavy terrain; size volumes to the map.",
+      "Disables the default Swimming state, so CharacterAnims' swim clips won't play.",
+      "Licence forbids redistribution."
+    ],
+    "licence": "Header allows use in your game with no credit, but 'You may not re-sell or re-distribute the system.' Bundled packages are MIT.",
+    "localOnly": true,
+    "safety": "clean - no remotes used, no HTTP or dynamic code; only quality issues.",
+    "decision": "rewrite - strong design, but the licence bars shipping it and damage is client-side; build a RoMaker Swim with server-owned breath.",
+    "lessons": [
+      "Water as tagged boxes: one point-in-box test (PointToObjectSpace against Size/2) gives submerged, depth and surface Y without raycasts.",
+      "Test breath at the head and movement at the root with a 1.5-stud exit margin so the state doesn't flicker at the surface.",
+      "Swim mover: LinearVelocity MaxForce 1e5 + AlignOrientation responsiveness 12; swim 20, ascend 14, leap-out 62.",
+      "Collision groups are server-side: decide 'swimming' on the server from positions (no remote) so swimmers pass through each other.",
+      "Bind to Enum.PlayerActions.CharacterJump so keyboard, gamepad and the mobile jump button all work."
+    ]
+  },
+  "glider": {
+    "author": null,
+    "category": "traversal",
+    "what": "Press N while falling to open a hang-glider model on your back and glide toward the mouse, slowly sinking, with a glide animation.",
+    "how": [
+      "LocalScript Glide (in StarterPack) fires Packet events: Glide on start (client checks Freefall), GlideUpdate every RenderStepped with Mouse.Hit.Position, GlideStop on N again or on Landed; 0.3 s client debounce.",
+      "Script GlideServer sits inside that LocalScript, so a copy runs in every player's Backpack. On Glide it clones ReplicatedStorage.Glider, welds it to the root, anchors the HumanoidRootPart and every Heartbeat moves root.CFrame 0.2 studs forward and 0.05 down toward the target (about 12 studs/s forward and 3 studs/s sink at 60 Hz).",
+      "Networking through the Packet library (Packets: Glide, GlideStop, GlideUpdate typed Packet.Any).",
+      "No mobile or gamepad input."
+    ],
+    "parts": [
+      "StarterPack > Glide (LocalScript) with Animation Gliding and Script GlideServer",
+      "ReplicatedStorage > Packets (Packet 1.5) and Model Glider (MeshPart 8697333444 + welds)",
+      "Workspace > Glider Animation In Here (R6 rig + KeyframeSequence) and test pillars"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/Packets", "to": "ReplicatedStorage" },
+      { "from": "ReplicatedStorage/Glider", "to": "ReplicatedStorage" },
+      { "from": "StarterPack/Glide/GlideServer", "to": "ServerScriptService" },
+      { "from": "StarterPack/Glide", "to": "StarterCharacterScripts" }
+    ],
+    "needs": [
+      "R6 clip (id 140674740609979 is the author's; the KeyframeSequence is included).",
+      "Tall pillars or a cliff to test."
+    ],
+    "risks": [
+      "Server trusts the client: Glide is accepted any time (not checked for falling), and GlideUpdate's position has no type/NaN check and no rate limit; the server then moves an anchored root there, ignoring collisions (a noclip/fly path).",
+      "GlideServer runs once per Backpack copy, so with N players every request is handled N times and gliding goes N times faster.",
+      "Server-side anchored CFrame steps are frame-rate dependent and laggy for the glider; a Died connection is added per glide.",
+      "Keyboard only (N)."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "review - not malicious, but the server applies client-chosen positions to an anchored character without validation.",
+    "decision": "exclude - insecure and buggy; build gliding as a client-physics mode inside the RoMaker Flight rewrite.",
+    "lessons": [
+      "Never put server Scripts inside StarterPack items unless you want one copy per player; each Backpack copy runs and connects again.",
+      "Keep gliding as client-owned physics (e.g. LinearVelocity with about 3 studs/s sink and 12-20 studs/s forward), not server-anchored CFrame steps.",
+      "Type-check and clamp every remote argument (typeof Vector3, finite, distance) and rate-limit 60 Hz streams."
+    ]
+  },
+  "hoverboard": {
+    "author": null,
+    "category": "vehicle",
+    "what": "Press Q (or the Hoverboard button) to summon a floating board under your feet: you hover 3.3 studs above the ground and ride at up to 95 studs/s, tilted to slopes, with a riding animation, flash highlight, sounds, particles and speed sprites on screen.",
+    "how": [
+      "LocalScript Client fires RemoteEvent Hoverboard.Toggle (0.1 s client debounce).",
+      "Script Server (child of Client, so one copy per Backpack) handles Toggle: clones the board, attaches it with a Motor6D to the root (idle bob 0.15 studs at 2 rad/s), plays the animation, disables jumping (JumpHeight 0) and starts movement.",
+      "Server movement per Heartbeat: raycast 35 studs down; target velocity = MoveDirection projected on the ground plane x 95, lerped at 90 (accelerate) / 100 (decelerate) x dt; vertical = (groundY + 3.3 - rootY) x 5; BodyVelocity MaxForce 50,000; AlignOrientation (responsiveness 9.5) to the ground normal; Jumping/Freefall forced back to Running.",
+      "RemoteEvent Sprites makes the client flash random speed-line images every 0.16 s; Flash adds a Highlight for 0.3 s.",
+      "Bundles a full copy of the default PlayerModule with a custom shift-lock cursor (77524441645786) and camera offset (1, 0.4, 0)."
+    ],
+    "parts": [
+      "ReplicatedStorage > Hoverboard: Animation, RemoteEvents Toggle and Sprites, board Part with sounds/VFX/trails, ModuleScript Flash",
+      "StarterGui > ScreenGui (Left > Tools > Hoverboard button) and ScreenGui Sprites + LocalScript Sprite",
+      "StarterPack > Client (LocalScript) > Server (Script); StarterPlayerScripts > PlayerModule (forked copy); Workspace > Animation in Here (R15 rig + clip)"
+    ],
+    "install": [
+      { "from": "Ungroup In Folders/ReplicatedStorage/Hoverboard", "to": "ReplicatedStorage" },
+      { "from": "Ungroup In Folders/StarterGui/ScreenGui", "to": "StarterGui" },
+      { "from": "Ungroup In Folders/StarterGui/Sprites", "to": "StarterGui" },
+      { "from": "Ungroup In Folders/StarterPack/Client/Server", "to": "ServerScriptService" },
+      { "from": "Ungroup In Folders/StarterPack/Client", "to": "StarterCharacterScripts" }
+    ],
+    "needs": [
+      "R15 riding clip (id 95989579603334 is the author's; KeyframeSequence included).",
+      "Sounds 87523965330187, 119105724864233, 128957686827613.",
+      "Ground within 35 studs to hover over. Skip the forked PlayerModule."
+    ],
+    "risks": [
+      "The server Script inside a StarterPack LocalScript runs once per player: with 2 players each Toggle runs twice, creating and instantly removing the board - broken in multiplayer.",
+      "Deprecated BodyVelocity and RaycastFilterType.Blacklist; server-driven movers on a client-owned root add input lag.",
+      "No server cooldown or alive/seated check on Toggle (spam creates and destroys parts); state isn't cleaned on death or leave.",
+      "The frozen PlayerModule fork replaces Roblox's auto-updated one."
+    ],
+    "licence": "No licence text in the pack (the PlayerModule copy carries Roblox's own 2014 copyright line).",
+    "safety": "clean - no malicious code or dynamic loading; the Toggle remote only needs a server cooldown.",
+    "decision": "study-only - nice ground-hover maths but broken in multiplayer; use it as a reference for a RoMaker Mounts/Vehicles rewrite.",
+    "lessons": [
+      "Hover = a P controller: raycast 35 studs down and set vertical speed (groundY + 3.3 - rootY) x 5.",
+      "Project MoveDirection onto the ground plane (v - n*(v.n)) and align the board with CFrame.fromMatrix(pos, right, normal, -forward) to ride slopes.",
+      "Different accelerate/decelerate rates (90 vs 100 per second) give weight; top speed 95.",
+      "Idle bob: sin(t*2) * 0.15 studs on the board's Motor6D C0, only while not moving."
+    ]
+  },
+  "zipline": {
+    "title": "LXSTRZG Heavy Zipline (deployable launcher zipline)",
+    "author": "LXSTRZG Studios",
+    "category": "traversal",
+    "what": "A launcher tool that fires a mechanical zipline: tripods, cable and trolley are built between you and an aimed solid surface; anyone can press E near the cable to ride it in the direction they look and jump to leave, with aim preview, recoil and an R6 riding pose.",
+    "how": [
+      "Server-authoritative: a ServerScriptService script starts Service (ServerStorage), which grants the Tool and runs Server at 30 Hz. One RemoteEvent, ZiplineEvent, carries Deploy/Ride/Exit with strictly increasing packet ids and a 0.08 s rate limit (Exit excepted).",
+      "Every request re-checks the character: R6, alive, not seated or anchored, speed <= 160, root network owner = the player, launcher equipped with the right attributes, 2 s cooldown, range 12-1500, supported tripod feet, clear body sweep and line of sight (Spherecast); limits 1 line per owner, 12 lines and 12 riders in total; lines expire after 300 s.",
+      "Riding: the server adds AlignPosition/AlignOrientation to pull the rider onto the trolley (0.25-0.8 s, responsiveness 16), then a PrismaticConstraint motor along the cable at 46 studs/s (accel 140, force 1400 x mass, cap 300,000); exits on jump (28 up, speed cap 54), endpoint, 20 s timeout or > 10 studs deviation.",
+      "Each client poses every rider within 120 studs in PreSimulation by writing Motor6D.Transform sampled from a KeyframeSequence, timed by a server-time attribute - no uploaded animation ids.",
+      "Input: mouse click + E; gamepad R2 + X; touch buttons (the README says device testing is unverified)."
+    ],
+    "parts": [
+      "ReplicatedStorage > LXSTRZG Heavy Zipline: Config, Client, Policy, Placement, Geometry, Targeting, View, Visual, Motion, PoseController, Template, PreviewAssets, AnimationSaves, HoldCalibration, RemoteEvent ZiplineEvent, README",
+      "ServerStorage > LXSTRZG Heavy Zipline (Service, Server, Ride) and LXSTRZG Heavy Zipline Runtime Assets (tripods, cable, trolley)",
+      "ServerScriptService > LXSTRZG Heavy Zipline Server; StarterPlayerScripts > LXSTRZG Heavy Zipline Client",
+      "Showroom only: Workspace course, ShowroomReset and ShowroomAvatar scripts, R6 StarterCharacter"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/LXSTRZG Heavy Zipline", "to": "ReplicatedStorage" },
+      { "from": "ServerStorage/LXSTRZG Heavy Zipline", "to": "ServerStorage" },
+      { "from": "ServerStorage/LXSTRZG Heavy Zipline Runtime Assets", "to": "ServerStorage" },
+      { "from": "ServerScriptService/LXSTRZG Heavy Zipline Server", "to": "ServerScriptService" },
+      { "from": "StarterPlayer/StarterPlayerScripts/LXSTRZG Heavy Zipline Client", "to": "StarterPlayerScripts" }
+    ],
+    "needs": [
+      "R6 only: the server rejects other rigs and mounts/poses use Torso joints.",
+      "Meshes: the README says they loaded on the creator's account and permission for other accounts is unverified.",
+      "Tied to its launcher tool and to attributes from its source game (Ember boost, GrapplePulling, CutterPower, SalvageGadgetId)."
+    ],
+    "risks": [
+      "Very good server validation; client-owned physics is driven by server-made constraints (normal).",
+      "Dense code style (short names, many statements per line) is hard to edit but not obfuscated.",
+      "ShowroomAvatar calls GetHumanoidDescriptionFromUserIdAsync/ApplyDescriptionResetAsync - showroom only, leave it out.",
+      "R6-only and launcher-specific; touch, gamepad and multi-client untested by the author."
+    ],
+    "licence": "No licence text in the pack; the README covers setup only and calls users 'buyers'.",
+    "safety": "clean - thorough server checks, rate-limited packets, no HTTP or dynamic code.",
+    "decision": "study-only - the best server-authority reference in this wave, but R6-only and tied to its launcher; use as-is only in R6 games.",
+    "lessons": [
+      "Validate every packet: strictly increasing integer id, 0.08 s rate limit, character == player.Character, alive, speed <= 160, root:GetNetworkOwner() == player.",
+      "Move riders with a PrismaticConstraint motor between two attachments (46 studs/s, accel 140, force 1400 x mass capped at 300,000) instead of CFrame tweens.",
+      "Board with AlignPosition/AlignOrientation over 0.25-0.8 s before switching to the rail motor.",
+      "Animate without uploads: binary-search a KeyframeSequence's keyframes, lerp Pose CFrames and write Motor6D.Transform in PreSimulation on each client, synced by a server-time attribute.",
+      "Build heavy models off-world, re-check, then parent them in one non-yielding step."
+    ]
+  },
+  "mounting": {
+    "title": "Wolf Mount System",
+    "author": null,
+    "category": "vehicle",
+    "what": "Rideable wolves: walk up to a wolf and use its custom proximity prompt to climb on; WASD moves it, Shift runs, Space jumps, T dismounts, with wolf idle/walk/run/jump animations, sounds and jump particles.",
+    "how": [
+      "Client: custom ProximityPrompt UI (Prompt LocalScript, BillboardGui, PromptEffect/PromptText) -> Mount module (stored in _G.MountControlClient) fires RemoteEvent MountControl: 'Connect' with the mount and prompt, 'Update' at 60 Hz with camera-relative MoveDirection, IsRunning, LookTarget, JumpPressed, then 'Disconnect'.",
+      "Server (Mount + MountServerController): teleports the rider's root onto the mount's Body (+2.6 studs), joins them with a WeldConstraint, plays the R6 Mounting clip, and every Heartbeat PivotTo's the wolf by MoveDirection x 28 (walk) / 45 (run) x dt, turning with lerp dt x 12; jump = parabola 4*h*a*(1-a), height 10 over 0.45 s, 0.5 s cooldown.",
+      "Collision groups WolfMounts and PlayerCharacters don't collide; wolves play idle on the server.",
+      "Dismount: T after a 0.35 s grace, rider placed 4 studs to the wolf's right.",
+      "Bundles a PlayerModule copy that hides the mobile jump button and changes the shift-lock camera offset."
+    ],
+    "parts": [
+      "Workspace > Mountables (3 Wolf models: Humanoid, Body, sounds, MountPrompt) and Mount Animations (R6 rig + clips)",
+      "ReplicatedStorage > Animations (5), Modules > Mount, Remotes > MountControl",
+      "StarterPlayerScripts > Prompt (LocalScript, custom prompt UI) and PlayerModule (forked)",
+      "ServerScriptService > Mount (Script) > MountServerController"
+    ],
+    "install": [
+      { "from": "Ungroup In Folders/Workspace/Mountables", "to": "Workspace" },
+      { "from": "Ungroup In Folders/ReplicatedStorage/Animations", "to": "ReplicatedStorage" },
+      { "from": "Ungroup In Folders/ReplicatedStorage/Modules", "to": "ReplicatedStorage" },
+      { "from": "Ungroup In Folders/ReplicatedStorage/Remotes", "to": "ReplicatedStorage" },
+      { "from": "Ungroup In Folders/StarterPlayerScripts/Prompt", "to": "StarterPlayerScripts" },
+      { "from": "Ungroup In Folders/ServerScriptService/Mount", "to": "ServerScriptService" }
+    ],
+    "needs": [
+      "R6 rider clip plus wolf clips for the wolf rig; all 5 ids are the author's - re-publish from AnimSaves.",
+      "Mount models named Wolf in Workspace.Mountables with a Body part and a Humanoid.",
+      "Sounds 133282450575019, 137851335400766, 131139887478412. Skip the forked PlayerModule."
+    ],
+    "risks": [
+      "Server trusts the client's mount: 'Connect' accepts any Model in the game with no distance, occupancy or 'is this a mount' check, so a cheater can teleport to any model or weld onto another player's character and drag it with PivotTo.",
+      "MoveDirection is not clamped (a huge vector is a speed hack), and two players can ride one wolf.",
+      "PivotTo movement ignores walls, slopes and gravity (height only changes during the jump arc).",
+      "Keyboard only, and the forked PlayerModule hides the mobile jump button game-wide; CharacterAdded:Wait() inside the remote handler."
+    ],
+    "licence": "No licence text in the pack (the PlayerModule copy carries Roblox's 2014 copyright line).",
+    "safety": "review - not malicious, but the server lets the client pick any Model to weld to and move.",
+    "decision": "rewrite - mounts are a common feature; a RoMaker Mounts system should verify the mount (tag, distance, free seat), clamp input and move with physics constraints.",
+    "lessons": [
+      "Jump arc without physics: offset = 4*h*a*(1-a), h = 10 studs, 0.45 s, 0.5 s cooldown.",
+      "Walk 28 / run 45 with turn lerp dt x 12 feels right for a fast mount.",
+      "Put mounts and riders in non-colliding collision groups so the rider doesn't fight the mount.",
+      "Validate mount requests on the server: CollectionService tag, distance <= ~10 studs, not occupied, alive; accept only a unit move vector."
+    ]
+  },
+  "apex-movement": {
+    "title": "Apex Studios Movement Kit (run, smooth camera, shift lock, ragdoll)",
+    "author": "@a2x4440 (Apex Studios)",
+    "category": "movement",
+    "what": "A bundle of small movement tweaks: hold Shift to run (speed 30, FOV 80) with a mobile run button, a camera that lags behind fast movement, a smooth custom shift lock on Ctrl, a custom Animate, a 1 s jump cooldown, a client ragdoll on death and muted character sounds.",
+    "how": [
+      "ShiftToRun (StarterCharacterScripts) tweens WalkSpeed to 30 and FOV to 80 over 0.5 s Sine; the optional sprint (25, FOV 85) is off; run/sprint animation ids are empty placeholders.",
+      "SmoothCameraScript (Script with RunContext Client, in ReplicatedStorage) offsets the camera against root velocity x dt, clamps to 8 studs and lerps back at 20 (horizontal) / 5 (vertical) x dt, bound after the Camera render priority.",
+      "CustomShiftLock (StarterPlayerScripts): spring camera offset (1.75, 0.25, 0), character rotation speed 3, toggled with Left/Right Ctrl; server script DisableShiftLock sets StarterPlayer.EnableMouseLockOption = false.",
+      "Animate replaces the default with 6 tracks (idle, walk, run, jump, fall, climb); run plays when WalkSpeed > 16.",
+      "JumpCooldown 1 s via JumpRequest; Ragdoll clones the dead R6 character locally with BallSocketConstraints (4 s cleanup); DisablePlayerSounds destroys every Sound added to the character."
+    ],
+    "parts": [
+      "ReplicatedStorage > SmoothCameraFolder (Script, Settings, ClampMagnitude) and RunConfig",
+      "StarterPlayerScripts > CustomShiftLock (SmoothShiftLock with Maid/Spring/Signal, 2 BindableEvents)",
+      "StarterCharacterScripts > Animate, DisablePlayerSounds, JumpCooldown, Ragdoll, ShiftToRun",
+      "StarterGui > MobileGui > RunButton; ServerScriptService > DisableShiftLock"
+    ],
+    "install": [
+      { "from": "MovementSystem/ReplicatedStorage/SmoothCameraFolder", "to": "ReplicatedStorage" },
+      { "from": "MovementSystem/ReplicatedStorage/RunConfig", "to": "ReplicatedStorage" },
+      { "from": "MovementSystem/StarterPlayerScripts/CustomShiftLock", "to": "StarterPlayerScripts" },
+      { "from": "MovementSystem/StarterCharacterScripts/ShiftToRun", "to": "StarterCharacterScripts" },
+      { "from": "MovementSystem/StarterGui/MobileGui", "to": "StarterGui" },
+      { "from": "MovementSystem/ServerScriptService/DisableShiftLock", "to": "ServerScriptService" }
+    ],
+    "needs": [
+      "Run/sprint ids must be filled in RunConfig; Animate ids (100096780667742 and others) are the author's.",
+      "Ragdoll is R6 only (Right Arm/Left Leg sockets)."
+    ],
+    "risks": [
+      "JumpCooldown disables the Jumping state when jump is pressed during the cooldown and never re-enables it, so jumping can break for good.",
+      "ShiftToRun calls task.cancel(t) before t exists (error on the first stop) and loads animations with an empty id.",
+      "Ragdoll is client-only (others see the normal death) and uses wait(), :connect, Velocity/RotVelocity; Animate uses delay() and Instance.new(class, parent).",
+      "Muting all character sounds and replacing Animate conflict with RoMaker's SoundFX and CharacterAnims."
+    ],
+    "licence": "No licence text; scripts say 'Made by @a2x4440'.",
+    "safety": "clean - client scripts plus one server line that disables shift lock; no remotes or dynamic code.",
+    "decision": "study-only - keep the smooth-camera and shift-lock techniques; the rest is buggy or overlaps CharacterAnims.",
+    "lessons": [
+      "Camera lag: subtract root velocity x dt from an offset, clamp to 8 studs, lerp back at 20/5 per second (horizontal/vertical), apply after Enum.RenderPriority.Camera.",
+      "Run feel: tween WalkSpeed and FOV together (0.5 s Sine, FOV 70 -> 80).",
+      "Spring-smoothed shift lock: offset (1.75, 0.25, 0), damper 0.7, in-speed 10, out-speed 14.",
+      "Pair every Humanoid:SetStateEnabled(state, false) with a guaranteed restore."
+    ]
+  },
+  "head-movement": {
+    "title": "Head Follows Camera",
+    "author": null,
+    "category": "camera",
+    "what": "Each player's head turns to follow where their camera looks (yaw and pitch), and nearby players see that head direction too.",
+    "how": [
+      "LocalScript (StarterCharacterScripts): every RenderStepped sets Neck.C0 from the camera direction in root space: R15 Angles(0, -asin(x), 0) * Angles(asin(y), 0, 0); R6 uses the rotated R6 neck basis.",
+      "Every 1 s (wait(1) loop) fires RemoteEvent ReplicatedStorage.Look with its own Neck.C0.",
+      "Server relays that CFrame to every other player whose head is within 10 studs; receivers tween that player's Neck.C0 over 0.5 s Quad Out."
+    ],
+    "parts": [
+      "ReplicatedStorage > RemoteEvent Look",
+      "ServerScriptService > HeadMovement (Script)",
+      "StarterCharacterScripts > HeadMovement (LocalScript)",
+      "ReadMe (disabled Script with generic install steps)"
+    ],
+    "install": [
+      { "from": "HeadMovement/ReplicatedStorage/Look", "to": "ReplicatedStorage" },
+      { "from": "HeadMovement/ServerScriptService/HeadMovement", "to": "ServerScriptService" },
+      { "from": "HeadMovement/StarterCharacterScripts/HeadMovement", "to": "StarterCharacterScripts" }
+    ],
+    "needs": [
+      "Handles both R6 and R15; nothing else."
+    ],
+    "risks": [
+      "Server forwards whatever the client sends: no typeof CFrame check, no angle clamp, no rate limit - a cheater can spam nearby clients or send values that error their tween.",
+      "Only 1 update per second and only within 10 studs, so others see a slow, stepped head.",
+      "otherPlayer.Character may be nil on receivers (error); deprecated wait().",
+      "Overwrites Neck.C0 every frame, fighting any animation that moves the neck."
+    ],
+    "licence": "No licence text in the pack (the ReadMe only has generic install steps).",
+    "safety": "review - low impact, but the server relays unvalidated client data to other clients.",
+    "decision": "rewrite - a tiny polish feature worth having; a RoMaker version should send clamped yaw/pitch numbers over an UnreliableRemoteEvent at about 10 Hz with a server rate limit.",
+    "lessons": [
+      "Neck look from camera: dir = root.CFrame:ToObjectSpace(camera.CFrame).LookVector; yaw = -asin(dir.X), pitch = asin(dir.Y), applied on top of the original C0 offset.",
+      "Cull replication by distance (10 studs) and tween on receivers (0.5 s Quad Out) to hide a low send rate.",
+      "Validate relayed data on the server (typeof, clamp to about +-60 deg yaw / +-40 deg pitch, >= 0.1 s between packets) before forwarding."
+    ]
+  },
+  "head-track": {
+    "title": "NPC Head Track",
+    "author": null,
+    "category": "npc",
+    "what": "Put the script inside an R6 NPC and its head turns to look at the nearest player within 30 studs, then eases back when they leave.",
+    "how": [
+      "Server Script inside the NPC model; finds Torso, HumanoidRootPart and the Neck Motor6D (creates a standard R6 neck if missing).",
+      "Every Heartbeat loops all players and takes the nearest root; within 30 studs it computes the torso-local direction and clamps yaw +-60 deg and pitch +-40 deg.",
+      "Neck.C0 lerps 0.18 per frame toward the target and 0.1 per frame back to default (frame-rate dependent)."
+    ],
+    "parts": [
+      "Script HeadTrack (goes inside an NPC model)"
+    ],
+    "install": [
+      { "from": "HeadTrack", "to": "Workspace" }
+    ],
+    "needs": [
+      "An R6 NPC in Workspace (Torso + R6 Neck C0 basis); R15 needs the Neck in Head and a different C0."
+    ],
+    "risks": [
+      "Runs on the server, so Neck.C0 replicates to every client every frame: fine for a few NPCs, costly for many (client-side is cheaper).",
+      "Per-frame lerp factors (0.18/0.1) depend on frame rate; no line-of-sight check."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - a 62-line server script with no remotes or network calls.",
+    "decision": "study-only - easy to re-implement as an R15/R6 NPC look-at helper (client-side, dt-based smoothing) in a future NPC system.",
+    "lessons": [
+      "Clamp look angles (yaw +-60 deg, pitch +-40 deg) so heads never snap backwards.",
+      "From the torso-local direction: yaw = atan2(x, -z), pitch = asin(-y).",
+      "Smooth with 1 - exp(-k*dt) instead of a fixed per-frame lerp, and run cosmetic NPC looks on clients."
+    ]
+  },
+  "lock-on-v2": {
+    "title": "Custom Lock-On v2 (anime lock-on camera with threat arrows)",
+    "author": null,
+    "category": "camera",
+    "what": "Press E to lock onto the nearest humanoid within 300 studs: the camera swings to an over-the-shoulder view framing you and the target, with a red outline highlight, a spinning, pulsing reticle and edge arrows pointing at other enemies off screen; Q or middle mouse switches target.",
+    "how": [
+      "Client-only LocalScript in StarterPlayerScripts (an older, disabled LOCK_ON script sits in StarterCharacterScripts).",
+      "Targets: full Workspace:GetDescendants() scan for parts named HumanoidRootPart with a living Humanoid, sorted by distance; optional attribute filter LockOnTarget (off).",
+      "Camera each RenderStepped: position = root - dir x 13 + right x 7 + up x 3, looking at the target, both smoothed with 1 - exp(-0.16*60*dt); FOV 70 -> 76; optional character rotation toward the target (off by default).",
+      "UI: Highlight (outline only), BillboardGui reticle 175 px spinning 45 deg/s with an 8% pulse at speed 3, threat arrows 34 px placed 185 px from the centre for off-screen targets.",
+      "Unlocks on death, on an invalid target or on E again."
+    ],
+    "parts": [
+      "StarterPlayerScripts > LockOn (LocalScript + BillboardGui LockOnImage)",
+      "StarterCharacterScripts > LOCK_ON (disabled older version)",
+      "Workspace > 6 Dummy rigs; StarterPlayer > StarterCharacter"
+    ],
+    "install": [
+      { "from": "StarterPlayer/StarterPlayerScripts/LockOn", "to": "StarterPlayerScripts" }
+    ],
+    "needs": [
+      "R6 or R15 (uses HumanoidRootPart only).",
+      "Images 9563783593 (reticle) and 121233462379046 (arrow).",
+      "Dummies or NPCs to test."
+    ],
+    "risks": [
+      "Sets camera.CFrame in RenderStepped without making the camera Scriptable, so it can fight the default camera (jitter).",
+      "Scans the whole Workspace on every lock and switch: slow in big maps.",
+      "Keyboard/mouse only (no gamepad or touch); locks onto players as well as NPCs unless the attribute filter is on.",
+      "TARGET_REFRESH_RATE is defined but unused; one Highlight per target (Roblox limits visible Highlights)."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - client-only camera code, no remotes or network calls.",
+    "decision": "study-only - good visual ideas (reticle, threat arrows, framing offsets), but lock-in is the cleaner base for a RoMaker lock-on.",
+    "lessons": [
+      "Over-the-shoulder lock framing: back 13, side 7, up 3 studs, look at the target, smooth with 1 - exp(-9.6*dt).",
+      "Off-screen threat arrows: WorldToViewportPoint; hide when on screen, otherwise place on a ring 185 px from centre with 55 px edge padding.",
+      "Reticle feel: 45 deg/s spin plus an 8% scale pulse; FOV +6 while locked.",
+      "Find targets with CollectionService tags or GetPartBoundsInRadius, never Workspace:GetDescendants()."
+    ]
+  },
+  "lock-in": {
+    "title": "Lock In (target lock camera module)",
+    "author": null,
+    "category": "camera",
+    "what": "Middle mouse, gamepad Y or an on-screen button locks the camera onto the nearest humanoid within 100 studs: the camera orbits behind you, keeps the target framed and turns your character to face it, with a spinning, pumping lock icon and red highlight; drag or swipe to switch targets.",
+    "how": [
+      "ModuleScripts only (LockIn folder for ReplicatedStorage); a LocalScript must call require(ReplicatedStorage.LockIn.LockInInitialzier).init().",
+      "Lock: workspace:GetPartBoundsInRadius(root, 100) excluding yourself and your seat's model, nearest Model with a living Humanoid.",
+      "LockIn binds to RenderStep at Camera+1: camera Scriptable, mouse LockCenter; camera at root + CFrame.fromOrientation(pitch, yaw) * (0, 3.5, 15); yaw/pitch eased with 1 - exp(-5*dt) along the shortest angle, pitch clamped +-70 deg; the root's yaw follows the camera. Previous CameraType and MouseBehavior are restored on unlock.",
+      "Switch: a mouse or touch drag over 3 px picks the target scoring dot x 100 - distance x 0.15 (dot > 0.2) around the current one, 0.25 s cooldown; unlocks on death or when seated on the target.",
+      "TargetLockUI: icon 263401222, 64 px, spin 50, pump 2, red Highlight; MobileButtonsUI adds a 64 px round 'LockIn' button."
+    ],
+    "parts": [
+      "LockIn folder: CamConfig, LockIn, TargetLockUI, CustomCameraKeys, MobileButtonsUI, LockInInitialzier"
+    ],
+    "install": [
+      { "from": "LockIn", "to": "ReplicatedStorage" }
+    ],
+    "needs": [
+      "A LocalScript in StarterPlayerScripts that requires LockInInitialzier and calls init() (not included).",
+      "Any rig; image 263401222; current Studio (Luau const)."
+    ],
+    "risks": [
+      "Errors if a target is locked while the character is missing (hrp nil); add a guard.",
+      "Hard-coded game.ReplicatedStorage.LockIn paths; CamConfig values LockInOffset, LockInCamMaxDistance and AdjustZoomBasedOnTarget appear unused (offset is hard-coded).",
+      "Locks onto other players as well as NPCs; no keyboard key by default (middle mouse only)."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - client-only camera modules, no remotes or network calls.",
+    "decision": "use-as-is - small, modern and mobile-ready; add the one-line starter LocalScript and an hrp nil guard, and pair it with the Combat system.",
+    "lessons": [
+      "Lock camera = Scriptable + BindToRenderStep(Camera+1), shortest-angle lerp (atan2(sin d, cos d)) with alpha 1 - exp(-5*dt), pitch clamp +-70 deg; restore CameraType and MouseBehavior on unlock.",
+      "Pick targets with GetPartBoundsInRadius (100 studs) and dedupe by Model.",
+      "Directional target switching: score = dot x 100 - distance x 0.15, require dot > 0.2, 0.25 s cooldown; works for mouse drag and touch swipe.",
+      "Offer middle mouse, gamepad Y and a 64 px touch button for the same action."
+    ]
+  }
+}

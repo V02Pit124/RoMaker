@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Water Pack",
+    "element": ["water"],
+    "skillType": "technique demo",
+    "description": "Three Part-Icles water demos: a curving water-ball projectile with trail and landing splash, a geyser splash with gravity droplets, mist and bouncing water chunks, and a downward slam splash with mesh-flipbook water.",
+    "tags": ["water", "splash", "droplets", "projectile", "aoe", "impact", "mesh-flipbook", "part-icles", "stylized", "blue"],
+    "bestTrick": "Droplet crown: 3-4 textures x5 at speed 100-235, drag 5, gravity -235 to -391, size 0->6-11 peaking at 20% of a 0.4-0.6 s life, all LE 0 Br 10 #277aff around one 15->55 stud splash sheet.",
+    "score": 4,
+    "weak": "Needs the Part-Icles runtime; BALLVFX re-emits itself forever, one camera-shake path is broken and its shake values are missing."
+  },
+  {
+    "name": "Water Trails",
+    "element": ["water"],
+    "skillType": "technique demo",
+    "description": "Part-Icles water fountain: 15 heavy blobs each drag a wide 16-frame flipbook water ribbon that glints white, turns cyan, falls at -400 gravity and bounces on the floor.",
+    "tags": ["water", "trail", "flipbook-trail", "fountain", "spray", "gravity", "bounce", "part-icles", "ribbon"],
+    "bestTrick": "Flipbooked trail: a 16-frame texture at 30 fps on an 8.7-stud-wide ribbon, width 0->1 at 24%->0, brightness 0->3.9 at 12.6%->0.1, colour white->#3ff0ff.",
+    "score": 3,
+    "weak": "Single layer with no splash; needs Part-Icles; debug print on every bounce; 15 parts ray-checking every frame."
+  },
+  {
+    "name": "Water Practice",
+    "element": ["water"],
+    "skillType": "buff",
+    "description": "Two-second water channel: a spinning ground swirl with S-curve water whips and floor sheets, plus a shimmering water orb with ripple rings, glow and a blue PointLight.",
+    "tags": ["water", "charge", "aura", "orb", "swirl", "bezier", "trail", "ripple", "loop", "blue"],
+    "bestTrick": "Glow and body twins: each water texture is emitted twice, LE 1 Br 5 (#3172ff) and LE 0 (#173378, or Br 0/15), and the whole model spins 360 degrees in 3 s instead of moving particles.",
+    "score": 3,
+    "weak": "About 800 spawns in 2 s (20 emitters x Rate 20); charge only, with no release or impact."
+  },
+  {
+    "name": "Pure Love Beam",
+    "element": ["beam"],
+    "skillType": "ultimate",
+    "description": "Ultimate magenta beam: a 3 s pulsing charge with floor rings, a 0.33 s hold, then an 85-stud pink core inside a black neon sleeve with spiralling ribbon beams, speed streaks, camera shake and a 1 s thinning dissipate.",
+    "tags": ["beam", "ultimate", "charge", "magenta", "black-outline", "negative-lightemission", "camera-shake", "mesh-tween", "moon-animator", "channel"],
+    "bestTrick": "Dark sleeve: a #ff66cc neon cylinder (10.2 studs) inside a #111111 neon cylinder (12.7 studs), both tweening 5-7% longer over 2.5 s, with LE -2 to -12 / Br 15-50 particles so the magenta never blows out.",
+    "score": 4,
+    "weak": "About 500 spawns/s while channelling, 20 beams x 200 segments, a 50-stud front flare, and the dissipate runs past the 7 s Moon loop."
+  },
+  {
+    "name": "Star Struck",
+    "element": ["star/sparkle", "impact/explosion"],
+    "skillType": "AoE",
+    "description": "AoE star barrage: 5 sky-bolt strikes 0.15 s apart, each double-tapping 0.1 s later, with violet flashes, a hot orange impact frame, black rings under the light, spinning star specs and column-squeeze meshes.",
+    "tags": ["star", "sparkle", "impact", "aoe", "ultimate", "barrage", "purple", "sky-strike", "shockwave", "heavy"],
+    "bestTrick": "Barrage cadence: 5 strikes at 0.15 s spacing, each echoed at +0.1 s, and every hit stacks a violet glow (LE 1 Br 15, 0.09 s, 24 studs) over an orange Hit (Br 40, 0.06 s) over a black ring (#000000, rot -880).",
+    "score": 4,
+    "weak": "660 emitters and about 1,420 burst particles from 5 full duplicate copies; stray green layers left from a recolour."
+  },
+  {
+    "name": "Artemis Arrow Rain",
+    "element": ["other", "fire"],
+    "skillType": "ultimate",
+    "description": "Bow ultimate in four beats: ground charge, inward arrow charge, shockwave release with 4 curved green arrows that burst on landing, then a 1.4 s light-arrow rain over a magic circle with repeating ground hits.",
+    "tags": ["bow", "arrow", "projectile", "aoe", "rain", "magic-circle", "green", "recolored-fire", "ultimate", "r6-rig"],
+    "bestTrick": "Two-tone arrow trail: a wide 5-key green ramp trail (#31b0ff->#184b21, Br 15, life 0.1-0.25) with a thin #ff7729 Br 60 core trail (life 0.05-0.12), and rain streaks at speed 300 with squash -0.5->3.",
+    "score": 4,
+    "weak": "287 emitters, about 700 burst particles plus rates up to 250/s; the impact set is duplicated; one emitter at Br 500."
+  },
+  {
+    "name": "Phoenix Flames",
+    "element": ["fire"],
+    "skillType": "technique demo",
+    "description": "Stylized phoenix flame burst: fast upward flame licks and 3D mesh flames on a white-to-cyan-to-orange-to-soot ramp, faint dark back smoke at +0.4 s and a late ember burst at +0.5 s, in vertical and horizontal versions.",
+    "tags": ["fire", "flame", "phoenix", "cyan-fire", "color-ramp", "mesh-particles", "embers", "smoke", "eclipse", "stylized"],
+    "bestTrick": "Flame lick: life 0.15, speed 45-85, drag 10-14, accel Y +800 to +1000, squash 0->1, Br 15 on the ramp #ffffff->#72ffdb->#00ffe6(0.24)->#ff5f39(0.78)->#230300.",
+    "score": 4,
+    "weak": "Mesh flames need the Eclipse runtime and the Forge curves are encoded blobs; one PointLight is at Brightness 0."
+  },
+  {
+    "name": "Flame Spell",
+    "element": ["fire"],
+    "skillType": "projectile",
+    "description": "Fire projectile cast: a 1 s alchemy-circle charge with flame threads spiralling into the hand, a shrinking lock-in pop at 0.9 s, then a purple-to-orange flame blast at 1.1 s that whips 4 curving fire streaks 33 studs forward over ember showers and rising soot.",
+    "tags": ["fire", "flame", "spell", "projectile", "charge", "anticipation", "bezier", "magic-circle", "embers", "purple-fire"],
+    "bestTrick": "Lock-in pop: at 0.9 s, 0.2 s before release, four cards shrink 5-7->0 over 0.3 s (two of them black, LE -1), then 11 VelPar cards with Rotation 90 and squash 0->1-2 blast out at speed 55.",
+    "score": 4,
+    "weak": "All 11 explosion cards share speed 55 and drag 2, so they move as one blob; no sound or shake; needs the Forge runtime."
+  }
+]

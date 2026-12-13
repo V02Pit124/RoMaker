@@ -1,0 +1,92 @@
+{
+ "file": "Fire template.zvfx",
+ "mesh": {
+  "version": 1,
+  "name": "Mesh flipbook",
+  "geometry": {
+   "shape": "cylinder",
+   "radius": 1,
+   "height": 2,
+   "width": 2,
+   "depth": 0.98,
+   "segments": 25,
+   "rings": 14,
+   "arc": 180,
+   "thickness": 0.99,
+   "sharpness": 1,
+   "taperStart": 0.35,
+   "taperEnd": 0.35,
+   "invertNormals": false,
+   "adaptive": {
+    "enabled": true,
+    "preview": "standard",
+    "export": "standard"
+   },
+   "uv": {
+    "preset": "sideways",
+    "rotation": 0,
+    "flipU": false,
+    "flipV": false,
+    "repeatU": 1,
+    "repeatV": 1
+   },
+   "faces": {
+    "side": true,
+    "top": false,
+    "bottom": false
+   }
+  },
+  "duration": 2,
+  "fps": 60,
+  "modifiers": [
+   {
+    "id": "e56a376e-b400-41c2-8cfe-1f0e3397651f",
+    "type": "taper",
+    "enabled": true,
+    "mask": {
+     "type": "none",
+     "axis": "y",
+     "start": 0,
+     "end": 1,
+     "strength": 1,
+     "invert": false,
+     "faces": {},
+     "channel": "alpha",
+     "texture": null
+    },
+    "params": {
+     "direction": "y",
+     "amount": 0.58
+    }
+   },
+   {
+    "id": "d9f6f16b-7e73-4bb2-9ae4-a9ee99e9e08e",
+    "type": "twist",
+    "enabled": true,
+    "mask": {
+     "type": "none",
+     "axis": "y",
+     "start": 0,
+     "end": 1,
+     "strength": 1,
+     "invert": false,
+     "faces": {},
+     "channel": "alpha",
+     "texture": null
+    },
+    "params": {
+     "direction": "y",
+     "angle": 810
+    }
+   }
+  ],
+  "alphaCutout": null,
+  "material": {
+   "textureComposition": "main",
+   "image": "",
+   "modifiers": []
+  }
+ },
+ "verts": 390,
+ "tris": 1400
+}

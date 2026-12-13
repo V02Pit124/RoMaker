@@ -1,0 +1,51 @@
+{
+ "file": "Mesh slash project.zvfx",
+ "mesh": {
+  "version": 1,
+  "name": "Mesh flipbook",
+  "geometry": {
+   "shape": "slash",
+   "radius": 1,
+   "height": 2,
+   "width": 2,
+   "depth": 0.89,
+   "segments": 25,
+   "rings": 14,
+   "arc": 180,
+   "thickness": 0.42,
+   "sharpness": 1,
+   "taperStart": 0.35,
+   "taperEnd": 0.35,
+   "invertNormals": false,
+   "adaptive": {
+    "enabled": true,
+    "preview": "standard",
+    "export": "standard"
+   },
+   "uv": {
+    "preset": "vertical",
+    "rotation": 0,
+    "flipU": false,
+    "flipV": false,
+    "repeatU": 1,
+    "repeatV": 1,
+    "bladeInset": 12
+   },
+   "faces": {
+    "front": true,
+    "back": true
+   }
+  },
+  "duration": 1,
+  "fps": 20,
+  "modifiers": [],
+  "alphaCutout": null,
+  "material": {
+   "textureComposition": "main",
+   "image": "",
+   "modifiers": []
+  }
+ },
+ "verts": 390,
+ "tris": 1400
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Jaxelos Explosion",
+    "element": ["impact/explosion", "beam", "lightning"],
+    "skillType": "ultimate",
+    "description": "Five-stage blue–purple ultimate: charge with lightning, energy shot, 95-stud Neon dome with wind and shockwave rings, then a 500-stud light pillar with rock debris and an inverted screen flash (no script, showcase layout).",
+    "tags": ["ultimate", "explosion", "beam", "pillar", "shockwave", "blue", "purple", "charge", "debris", "heavy"],
+    "bestTrick": "Scale ladder: charge sparks 0.2–0.75 studs → projectile 2–3.5 → Neon dome 95 → shockwave 220 → pillar 500, with pillar streaks at speed 1000–2000 and life 0.1–0.2.",
+    "score": 4,
+    "weak": "No script or timing, 134 emitters saved Enabled, thousands of particles and sizes up to 275 studs."
+  },
+  {
+    "name": "Jaxelos Cosmo",
+    "element": ["star/sparkle", "impact/explosion"],
+    "skillType": "projectile",
+    "description": "Cosmic orange-and-blue energy ball: 1.25 s charge with lightning, 0.5 s flight of 70 studs, implosion and a galaxy-smoke explosion with floating stars (scripted, with exact timings).",
+    "tags": ["projectile", "explosion", "cosmic", "galaxy", "charge", "orange-blue", "implosion", "star", "scripted"],
+    "bestTrick": "Implosion 0.1 s before the boom: a glow shrinks 15 → 0 in 0.08 s at 1.925 s, white flash 0 → 30 at 1.975 s, impact at 2.025 s, each bright burst with a black LE 0 twin.",
+    "score": 5,
+    "weak": "No camera shake, sound or hit-test; ~265 particles per cast."
+  },
+  {
+    "name": "Milio Impact",
+    "element": ["impact/explosion", "fire"],
+    "skillType": "AoE",
+    "description": "Orange-brown ground slam: a spinning magic sigil for 0.5 s, then a two-step fire-orange impact with spikes, embers, burned black rings and a long smoke cloud.",
+    "tags": ["impact", "ground-slam", "AoE", "magic-circle", "sigil", "orange", "smoke", "embers", "stomp"],
+    "bestTrick": "Two-step hit: the same impact flipbook at 0.475 s (life 0.13) and 0.5 s (life 0.17), size −2 → 12, while the 'in' sigil (delay 0.05, life 0.5) hands off to the 'out' sigil born at 0.5 s.",
+    "score": 4,
+    "weak": "55 smoke particles living up to 7 s; no script, sound or shake."
+  },
+  {
+    "name": "Domain Expansion Pop",
+    "element": ["dark/shadow", "buff/aura"],
+    "skillType": "ultimate",
+    "description": "VFX Forge mesh-flipbook template for a domain expansion pop: an animated decal sphere and a 2 s floor splash (needs the VFX Forge module and re-uploaded frames).",
+    "tags": ["domain-expansion", "mesh-flipbook", "dome", "floor", "template", "VFX-Forge", "ultimate"],
+    "bestTrick": "Decal flipbook (15+ frames) on an invisible carrier mesh: dome plays short, floor lasts EffectDuration 2 s.",
+    "score": 2,
+    "weak": "Template only; needs the VFX Forge runtime and 30+ third-party frame ids."
+  },
+  {
+    "name": "Color Orb",
+    "element": ["buff/aura"],
+    "skillType": "technique demo",
+    "description": "Calm teal-and-maroon magic orb (colour study): Highlight sphere shells, breathing glows, slow ground ripples, rising shards and curved tendril beams, all looping.",
+    "tags": ["orb", "aura", "buff", "idle", "loop", "teal", "maroon", "colour-study", "beam", "highlight"],
+    "bestTrick": "Palette discipline: every emitter cloned in teal #00755e, maroon→gold #5a1215→#ba8407, white and black, mixed by rate (1–4) instead of new textures.",
+    "score": 4,
+    "weak": "3 Highlights per orb and Br 10 LE 1 beams that bloom hard."
+  },
+  {
+    "name": "Orb",
+    "element": ["dark/shadow", "buff/aura"],
+    "skillType": "technique demo",
+    "description": "Looping purple-and-black vortex orb: counter-rotating black spirals, a bright rim and an expanding floor ripple, seamless via rate × lifetime = 2 (no script).",
+    "tags": ["orb", "vortex", "portal", "dark", "purple", "loop", "aura", "idle", "cheap"],
+    "bestTrick": "Seamless loop with Rate × Lifetime = 2 (2/s × 1 s or 4/s × 0.5 s) and transparency 1 → 0 → 1; 6 of 17 layers are black LE 0 at ZOffset −1.1.",
+    "score": 4,
+    "weak": "Floor layers face the camera, so the 'floor' only works from the default view."
+  },
+  {
+    "name": "Red Cube",
+    "element": ["fire", "slash", "impact/explosion"],
+    "skillType": "ultimate",
+    "description": "R6 katana cutscene with an animated camera: hand charge, fiery dash with little glowing cubes, stacked red slashes, a purple-shifted impact and ground bursts (VFX timing not included).",
+    "tags": ["cutscene", "katana", "slash", "fire", "impact", "dash", "camera-animation", "R6", "red", "cube"],
+    "bestTrick": "Hue shift on the hit: the whole skill is orange-red but the impact frame goes purple/blue (#8d30ff, #a95eff, #4e57ff) for 0.05–0.2 s, with a LE −5 core streak.",
+    "score": 4,
+    "weak": "Script never fires the EmitModule, so the per-beat VFX timing is missing; VFX folder saved twice (~570 particles each)."
+  },
+  {
+    "name": "Shadow Slave",
+    "element": ["dark/shadow"],
+    "skillType": "technique demo",
+    "description": "R6 shadow-themed character with a baked 3.1 s Moon Animator move: two low crouch drops, a 0.3 s frozen pose and a 6.5-stud lunge (animation only, no particles).",
+    "tags": ["animation", "R6", "shadow", "character", "lunge", "crouch", "moon-animator", "no-vfx"],
+    "bestTrick": "0.3 s freeze (1.4–1.7 s) right before a one-step 6.5-stud Torso lunge at 2.3 s.",
+    "score": 2,
+    "weak": "No VFX at all; looped Movement-priority animation that moves the Torso instead of the root."
+  },
+  {
+    "name": "QP2V40",
+    "element": ["lightning", "impact/explosion", "dark/shadow"],
+    "skillType": "technique demo",
+    "description": "Part-icles preset pack: red and blue procedural lightning, a 6-chunk bouncing debris ring, a tuned impact camera-shake curve, a 513-stud travelling bolt flash and black Highlight silhouettes (needs the Part-icles runtime).",
+    "tags": ["lightning", "debris", "camera-shake", "presets", "Part-icles", "silhouette", "highlight", "impact", "red", "blue"],
+    "bestTrick": "Impact shake envelope: amplitude 0 → 3.98 at 0.108 s → 1.44 at 0.241 → 0.49 at 0.525 → 0.02 at 1 s, frequency 12, rotation 4.32° → 0.37°.",
+    "score": 3,
+    "weak": "Presets only; needs the Part-icles runtime, and bolts are many Neon parts."
+  },
+  {
+    "name": "Wind and Smoke",
+    "element": ["wind", "impact/explosion"],
+    "skillType": "technique demo",
+    "description": "Dust-and-wind burst kit: snapping grey pressure rings, brown and grey smoke thrown out and pulled down by gravity, a flat floor dust ring and dark dirt grains.",
+    "tags": ["wind", "smoke", "dust", "landing", "stomp", "dash", "ground", "shockwave", "kit"],
+    "bestTrick": "Heavy dust: smoke speed 50–120 with Drag 8 and Acceleration (0, −10, 0), every texture doubled in brown #b27452 and grey #4f4f4f.",
+    "score": 3,
+    "weak": "225 particles per burst, a duplicated layer set, and 0.8-transparent rings that vanish on bright floors."
+  },
+  {
+    "name": "Debris Decals",
+    "element": ["impact/explosion"],
+    "skillType": "technique demo",
+    "description": "Texture board of 55 decals: 21 smoke sprites, 5 rock-debris sprites, a bullet-impact sheet and 28 unnamed crack/debris textures for building impacts.",
+    "tags": ["textures", "debris", "smoke", "decals", "impact", "crack", "library", "sprites"],
+    "bestTrick": "A top-face decal board you can view from above to pick smoke and debris sprites quickly.",
+    "score": 2,
+    "weak": "Not an effect; 28 unnamed third-party textures and unknown sheet layouts."
+  },
+  {
+    "name": "Lava Mesh Wall",
+    "element": ["fire"],
+    "skillType": "technique demo",
+    "description": "VFX Forge mesh-flipbook template: a wall mesh with an animated yellow lava decal that plays for 1.5 s (needs the VFX Forge module and re-uploaded frames).",
+    "tags": ["lava", "wall", "barrier", "fire", "mesh-flipbook", "template", "VFX-Forge"],
+    "bestTrick": "Decal flipbook on a wall mesh tinted #ffff00 with EmissiveStrength 1, EffectDuration 1.5 s.",
+    "score": 2,
+    "weak": "Template only; static without the VFX Forge runtime, 15+ frame ids to re-upload."
+  }
+]

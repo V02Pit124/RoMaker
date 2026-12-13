@@ -1,0 +1,25 @@
+{
+  "xsf-guns": {
+    "blocked": "never install: it reports every player's UserId to the author's licence server (xsfshooter.vercel.app) at start and every 15 minutes, that server can push gameplay values into the game, 117 of 206 scripts are minified so they cannot be audited, and the readme says not to pass the file around",
+    "localOnly": true,
+    "safety": "unsafe - licence phone-home: posts every player UserId to xsfshooter.vercel.app and accepts gameplay values back; 117 of 206 scripts minified"
+  },
+  "soul-sword-r6": {
+    "localOnly": true
+  },
+  "weapon-locomotion-r15": {
+    "localOnly": true
+  },
+  "cartoon-ui-icons-1": {
+    "localOnly": true
+  },
+  "timer-overlays": {
+    "localOnly": true
+  },
+  "flashlight": {
+    "localOnly": true
+  },
+  "handguns": {
+    "safety": "unsafe - GunScript damages whatever part the client reports through ServerControl RayHit (no range, ammo or fire-rate check) and FireSound/ReloadSound let a client play or stop any Sound; keep the 4 pistol meshes only, never the scripts"
+  }
+}

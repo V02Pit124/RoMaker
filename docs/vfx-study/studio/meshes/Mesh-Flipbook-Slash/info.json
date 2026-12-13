@@ -1,0 +1,32 @@
+{
+ "file": "<romaker>\\library\\vfx\\Open Source Effects\\Mesh Flipbook Slash.obj",
+ "objects": 1,
+ "meshes": [
+  {
+   "name": "Mesh flipbook_0001",
+   "tris": 1344,
+   "verts": 776,
+   "size": [
+    0.998,
+    0.89,
+    2.0
+   ],
+   "obj": "Mesh_flipbook_0001.obj",
+   "materials": []
+  }
+ ],
+ "actions": [],
+ "frame_range": [
+  1,
+  250
+ ],
+ "fps": 24,
+ "materials": [
+  "Dots Stroke",
+  "Material"
+ ],
+ "images": [
+  "Render Result",
+  "Viewer Node"
+ ]
+}

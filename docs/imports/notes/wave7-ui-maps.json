@@ -1,0 +1,403 @@
+{
+  "supercar-shop": {
+    "title": "UIverse Supercar Shop Kit",
+    "author": "UIverse (READ ME: \"UIverse Supercar Shop Kit (Free) - made by UIverse\")",
+    "category": "shop",
+    "what": "A flashy cartoon Robux shop for a car game, built entirely in code by one 1,351-line LocalScript: a 900 x 556 orange-bezel window with a flame border, sections Exclusives (2 flying-car hero cards), Packs (Starter Pack, Server Luck), Boosts (x2 Gold, VIP, x2 Nitro), Gold (+100/+500/+2.5K) and Speed (+5/+25/+100), plus a wobbling cart HUD button, particle bursts, coin rain, flying cars and 13 sounds. Items with ProductId 0 are demo buys that only play the celebration.",
+    "how": [
+      "ShopController builds every frame at runtime on a fixed 1280 x 720 'stage'; a UIScale sets Scale = min(viewport.X/1280, viewport.Y/720) x Config.UIScale (0.82) and refits on ViewportSize change",
+      "Config ModuleScript holds images (14 author uploads), 8 colour pairs (light top, dark bottom), 5 sections of items with Kind hero/pack/luck/tile, Price, OldPrice, Tag, Fx (fire, coins, sparkle) and ProductId",
+      "Buy: ProductId > 0 calls MarketplaceService:PromptProductPurchase; PromptProductPurchaseFinished (client) plays the celebration and a toast; ProductId 0 plays the celebration with '(demo, no Robux spent)'",
+      "SupercarShopServer builds a ProductId -> item map from the Config inside StarterGui and sets MarketplaceService.ProcessReceipt only when at least one real ProductId exists",
+      "Animations: window pops with UIScale Back 0.42 s, close 0.12 s overshoot to 1.04 then Back In 0.25 s; hover scales icons to 1.1 with an Elastic -6 deg wobble and a shine sweep; label text 'scrambles' in over 0.6 s; prices roll up",
+      "One always-connected Heartbeat loop moves every ImageLabel particle (position, size, spin, fade after fadeAt 0.6); the flame border has its own Heartbeat that disconnects when the border is gone",
+      "OpenOnJoin opens the shop 1.5 s after joining; IdleFlyEvery 16 s sends a car across the window while it is open; a TestHook BindableEvent lets Studio tests open, close, fly, buy and scroll"
+    ],
+    "parts": [
+      "UIverse Supercar Shop Kit/SupercarShop (ScreenGui, DisplayOrder 20, IgnoreGuiInset, ResetOnSpawn false)",
+      "SupercarShop/ShopController (LocalScript, 1,351 lines: builds UI, particles, sounds, purchases)",
+      "SupercarShop/Config (ModuleScript: images, colours, sections, UIScale 0.82, OpenOnJoin, IdleFlyEvery)",
+      "SupercarShop/Sounds (13 Sounds: Music_Funky, Music_Adventure, CarPassBy x2, EngineStartup, WhooshRise, WhooshIn, CoinRain, CoinDrop, Sparkle, SparkleSprinkle, Pop, Buy)",
+      "SupercarShopServer (Script: ProcessReceipt stub)",
+      "READ ME (disabled Script, text only)"
+    ],
+    "install": [
+      {"from": "UIverse Supercar Shop Kit/SupercarShop", "to": "StarterGui"},
+      {"from": "UIverse Supercar Shop Kit/SupercarShopServer", "to": "ServerScriptService (only after its ProcessReceipt is replaced by RoMaker's receipt handler)"}
+    ],
+    "needs": [
+      "Own Developer Product ids in Config (0 = demo buy)",
+      "A real reward + DataStore save behind every product, inside the game's single ProcessReceipt handler",
+      "The 14 author image ids and 13 sound ids must stay public, or re-upload the art to the owner's account",
+      "A car game for the theme (cars, nitro, speed, gold); retheme by editing Config colours, names and images"
+    ],
+    "risks": [
+      "ProcessReceipt only does plr:SetAttribute('Owned_<Id>', n + 1) and returns PurchaseGranted: nothing is saved, the reward is gone after rejoin and Robux are taken for nothing (its own TODO says 'save it in your DataStore')",
+      "It assigns MarketplaceService.ProcessReceipt directly, so it silently replaces any other receipt handler in the game (Roblox allows only one); no PurchaseId de-duplication and no pcall around granting",
+      "Gift button only shows a toast ('hook this up to your gift system'); the celebration on PromptProductPurchaseFinished is client-side and is not proof of payment",
+      "OpenOnJoin = true pops a Robux shop 1.5 s after every join, which players read as pushy; set it false",
+      "Hover effects use MouseEnter/MouseLeave only, so phones get no hover feedback; the HUD button sits at the left middle (x 18 px) where mobile thumbsticks and Roblox buttons live",
+      "One Heartbeat particle loop stays connected for the whole session and creates/destroys an ImageLabel per particle (bursts of 6-12, coin rain), which is heavier than a pooled emitter on low-end phones",
+      "Fixed-pixel stage at 0.82 of the short side makes text small on phones (14 px descriptions become ~6-7 px on a 375 x 812 portrait screen)",
+      "Real car look-alike art (Inferno GT, Midas GT) is the author's; no licence text"
+    ],
+    "licence": "none found - the READ ME only says 'UIverse Supercar Shop Kit (Free) - made by UIverse'; no terms. Treat as free-model use: own games, no resale, credit UIverse.",
+    "safety": "review - purchase prompt with Config ids (all 0 in the file, demo only); ProcessReceipt stub grants a non-persistent attribute, takes over the game's only receipt handler and saves nothing; no remotes, no http, no require(id)",
+    "decision": "use-as-is - install the ScreenGui as the shop look (it is self-contained and demo-safe with ProductId 0), but never install SupercarShopServer as shipped: route products through RoMaker's own ProcessReceipt module with DataStore saving and PurchaseId de-duplication, set OpenOnJoin false and move the HUD button for mobile.",
+    "style": {
+      "colours": "Orange bezel gradient #FFC846 -> #F07814 over a #963C0C lip, deep red well #782416 -> #3A0E0A, cream rim stroke #FFE282, ink outline #100806; per-item pairs: orange #FFE4B0/#F6963E, purple #C4AAFF/#764CD6, blue #B2D8FF/#408CE2, green #BAF2BE/#42B65C, yellow #FFECA0/#F0B430, pink #FFC8CE/#E66E7E, cream #FFF3D4/#F0CC8C, violet #CEBAFF/#8C64E6; gold title gradient #FFF5A0 -> #FFAA1E; old price struck with a #FF3232 line at -6 deg",
+      "fonts": "Montserrat Heavy (FONT_BLACK) for all titles and prices, Montserrat Bold for 14 px descriptions; Robux glyph utf8.char(0xE002) before every price",
+      "corners": "UICorner 22 px window/lip/bezel, 17 rim, 14 well and header band, 12 cards, 10 buttons (default), 9 gloss, 7 rails",
+      "strokes": "Black-ink UIStroke 3 px on every card/button (4 px window lip), Round joins, Border mode; text strokes 2-3.5 px ink; inner white glow stroke 2.5 px at 0.25 transparency with a vertical transparency gradient (BorderStrokePosition Inner)",
+      "nineSlice": "none - everything is Frames + UICorner + UIGradient; a studs texture 6927295847 tiles at 46 x 46 px at 0.82 transparency inside panels",
+      "sizes": "Stage 1280 x 720; window 900 x 556 centred at (640, 384); header band 64 px; bezel 14 px; title 40 px; card names 25-28 px; descriptions 14 px; buy row 46 px high; tile row 240 px with 3 tiles (1/3 width - 8 px); HUD cart button 96 x 88 px with SHOP 24 px under it",
+      "devices": "PC first: one UIScale fits any screen, touch works for buttons and hero cards, but hover-only feedback and small text on phones; no gamepad selection"
+    },
+    "use": "use UIverse Supercar Shop: StarterGui SupercarShop for a car/simulator Robux shop; edit Config (ids, names, colours, images), OpenOnJoin false; products go through RoMaker's receipt module, never SupercarShopServer.",
+    "lessons": [
+      "'3D lip' buttons: a root Frame in the dark colour with a 3 px ink stroke, a Face child 6 px shorter (Size 1,0,1,-6) with a light->dark UIGradient, and a white Gloss pill on the top 42 % at ~0.6 transparency",
+      "Fit a fixed-pixel design with one UIScale: Scale = min(vp.X/1280, vp.Y/720) x 0.82, refit on Camera ViewportSize change; but keep body text >= 14 px at the smallest target or it becomes unreadable on phones",
+      "A pop-in that feels good: UIScale 0 -> 1 with Back Out 0.42 s; close with a 0.12 s overshoot to 1.04 then Back In 0.25 s",
+      "Hover juice per item: scale icon to 1.1 (Back 0.18 s), start at -6 deg and Elastic back to 0 in 0.45 s, plus a white diagonal shine strip sweeping across the card, throttled to once per 0.6 s",
+      "Old price + new price: the old price in light grey with a 3 px red line rotated -6 deg, sized from TextBounds.X + 6 so it always fits the text",
+      "ProcessReceipt must save the grant (DataStore, keyed by PurchaseId) before returning PurchaseGranted, and a game may have only one handler: kits that assign their own must be merged, never installed side by side",
+      "Never auto-open a Robux shop on join; open it from a HUD button, a shop zone or after the first reward",
+      "One shared particle list updated in a single Heartbeat (age, velocity, gravity, spin, size s0 -> s1, fade after 60 % of life) is a cheap 2D UI particle system; pool the ImageLabels on mobile"
+    ]
+  },
+
+  "studs-ui-2": {
+    "title": "Studs UI Pack 2 (v1.4)",
+    "author": null,
+    "category": "hud",
+    "what": "A complete bright simulator UI in one place file (.rbxl): ScreenGui GameUI with a HUD (left menu Daily/Shop/Pass/Rebirth/Index, cash and rebirth counters with a multiplier bar, Friend Boost text, Cash/Rebirth/Verified boost icons, X2 Money/X2 Luck product buttons, Starter Pack button, Base/StockShop/Upgrades bottom bar) and 9 windows: Index, Pass, Rebirth, Shop (exclusive crate with drop chances), StockShop, Upgrades, Daily rewards, Settings and Starter Pack. 2,396 instances, all scale-sized; only 3 small client scripts for open/close and button feel.",
+    "how": [
+      "LocalScript in StarterPlayerScripts waits for PlayerGui.GameUI; every TextButton/ImageButton gets a UIScale: hover 1.05 (Quad 0.125 s) with a Hover sound, press 0.95 (0.1 s) with a Click sound, release back to 1.05",
+      "A HUD button opens the Main frame with the same name (HUD Shop -> Main.Shop); any button named Close closes the open window",
+      "OpenManager: only one window at a time; open moves it from (0.5, 1.5) to (0.5, 0.5) with Quad Out 0.35 s, close back down in 0.3 s, then Visible = false; clicks during a tween are ignored",
+      "Anything tagged SunRotate spins from 180 to -180 deg in 3 s Linear, repeating forever (sunburst behind rewards)",
+      "ClientSoundsManager plays SoundService.SFX sounds by name (11 sounds: RollFinish, RollRandom, Click, Hover, Error, Buy, Success, Collect, Purchase, Placed, Remove; SoundGroup volume 0.5)",
+      "No server side at all: counters, prices (' 19', ' 99'...), chances (65 % / 45 % / 15 %) and '57/100 XP' are placeholder text"
+    ],
+    "parts": [
+      "StarterGui/GameUI/HUD: Left, Right, Top, Bottom, BottomLeft, BottomRight frames",
+      "StarterGui/GameUI/Main: Index, Pass, Rebirth, Shop, StockShop, Upgrades, Daily, Settings, StarterPack (Visible = false)",
+      "StarterGui/GameUI/BackgroundImage (Delete): a full-screen preview backdrop to remove",
+      "StarterPlayer/StarterPlayerScripts/LocalScript + ClientSoundsManager + OpenManager",
+      "SoundService/SFX SoundGroup with 11 Sounds",
+      "Template place: Baseplate 2048 x 16 x 2048, SpawnLocation, Lighting with Atmosphere, Bloom, DepthOfField, SunRays, Sky"
+    ],
+    "install": [
+      {"from": "StarterGui/GameUI", "to": "StarterGui (delete 'BackgroundImage (Delete)')"},
+      {"from": "StarterPlayer/StarterPlayerScripts/LocalScript", "to": "StarterPlayer/StarterPlayerScripts"},
+      {"from": "SoundService/SFX", "to": "SoundService"}
+    ],
+    "needs": [
+      "RoMaker game logic behind every window (currency, rebirths, index, daily, upgrades, stock shop, products, game passes)",
+      "Own product and game-pass ids for X2 Money, X2 Luck, Starter Pack and Pass items",
+      "The tag SunRotate on sunburst images (tags may be lost when copying between places)",
+      "A current Studio: UIShadow (42) and scaled UIStroke thickness need recent engine features"
+    ],
+    "risks": [
+      "Pure UI: nothing is wired to data; every number and price is placeholder text",
+      "Hover sounds and scales use MouseEnter/MouseLeave, so phones only get the press feedback",
+      "Hover/click tweens are created per button and never cleaned up; fine for a static UI, leaks if buttons are cloned and destroyed often (shop items)",
+      "Window open blocks while animating (0.35 s); a quick second click is dropped",
+      "Ships as a full place (.rbxl) with its own Lighting and baseplate: copy only GameUI, the scripts and SFX",
+      "75 TextLabels still use LegacyArial (unstyled defaults) - restyle before shipping"
+    ],
+    "licence": "none found - no readme or licence text in the place; author unknown. Treat as free-model use: own games, no resale.",
+    "safety": "clean - 3 client scripts (100, 15 and 82 lines), no remotes, no purchases, no http, no require(id)",
+    "decision": "use-as-is - clean, complete and well layered simulator UI; install GameUI + scripts + SFX and wire RoMaker's systems (currency, rebirth, daily, shop, passes) behind the windows by name.",
+    "style": {
+      "colours": "Bright candy gradients over a dark 0.5-transparent window body: pink->red header #FF008C -> #FF0004, close button #FF72C7 -> #FF0004 on #790307, yellow->orange #FFEA00 -> #FF6A00, yellow->green #FFFF00 -> #15FF00, purple #EA00FF -> #6A00FF, sky blue #90EBFD -> #077EFE, rainbow crate card (cyan, pink, yellow, cyan, violet); outlines near-black #191919 or deep purple #180929; UIShadow glows in orange #FFAA00, purple #AA55FF, lime #AAFF7F, white",
+      "fonts": "GothamSSm weight 800 on 313 labels, custom font rbxassetid://12187370747 weight 900 on 18 big titles, GothamSSm 700 on 4; 335 of 413 labels TextScaled; titles are doubled (a 'Color' label at y 0.45 over a dark copy) for a hard drop shadow",
+      "corners": "142 UICorners (radius not in the dump); pill-shaped buttons and rounded windows",
+      "strokes": "655 UIStrokes with scaled thickness (values 0.005-0.1, i.e. a fraction of the element size): 'Outer' dark stroke 0.045-0.1 on text and buttons plus an 'Inner' white stroke 0.015-0.05 at 0.33-0.43 transparency for a bevel highlight; windows 0.008 outer + 0.005 inner",
+      "nineSlice": "none - Frames with UIGradient (363), a tiled studs texture rbxassetid://89333738374139 faded by a 0.837 -> 0.037 transparency gradient, and a striped 'Effect' frame whose 12-stop transparency gradient draws diagonal shine bands",
+      "sizes": "All Scale: HUD Left 0.187 x 0.512 at x 0.097, Top/Bottom 0.4 wide, windows 0.4-0.6 x 0.45-0.6 with UIAspectRatioConstraint (17), header 0.171 of window height, close button 0.08 wide, scrolling list 0.985 x 0.822",
+      "devices": "PC and mobile (scale + aspect constraints + TextScaled); hover feedback PC only; no gamepad selection"
+    },
+    "use": "use Studs UI Pack 2: GameUI for a simulator/tycoon HUD with Shop, Pass, Rebirth, Index, Daily, Upgrades, StockShop and Settings windows; delete the background image and wire RoMaker systems by window name.",
+    "lessons": [
+      "Scaled UIStroke (thickness 0.06 of the element) keeps outlines proportional on every screen; pair an 'Outer' dark stroke (0.05-0.1) with an 'Inner' white stroke (0.015-0.05, transparency 0.33) for a cheap bevel",
+      "Name-matching wiring: a HUD button opens the Main frame with the same name and any button named Close closes it; adding a window needs no code",
+      "One-window-at-a-time manager: slide from (0.5, 1.5) to (0.5, 0.5) in 0.35 s Quad Out, back in 0.3 s, ignore clicks while tweening",
+      "Button feel: hover 1.05 in 0.125 s, press 0.95 in 0.1 s, release to 1.05, Hover sound at volume 0.25 and Click at 0.5",
+      "Hard drop-shadow text without images: two identical TextLabels, the top coloured one offset up to y 0.45, both with the same dark stroke",
+      "A tiled stud texture faded by a top-to-bottom transparency gradient (0.84 -> 0.04) gives panels the Roblox 'studs' feel without stealing contrast",
+      "Diagonal shine bands: a white frame at 0.5 transparency with a many-stop transparency gradient (opaque spikes at 0.024, 0.277, 0.363...) rotated over a card",
+      "Spin sunbursts with one infinite tween (Rotation 180 -> -180, 3 s Linear, RepeatCount -1) driven by a tag, not per-object scripts",
+      "UIShadow (42 here) gives coloured glows behind icons without a glow image; check the engine version before relying on it"
+    ]
+  },
+
+  "ui-icon-pack": {
+    "title": "UI Icon Pack",
+    "author": null,
+    "category": "icons",
+    "what": "270 game-UI icons in 15 themed folders, each as a transparent 512 x 512 PNG and an editable SVG: Navigation 28, Social 20, Moderation/Security 22, Audio/Media 22, Rewards/Currency 20, Game Utilities 22, Items/Inventory 17, Building 20, Events/Seasonal 16, Tools 14, Profile 10, Maps/World 15, Vehicles 16, Emotes 17, Extra 11. One consistent glossy style: a vertical gradient fill, dark navy outline and a soft drop shadow.",
+    "how": [
+      "Glyphs are Font Awesome 6 solid icon shapes (same names: circle-dollar-to-slot, up-right-from-square, sack-dollar; the coins path is the FA coins path) restyled in SVG",
+      "Fill: a 'body' linearGradient light top -> pale middle (48 %) -> deep bottom, plus a white 'shine' gradient (0.92 -> 0 opacity) clipped to the top half at 0.65 opacity",
+      "Outline #030C2E in three stacked strokes (about 28.2, 19.5 and 7.7 units on 512; 24.6/17/6.7 on 38 icons), so the edge reads as a thick dark rim with a lighter inner line",
+      "SVG drop shadow filter (region -30 % .. +160 %); PNGs are pre-rendered at 512 x 512 RGBA",
+      "Colour per folder: cyan-blue for navigation/social/utilities/building/maps (#74F6FF, #57DCFF, #4DE7FF, #50F6DC), magenta #EC66FF for audio, gold #FFCB38 for rewards, orange #F5B260 for items, amber #FFBD38 for events, pale blue #B6D8FF for profile, yellow #FFC936 for emotes"
+    ],
+    "parts": [
+      "UI_Icon_Pack/01_Navigation_UI .. 15_Extra_Icons: 270 PNG + 270 SVG",
+      "README.txt (folder list and counts)",
+      "Home library/icons/UI Icon Pack with _contact.png"
+    ],
+    "install": [
+      {"from": "UI_Icon_Pack/<folder>/<name>.png", "to": "Roblox image upload -> ImageLabel.Image (rbxassetid)"}
+    ],
+    "needs": [
+      "Upload only the icons a game uses (Assets page / queue_uploads)",
+      "Font Awesome attribution if the game credits assets (FA Free icons are CC BY 4.0)"
+    ],
+    "risks": [
+      "Brand glyphs inside: fonticons and fonticons-fi are Font Awesome's own logo marks, bluetooth is a trademark: don't use them as game icons",
+      "Fine detail (fingerprint, handshake, sliders) blurs below ~48 px on screen; the thick rim helps but test at the real size",
+      "Mostly cool blue: currency and rewards need the gold folder, not a recolour of the blue ones",
+      "No author or source page in the pack"
+    ],
+    "licence": "README only lists folders and says 'Use the PNGs directly in Roblox UI or mockups'; no licence text and no author. The glyph shapes are Font Awesome Free 6 (icons CC BY 4.0, attribution expected); brand logos excluded.",
+    "safety": "clean - images and SVG only (SVGs checked: gradients, clip paths, a shadow filter, no scripts or links)",
+    "decision": "use-as-is - the biggest consistent general-purpose icon set in the library (270 icons covering settings, social, moderation, media, rewards, building, vehicles, emotes); skip the brand marks and credit Font Awesome.",
+    "use": "use UI Icon Pack: pick by folder (gear, xmark, house, coins, gem, trophy, gift, lock, user-plus...) for HUD buttons, settings rows and admin/moderation panels; upload only what the game needs.",
+    "lessons": [
+      "A whole icon family reads as one set when every icon shares the same three things: one gradient recipe, one outline colour (#030C2E) and one shadow; only the hue changes per category",
+      "Glossy icon recipe: vertical gradient light -> pale (48 %) -> deep, a white shine clipped to the top half (opacity 0.92 -> 0) at 0.65, dark rim about 5 % of the icon size (28 on 512)",
+      "Colour by meaning: gold for rewards and currency, orange for items, magenta for audio/media, cyan-blue for navigation and settings",
+      "Keep SVG masters next to 512 px PNGs: recolour or resize from the SVG, upload the PNG",
+      "Icon packs built from Font Awesome keep its names (sack-dollar, up-right-from-square): search by FA name, and drop brand glyphs"
+    ]
+  },
+
+  "text-effects": {
+    "title": "Text Effects Pack",
+    "author": null,
+    "category": "graphics",
+    "what": "13 Photoshop text styles for titles and thumbnails, each a 4000 x 2000 PSD (RGB, 8-bit, 3.8-56 MB) with an editable text layer, plus a 4000 x 2000 transparent PNG preview of the word: BASIC (dark teal outline), BOOM! (yellow-orange comic with purple extrude), DIAMOND (icy sparkle texture), GLASS (rainbow chrome italic), GLITCH (RGB split slices), GOLD (serif gold bevel), GRAFFITI (red-white marker italic), METAL (brushed steel bevel), NEON (pale glow on blue halo), PIXEL (cyan-blue gradient, dark extrude), SPARKLEY (gold glitter italic), THREE-D (pale blue striped block), YUMMY (peach candy with rainbow rim).",
+    "how": [
+      "Each PSD is a layer-style template: replace the text in the PSD, export a PNG, upload it as a decal/image",
+      "PNG previews are just the style name rendered on a transparent 4000 x 2000 canvas, so they work as ready word-art only for those exact words",
+      "PSDs (208 MB in total) stay in the work folder library/imports/icons/text-effects/files; the home library/icons/Text Effects Pack keeps the 13 PNG previews"
+    ],
+    "parts": [
+      "Text-Effects/Files/<STYLE>.psd x 13 (work folder only)",
+      "Text-Effects/Files/<STYLE>.png x 13 previews (home folder)"
+    ],
+    "install": [
+      {"from": "Text-Effects/Files/<STYLE>.psd", "to": "Photoshop or Photopea: edit text, export PNG -> Roblox image upload"}
+    ],
+    "needs": [
+      "Photoshop or Photopea (free, in the browser) to edit the PSD text; the fonts used by each style may not be installed and will be substituted",
+      "Crop exported PNGs to the text before uploading (a 4000 x 2000 canvas wastes most of Roblox's 1024 px upload limit)"
+    ],
+    "risks": [
+      "Roblox downsizes uploads to at most 1024 px, so a 4000 px canvas with a word in the middle ends up small and soft unless cropped first",
+      "Text baked into images can't be translated or changed in-game; use it for logos, titles and thumbnails, not for UI labels",
+      "PSDs are large (GRAFFITI 56 MB, SPARKLEY 33 MB): keep them out of git",
+      "No author or licence"
+    ],
+    "licence": "none found - no readme or licence file; author unknown. Use for own game titles and thumbnails, no resale of the templates.",
+    "safety": "clean - PSD and PNG images only (PSD headers checked: 8BPS v1, 4000 x 2000, RGB 8-bit)",
+    "decision": "use-as-is - a handy title/thumbnail word-art kit for the owner: edit in Photopea, crop, upload; RoMaker itself only shows the previews.",
+    "use": "use Text Effects Pack: pick a style for the game logo, thumbnail title or a big reward banner (BOOM!/GOLD/SPARKLEY for rewards, NEON/GLITCH for sci-fi, YUMMY for food/cute); edit the PSD text in Photopea, crop, upload.",
+    "lessons": [
+      "Thumbnail and logo text styles that read at small size: a thick dark outline or extrude plus a strong vertical gradient (BOOM!, PIXEL, GRAFFITI); thin bevels (METAL, GOLD serif) lose detail below ~200 px",
+      "Match the word-art to the genre: comic BOOM!/GRAFFITI for simulators, GOLD/SPARKLEY for rewards and premium, NEON/GLITCH for sci-fi and horror, YUMMY for food and cute games",
+      "Crop word-art to its bounds before upload: Roblox scales images to max 1024 px, so empty canvas costs resolution",
+      "Keep in-game UI text as TextLabels with UIStroke + UIGradient (translatable, editable); bake text into images only for logos, thumbnails and one-off banners"
+    ]
+  },
+
+  "thumbnail-template": {
+    "title": "Thumbnail Template Pack (CTR Template)",
+    "author": null,
+    "category": "graphics",
+    "what": "A Blender scene for making Roblox game thumbnails/icons ('CTR' = click-through rate): two versions of the same .blend for Blender 3.6+ (6.8 MB, saved by 3.6) and 4.5+ (6.7 MB, saved by 4.5), plus a 1920 x 1080 RGB PSD 'CTR Asset Pack' (174 MB) for compositing. No PNG previews. For the owner as a thumbnail tool; RoMaker does not open or render it.",
+    "how": [
+      "The .blend holds a posed-character scene: collections Bacon Man, Bacon Woman, Starter Man Rig, Starter Woman Rig, Essentials, Fake Shadows and Shapes; 46 objects including Man1-15 / Woman1-15 body parts, Man Head, Woman Head, Baconhair15, Baseplate, Gear, Text, Suzanne, a Camera and one Sun light (read from the file's block names only, not opened)",
+      "7 images are packed inside the file (bacon hair and girl hair diffuse maps, Baseplate2 diffuse, Default Roblox Face, a Studit normal map), so it should open without pink textures even though the saved paths point to the author's folders (..\\RobloxAccessories, ..\\Textures\\Roblox HD Faces, the stud_it add-on)",
+      "Workflow: pose the rigs in Blender, render at 1920 x 1080, then finish (text, glow, arrows, background) in the PSD asset pack",
+      "No text datablocks or Python found in either .blend (byte scan), so nothing should auto-run; still open it with Blender's 'Auto Run Python Scripts' off"
+    ],
+    "parts": [
+      "CTR-Pack/Files/(3.6+) CTR Template.blend",
+      "CTR-Pack/Files/(4.5+) CTR Template.blend",
+      "CTR-Pack/Files/CTR Asset Pack.psd (1920 x 1080, 174 MB)"
+    ],
+    "install": [
+      {"from": "CTR-Pack/Files/(4.5+) CTR Template.blend", "to": "Owner's Blender (4.5+), scripts auto-run off"},
+      {"from": "CTR-Pack/Files/CTR Asset Pack.psd", "to": "Photoshop or Photopea for the final thumbnail"}
+    ],
+    "needs": [
+      "Blender 4.5+ (or 3.6+ for the older file) and Photoshop/Photopea",
+      "The owner's own game characters or avatar exports for real thumbnails",
+      "Roblox thumbnail sizes: thumbnails 1920 x 1080 (16:9), game icon 512 x 512"
+    ],
+    "risks": [
+      "Hair, face and rig meshes look like ripped Roblox avatar assets (Bacon Hair, Default Roblox Face): fine for the owner's own game promo, not for redistribution",
+      "The rigs may rely on the stud_it add-on for the stud normal map look; without it the packed map still shows but the add-on panel is missing",
+      "174 MB PSD: keep it in the work folder, never in git",
+      "No licence or author"
+    ],
+    "licence": "none found - no readme or licence text; author unknown. Use only to make the owner's own thumbnails; do not redistribute the files.",
+    "safety": "clean - Blender and PSD data files only; read by header and byte scan, not opened: .blend headers BLENDER-v306 / BLENDER-v405, no text blocks or Python, 7 packed PNGs",
+    "decision": "study-only - a Blender thumbnail tool for the owner (open it himself in Blender with auto-run off); RoMaker keeps it in the work folder and does not open, render or ship it.",
+    "use": "use Thumbnail Template Pack: owner opens '(4.5+) CTR Template.blend' in Blender, poses the bacon/starter rigs, renders 1920 x 1080, finishes in 'CTR Asset Pack.psd'.",
+    "lessons": [
+      "Roblox thumbnails are 1920 x 1080 (16:9) and icons 512 x 512; compose for the icon crop too: one big face or object in the centre",
+      "Pack textures into a .blend (File > External Data > Pack Resources) before sharing: this template saves author-only paths but still opens because 7 images are packed",
+      "Blocky avatar look in Blender: separate body-part objects per limb plus a stud normal map and a single sun light; fake shadows as planes under the feet",
+      "Ship a template in two Blender versions (3.6 and 4.5) when users may be on older Blender; newer files don't open cleanly in older versions",
+      "Never open a downloaded .blend with 'Auto Run Python Scripts' on; a byte scan for text blocks/'import bpy' is a quick pre-check"
+    ]
+  },
+
+  "forest-area": {
+    "title": "Forest Area Map Pack",
+    "author": null,
+    "category": "map-stage",
+    "what": "One complete stage room from a stage-based fighting simulator ('Mog'/wins style), not loose kitbash: a 119 x 75-stud green floor with a 119 x 17 entry strip, 8 terraced stud cliffs (3 brown tiers + a green grass cap) framing both sides, 3 big leaning stud trees, 5 red mushrooms, 4 small bushes, 2 grey stone blocks, two more cliffs as gate scenery, a stage door (DoorModel, NextStage 7, Recommended Mog 119,250) with a break-able door wall, an invisible NPC spawn plane, an invisible boundary union, and two wins pads (+75 Wins free, +150 Wins Robux). Overall 165 x 42 x 109 studs (110 tall with the invisible wall), 134 instances, 85 parts (77 MeshParts), no scripts.",
+    "how": [
+      "Root attributes configure the stage for the original game's scripts: NpcDamage 10, NpcHealth 150, WinsReward 2",
+      "DoorModel attributes HasDoorBreak, NextStage 7, RecommendedMog 119250, StagePanel: a 119 x 38.4 x 1.1 SmoothPlastic door (0.5 transparent) and DoorBreak (0.7) close the room",
+      "SpawnNpc is a 119 x 37.8 x 0.45 invisible plane along the back wall where enemies spawn; InvWall is a 160 x 100 x 96 invisible union that keeps players in",
+      "WinsTouchPart and WinTouchPartRobux: a 6.6 x 0.9 x 6.6 grey base under a 5.8 x 1.6 x 5.8 coloured pad (lime #AAB900 free, purple #6225D1 Robux) with a spinning-decal part (image 8097185954 on 4 faces) and a BillboardGui '+75 Wins' / '+150 Wins'",
+      "Cliffs are 4-mesh stacks (StudAssetPack1 Cylinder.057/.058/.063 rock tiers in browns #472E21/#5D3C2B/#7C503A under a Cylinder.059 grass cap #1B3B12), about 35-40 studs wide and 26-40 tall, placed at the 4 corners and as StageMountainLeft/Right (StageGateScenery, CanCollide false) beside the door",
+      "Trees are 7-mesh models (StudAssetPack1 Cube.104-.114: brown trunk + tilted green leaf blocks) about 36-48 wide and 30-34 tall; mushrooms are Cube.093 stem + Circle.004 red cap; bushes are 4 StudPack Cube.082 (CanCollide false)",
+      "Everything is Plastic (no MaterialVariant): the stud look is modelled into the meshes; offline render: the floor sits in a canyon of cliffs, trees lean in from both sides, mushrooms and pads near the front"
+    ],
+    "parts": [
+      "Forest Area/Part x 2 (floor 119 x 10.6 x 75.4 #244C17 and entry strip 119 x 10.6 x 17.6)",
+      "Forest Area/Model x 24 (8 cliffs, 3 trees, 5 mushrooms, 4 bushes, 2 stones; 15 unique stud meshes)",
+      "Forest Area/StageMountainLeft, StageMountainRight",
+      "Forest Area/DoorModel (Door, DoorBreak)",
+      "Forest Area/WinsTouchPart, WinTouchPartRobux",
+      "Forest Area/SpawnNpc, InvWall, Npc (empty folder)"
+    ],
+    "install": [
+      {"from": "Forest Area/Model (cliffs, trees, mushrooms, bushes, stones)", "to": "Workspace/Map/Props (kitbash)"},
+      {"from": "Forest Area (whole room)", "to": "Workspace/Map/Stages (only with a RoMaker stage system that reads the attributes)"}
+    ],
+    "needs": [
+      "The original game's stage, NPC and wins scripts are not included: a RoMaker stage system has to read NpcDamage/NpcHealth/WinsReward/NextStage and drive the door, NPC spawns and pads",
+      "Own product id for the Robux wins pad",
+      "The 15 stud meshes must stay public (author uploads)"
+    ],
+    "risks": [
+      "Without scripts the door, pads and NPC plane do nothing; the 'Mog' naming ties it to one game genre",
+      "The gate cliffs and bushes are CanCollide false (the rest collide); only the invisible InvWall really bounds the room",
+      "Decal 8097185954 and all mesh ids belong to the author",
+      "Sits at world position (-377..-212, 14..123, 777..889): move it to the origin before kitbashing"
+    ],
+    "licence": "none found - no readme or licence in the model; author unknown. Free-model use: own games, no resale.",
+    "safety": "clean - no scripts, no remotes; attributes and a BillboardGui only",
+    "decision": "study-only - one small stage room, use the stud cliffs, trees, mushrooms and bushes as kitbash and the room layout (floor, gate, NPC plane, wins pads) as a template for a RoMaker stage system; not a full map.",
+    "use": "use Forest Area Map Pack: kitbash the terraced stud cliffs, leaning trees and red mushrooms into green zones, or copy the stage-room layout (119 x 75 floor, gate door, back-wall NPC spawn plane, two wins pads) for a stage-based fighting simulator.",
+    "lessons": [
+      "Stage-room template: 119 x 75 floor + 17-stud entry strip, a full-width 38-stud door at the far end, an invisible NPC spawn plane along the back wall and an invisible boundary about 160 x 100 x 96",
+      "Configure stages with attributes on the model (NpcHealth 150, NpcDamage 10, WinsReward 2, NextStage, RecommendedMog) and let one server script read them",
+      "Free vs paid reward pads side by side: same size (5.8 x 1.6 x 5.8 on a 6.6 base), lime for free, purple for Robux, +75 vs +150 (paid = 2x)",
+      "Stud-style terraced cliff = 4 stacked meshes: 3 brown rock tiers (#472E21, #5D3C2B, #7C503A) + 1 grass cap; recolour only the cap to make a new biome (forest green #1B3B12, sakura lilac #B480FF)",
+      "Frame a play floor as a canyon: cliffs 26-40 studs tall at the corners and beside the gate hide the void and the next stage",
+      "Stud look from meshes, not MaterialVariants: all pieces are Plastic with modelled studs, so they render the same on every quality level"
+    ]
+  },
+
+  "sakura-map": {
+    "title": "Sakura Map Pack",
+    "author": null,
+    "category": "map-stage",
+    "what": "The same stage-room template as Forest Area reskinned as a cherry-blossom stage: 119 x 75 lime floor (#679E14) with a 17-stud strip (#50790F), 8 terraced stud cliffs with lilac #B480FF caps (Forest's cliff meshes recoloured), 2 tiered blossom trees (brown trunk + 3 lilac tiers, 16 x 28 x 16), 6 grey stone blocks, two more cliffs as gate scenery, a stage door with a SurfaceGui panel ('STAGE 11', 'Recommended Mog: 5.84M', yellow-black warning stripes) and wins pads (+2.3K / +4.6K Wins). 166 x 39 x 109 studs (110 with the invisible wall), 134 instances, 64 parts (54 MeshParts, 9 unique meshes), no scripts.",
+    "how": [
+      "Root attributes NpcDamage 10, NpcHealth 150, SpawnSpread 20, WinsReward 2; DoorModel NextStage 11, RecommendedMog 5,836,010",
+      "Door SurfaceGui StageInfo: StageName label 0.44 x 0.19 at y 0.22, RecommendedMog label 0.44 x 0.24 at y 0.45, both with a 3 px black UIStroke (ResponsiveBaseThickness 3); warning stripes are 0.51 x 0.047 yellow #FFDF2B bars filled with 12 rotated dark #1C1C1C 0.045-wide stripes",
+      "Cliffs reuse the Forest meshes (Cylinder.057/.058/.063 rock tiers + .059 cap) at 3 sizes (25, 33, 35-40 studs wide) with only the cap recoloured lilac; blossom trees are StudAssetPack1 Cylinder.049-.052 (4 meshes each)",
+      "Wins pads identical to Forest (base 6.6, pad 5.8, decal part 0.8 transparent here), rewards +2.3K free / +4.6K Robux",
+      "Offline render: a lime floor in a canyon of brown cliffs with lilac tops, one blossom tree and stone blocks on each side near the back"
+    ],
+    "parts": [
+      "Sakura Map Pack/Part x 2 (floor and entry strip)",
+      "Sakura Map Pack/Model x 16 (8 cliffs, 2 blossom trees Cylinder.049-.052, 6 StudAssetPack1_Grid stones)",
+      "Sakura Map Pack/StageMountainLeft, StageMountainRight",
+      "Sakura Map Pack/DoorModel (Door with SurfaceGui StageInfo, DoorBreak)",
+      "Sakura Map Pack/WinsTouchPart, WinTouchPartRobux, SpawnNpc, InvWall, Npc"
+    ],
+    "install": [
+      {"from": "Sakura Map Pack/Model (lilac cliffs, blossom trees, stones)", "to": "Workspace/Map/Props (kitbash)"},
+      {"from": "Sakura Map Pack (whole room)", "to": "Workspace/Map/Stages (with a RoMaker stage system)"}
+    ],
+    "needs": [
+      "A RoMaker stage system for the door, NPC spawns and pads (no scripts included)",
+      "Own product id for the Robux pad; the author's mesh ids must stay public"
+    ],
+    "risks": [
+      "Same template as Forest Area: little new geometry (9 unique meshes, 4 shared with Forest)",
+      "'Mog' wording and big numbers (5.84M) are tied to the original game's balance",
+      "Lilac #B480FF reads more purple than cherry pink; recolour to pink (#FFB7D5-ish) for a real sakura look",
+      "Sits at world position (-437..-272, 14..124, 1133..1243): move to the origin before use"
+    ],
+    "licence": "none found - no readme or licence in the model; author unknown. Free-model use: own games, no resale.",
+    "safety": "clean - no scripts, no remotes; attributes, SurfaceGui and BillboardGuis only",
+    "decision": "study-only - a reskin of the Forest stage room; keep the door stage panel (SurfaceGui with warning stripes) as a UI reference and the lilac cliffs and 2 blossom trees as kitbash; not a full map.",
+    "use": "use Sakura Map Pack: kitbash the tiered blossom trees, lilac-capped cliffs and stones for a sakura zone, and copy the door's StageInfo SurfaceGui (stage name, recommended power, warning stripes) for stage gates.",
+    "lessons": [
+      "A new biome from the same room: keep floor, gate, pads and cliff meshes, change only the floor greens and the cliff cap colour (forest #1B3B12 -> sakura #B480FF) and swap the tree model",
+      "Stud blossom tree: brown trunk + 3 stacked lilac tiers shrinking upward, about 16 wide and 28 tall (half a cliff's width)",
+      "Stage gate panel: name label at 22 % height, requirement label at 45 %, both 44 % wide with a 3 px black stroke, framed by yellow #FFDF2B warning stripes with dark #1C1C1C 4.5 %-wide diagonal bars",
+      "Vary one cliff mesh set across 3 sizes (25, 33, 38 studs wide) so repeated cliffs don't look copied",
+      "Show the recommended power on the gate itself so players know when to come back"
+    ]
+  },
+
+  "volcano-map": {
+    "title": "Volcano Map Pack",
+    "author": null,
+    "category": "map-stage",
+    "what": "A small volcano arena, not a full map: a 145 x 145-stud dark brown floor (#582A1B) walled by 4 brown union 'Moutain' ridges (171 x 41 x 40 each), a big crater mesh (62 x 48 x 62) with a Neon lava core, 4 flat Neon lava pools (15.5 x 0.7 x 15.5, #D5733D), rock pieces, a dark metal post/rail piece, two spawn markers and 5 invisible boundary walls (up to 189 x 78 x 44). 202 x 56 x 180 studs visible (206 x 101 x 189 with walls), 41 instances, 17 parts (12 MeshParts, 4 unions), no scripts.",
+    "how": [
+      "Arena = floor + 4 ridge unions forming a square ring + invisible InvParts walls 78 studs tall so players can't climb out",
+      "Lava is Neon (Material 288) orange #D5733D meshes, no ParticleEmitters, lights or damage scripts",
+      "Spawn1 and Spawn2 are invisible 4 x 1 x 2 marker parts, not SpawnLocations (the original game teleports to them)",
+      "Pieces use the StudPack mesh set (Cube.032/.094-.100, Circle.002/.006), all Plastic or Neon, no MaterialVariant",
+      "Offline render: square dark floor inside a brown ring of ridges, the crater block in one corner, thin rails across the floor"
+    ],
+    "parts": [
+      "Volcano Map Pack!/Floor (145.4 x 1.3 x 145.5)",
+      "Volcano Map Pack!/Moutain x 4 (UnionOperation ridges)",
+      "Volcano Map Pack!/Model x 5 (crater + lava core, lava pools, rocks, post/rail)",
+      "Volcano Map Pack!/InvParts (5 invisible walls)",
+      "Volcano Map Pack!/Spawn1, Spawn2 (markers)"
+    ],
+    "install": [
+      {"from": "Volcano Map Pack!/Model (crater, lava pools, rocks)", "to": "Workspace/Map/Props (kitbash)"},
+      {"from": "Volcano Map Pack! (whole arena)", "to": "Workspace/Map/Arenas (boss or PvP arena)"}
+    ],
+    "needs": [
+      "Lava damage, glow and heat effects of your own (no scripts, lights or particles inside)",
+      "Real SpawnLocations or a teleport to Spawn1/Spawn2",
+      "Author mesh ids must stay public"
+    ],
+    "risks": [
+      "Very bare: 17 parts; reads as a blockout until lighting, particles and a darker atmosphere are added",
+      "Ridge unions are CanCollide false; only the invisible InvParts stop players",
+      "Sits at world position (1624..1830, 13..114, 343..533): move to the origin before use",
+      "Name typo 'Moutain' in the model names"
+    ],
+    "licence": "none found - no readme or licence in the model; author unknown. Free-model use: own games, no resale.",
+    "safety": "clean - no scripts, no remotes, no GUIs",
+    "decision": "study-only - a small arena blockout with a nice crater and lava pieces; kitbash the crater and pools into a fire/volcano zone or a boss arena, add lighting and particles; not a full map.",
+    "use": "use Volcano Map Pack: kitbash the crater and Neon lava pools for a volcano zone or boss arena (145 x 145 floor ringed by 41-stud ridges), then add PointLights, embers and a lava damage zone.",
+    "lessons": [
+      "Boss/PvP arena size: about 145 x 145 studs floor ringed by ridges 41 studs high, with invisible walls about 78 studs tall so nobody climbs out",
+      "Cheap lava: Neon material in orange #D5733D on flat 15.5 x 0.7 x 15.5 pools; add one PointLight per pool and slow ember particles for heat",
+      "Use invisible marker parts (Spawn1, Spawn2) for arena teleports instead of SpawnLocations when players enter from a lobby",
+      "Visible scenery with CanCollide false + separate invisible box walls is cheaper and smoother than colliding on detailed meshes"
+    ]
+  }
+}

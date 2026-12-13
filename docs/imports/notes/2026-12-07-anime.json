@@ -1,0 +1,16 @@
+{
+  "anime-characters": {
+    "title": "Anime Characters",
+    "author": "unknown (no licence or readme inside)",
+    "category": "characters",
+    "what": "159 ready R15 avatar models of anime characters in 19 series folders (One Punch Man, Dragon Ball, Naruto, One Piece, Demon Slayer, JoJo, Bleach, Jujutsu Kaisen, Attack on Titan ...): Humanoid + HumanoidDescription, shirts, pants and catalog accessories (hair, armour).",
+    "how": ["Each Model is a full avatar rig; clothes and accessories are Roblox catalog assets referenced by id."],
+    "parts": ["159 Models", "534 Accessories", "2817 MeshParts", "0 scripts"],
+    "needs": ["Roblox Studio to load the catalog meshes for real previews"],
+    "risks": ["Characters from copyrighted anime: fine for tests, NPC mock-ups and pose/animation previews; publishing them in a game risks takedowns. Use as reference, make own characters for a released game."],
+    "licence": "none found",
+    "safety": "clean - no scripts at all",
+    "decision": "use-as-is - as preview rigs, NPC stand-ins and reference; not for a published game without own designs",
+    "lessons": ["A character pack with only avatar data is safe to import; the IP of the characters is the real question."]
+  }
+}

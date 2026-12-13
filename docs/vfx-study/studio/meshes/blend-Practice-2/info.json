@@ -1,0 +1,213 @@
+{
+ "file": "<romaker>\\library\\vfx\\Open Source Effects\\_projects\\Blender\\Practice 2.blend",
+ "objects": 31,
+ "meshes": [
+  {
+   "name": "Handle2.001",
+   "tris": 2842,
+   "verts": 5973,
+   "size": [
+    2.003,
+    1.809,
+    1.688
+   ],
+   "obj": "Handle2_001.obj",
+   "materials": [
+    "Handle2Mtl.003"
+   ]
+  },
+  {
+   "name": "Handle1",
+   "tris": 2842,
+   "verts": 5973,
+   "size": [
+    2.003,
+    1.809,
+    1.688
+   ],
+   "obj": "Handle1.obj",
+   "materials": [
+    "Handle1Mtl"
+   ]
+  },
+  {
+   "name": "Handle3.001",
+   "tris": 2831,
+   "verts": 5983,
+   "size": [
+    1.765,
+    1.592,
+    1.608
+   ],
+   "obj": "Handle3_001.obj",
+   "materials": [
+    "Handle2Mtl.003"
+   ]
+  },
+  {
+   "name": "Handle2",
+   "tris": 2831,
+   "verts": 5983,
+   "size": [
+    1.765,
+    1.592,
+    1.608
+   ],
+   "obj": "Handle2.obj",
+   "materials": [
+    "Handle2Mtl"
+   ]
+  },
+  {
+   "name": "Handle5.002",
+   "tris": 1440,
+   "verts": 2676,
+   "size": [
+    1.572,
+    0.568,
+    0.715
+   ],
+   "obj": "Handle5_002.obj",
+   "materials": [
+    "Handle4Mtl.001"
+   ]
+  },
+  {
+   "name": "Handle3",
+   "tris": 1440,
+   "verts": 2676,
+   "size": [
+    1.572,
+    0.568,
+    0.715
+   ],
+   "obj": "Handle3.obj",
+   "materials": [
+    "Handle2Mtl"
+   ]
+  },
+  {
+   "name": "Handle1.001",
+   "tris": 1384,
+   "verts": 1448,
+   "size": [
+    1.94,
+    1.789,
+    1.417
+   ],
+   "obj": "Handle1_001.obj",
+   "materials": [
+    "Handle1Mtl.003"
+   ]
+  },
+  {
+   "name": "Voaj776",
+   "tris": 1152,
+   "verts": 668,
+   "size": [
+    1.231,
+    1.202,
+    1.176
+   ],
+   "obj": "Voaj776.obj",
+   "materials": [
+    "Handle3Mtl.001"
+   ]
+  },
+  {
+   "name": "Head",
+   "tris": 1152,
+   "verts": 668,
+   "size": [
+    1.231,
+    1.202,
+    1.176
+   ],
+   "obj": "Head.obj",
+   "materials": [
+    "Handle2Mtl"
+   ]
+  },
+  {
+   "name": "Handle7",
+   "tris": 1040,
+   "verts": 3120,
+   "size": [
+    2.783,
+    2.864,
+    2.065
+   ],
+   "obj": "Handle7.obj",
+   "materials": [
+    "Handle4Mtl.001"
+   ]
+  },
+  {
+   "name": "Handle5",
+   "tris": 1040,
+   "verts": 598,
+   "size": [
+    2.783,
+    2.864,
+    2.065
+   ],
+   "obj": "Handle5.obj",
+   "materials": [
+    "Handle2Mtl"
+   ]
+  },
+  {
+   "name": "Handle5.001",
+   "tris": 832,
+   "verts": 495,
+   "size": [
+    1.201,
+    1.18,
+    0.641
+   ],
+   "obj": "Handle5_001.obj",
+   "materials": [
+    "Handle3Mtl.001"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "name": "Action",
+   "frames": [
+    0.0,
+    242.0
+   ]
+  }
+ ],
+ "frame_range": [
+  0,
+  296
+ ],
+ "fps": 60,
+ "materials": [
+  "Dots Stroke",
+  "Handle1Mtl",
+  "Handle1Mtl.003",
+  "Handle2Mtl",
+  "Handle2Mtl.003",
+  "Handle3Mtl.001",
+  "Handle4Mtl.001",
+  "snakery2"
+ ],
+ "images": [
+  "Handle1_diff.png",
+  "Handle1_diff.png.001",
+  "Handle1_diff.png.006",
+  "Handle1_diff.png.007",
+  "Handle2_diff.png.001",
+  "Handle2_diff.png.005",
+  "Handle2_diff.png.006",
+  "Handle3_diff.png.001",
+  "Handle4_diff.png.003",
+  "Render Result",
+  "catboy egor textures.png",
+  "kasa3_diff.png",
+  "wanderer slayer light2.png"
+ ]
+}

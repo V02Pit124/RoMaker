@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Sol Badguy",
+    "element": ["fire", "slash", "impact/explosion"],
+    "skillType": "ultimate (4-move melee combo: slash, stab, spin, slam)",
+    "description": "R6 fire sword combo (Slash, Stab, Spin, Slam) with solid red arcs, black smoke, blue accents and a 4-frame white impact pop; VFX Forge attributes, 56 fps Eclipse animation.",
+    "tags": ["fire", "sword", "combo", "slash", "slam", "ultimate", "r6", "anime", "vfx-forge", "impact-frame"],
+    "bestTrick": "Each fire arc is a pair: one LightEmission -1 to -2 Brightness 10-15 (stays solid red) plus one LE 0 Brightness 15-30 glow, life 0.15-0.3 s, over #000000 smoke (LE -1, 1.25-1.8 s), with one blue #0011ff-#315eff counter-colour layer per move.",
+    "score": 4,
+    "weak": "No VFX timing in the file (no markers or events), 635 particles per combo, Brightness 200/10000 sprites and 36-40 stud one-frame flashes blow out under bloom."
+  },
+  {
+    "name": "Raiden Showcase",
+    "element": ["lightning", "slash", "impact/explosion"],
+    "skillType": "ultimate (cinematic finisher)",
+    "description": "Cinematic R6 cyborg-samurai finisher: lightning footsteps, frozen-frame flying kick, wall impact, 6-kick barrage, 7-frame blue ColorCorrection impact frame on the iai slash and a delayed explosion, all timed by Moon Animator markers at 60 fps.",
+    "tags": ["lightning", "katana", "cinematic", "finisher", "ultimate", "r6", "impact-frame", "camera", "moon-animator", "showcase"],
+    "bestTrick": "Impact frame by ColorCorrection: frames 398-405 (0.117 s) Contrast -100, Brightness -10, Saturation -1, Tint #4276ff with the slash VFX fired at frame 402 inside it, exit with Contrast +50; the explosion follows 105 frames (1.75 s) later after a still sheath.",
+    "score": 5,
+    "weak": "Not game-ready: VFX only fire from Moon Animator markers, the map has 3,510 SpotLights and 23k parts, sounds are rbxtemp:// and explosion smoke is 36-75 studs living 5-8 s."
+  },
+  {
+    "name": "Fancy Slash",
+    "element": ["slash"],
+    "skillType": "melee slash (iai quick-draw technique demo)",
+    "description": "White R6 iai katana slash: glint, 3-frame cut, 5-frame contrast-strobe impact frame, then a looping slash barrage frozen to 10 % TimeScale until the sheath; Moon Animator markers at 60 fps.",
+    "tags": ["slash", "katana", "iai", "white", "monochrome", "hit-stop", "timescale", "impact-frame", "r6", "moon-animator"],
+    "bestTrick": "Particle hit-stop: 54 frames after the cut every barrage emitter tweens TimeScale 1 -> 0.1 over 0.25 s Cubic Out while still emitting at Rate 20, and the sheath 2.95 s later restores it; the cut itself gets ColorCorrection Contrast +10/-10/+10/-2/+1 on 5 consecutive frames.",
+    "score": 5,
+    "weak": "17 emitters at Rate 20 for 3.85 s with lifetimes stretched x10 by the slow-down, LightEmission -50 sprites, and the TimeScale tween is a hardcoded module run from a Moon marker."
+  },
+  {
+    "name": "Clorinde Skill",
+    "element": ["lightning", "dark/shadow"],
+    "skillType": "projectile (3-shot gun combo)",
+    "description": "Three-shot violet electro pistol combo (R6): muzzle streaks, dark punch, 0.3 s bezier bullet with trails, wind rings delayed along the path and a heavier third shot with rocks; Flare keyframes at 0.5 / 1.25 / 2.083 s.",
+    "tags": ["lightning", "electro", "gun", "projectile", "combo", "violet", "bezier", "r6", "genshin", "dark-core"],
+    "bestTrick": "Down-range delay chain: muzzle at 0 s, wind rings at -2 studs with EmitDelay 0.05 and at -17 studs with 0.1, lightning at 0.1 (life 0.05), bullet bezier lands at 0.3 s, so the shot travels without moving any part.",
+    "score": 4,
+    "weak": "194 emitters and 9 Highlights for three shots at fixed world positions; the only script targets objects that are not in the model."
+  }
+]

@@ -1,0 +1,319 @@
+{
+ "file": "<romaker>\\library\\vfx\\Open Source Effects\\_projects\\Blender\\Gun Fight.blend",
+ "objects": 51,
+ "meshes": [
+  {
+   "name": "Overhaul gun",
+   "tris": 3942,
+   "verts": 3151,
+   "size": [
+    1.703,
+    0.485,
+    1.127
+   ],
+   "obj": "Overhaul_gun.obj",
+   "materials": [
+    "OverhaulGunTrigger1Mtl"
+   ]
+  },
+  {
+   "name": "Overhaul gun.001",
+   "tris": 3942,
+   "verts": 3151,
+   "size": [
+    1.703,
+    0.485,
+    1.127
+   ],
+   "obj": "Overhaul_gun_001.obj",
+   "materials": [
+    "OverhaulGunTrigger1Mtl"
+   ]
+  },
+  {
+   "name": "Templater66",
+   "tris": 846,
+   "verts": 517,
+   "size": [
+    1.198,
+    1.198,
+    1.202
+   ],
+   "obj": "Templater66.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater66.002",
+   "tris": 846,
+   "verts": 517,
+   "size": [
+    1.198,
+    1.198,
+    1.202
+   ],
+   "obj": "Templater66_002.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater66.001",
+   "tris": 846,
+   "verts": 517,
+   "size": [
+    1.198,
+    1.198,
+    1.202
+   ],
+   "obj": "Templater66_001.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater61",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "Templater61.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater62",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "Templater62.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater63",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "Templater63.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater64",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "Templater64.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater65",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    2.0,
+    1.0,
+    2.0
+   ],
+   "obj": "Templater65.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater61.002",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "Templater61_002.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  },
+  {
+   "name": "Templater62.002",
+   "tris": 44,
+   "verts": 42,
+   "size": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "obj": "Templater62_002.obj",
+   "materials": [
+    "Templater61Mtl"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "name": "Action.001",
+   "frames": [
+    0.0,
+    40.0
+   ]
+  },
+  {
+   "name": "Action.005",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "ActionTest",
+   "frames": [
+    0.0,
+    145.0
+   ]
+  },
+  {
+   "name": "another cool guy",
+   "frames": [
+    0.0,
+    602.0
+   ]
+  },
+  {
+   "name": "ArmatureAction.001",
+   "frames": [
+    0.0,
+    326.0
+   ]
+  },
+  {
+   "name": "Cube.002Action",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cube.002Action.001",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cube.002Action.002",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "last cool guy",
+   "frames": [
+    0.0,
+    921.0
+   ]
+  },
+  {
+   "name": "Overhaul gunAction",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Overhaul gunAction.001",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Plane.004Action",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "PlaneAction.001",
+   "frames": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "punch",
+   "frames": [
+    0.0,
+    72.0
+   ]
+  },
+  {
+   "name": "Skylocomik_Armature",
+   "frames": [
+    0.0,
+    350.0
+   ]
+  },
+  {
+   "name": "that one guy",
+   "frames": [
+    0.0,
+    482.0
+   ]
+  },
+  {
+   "name": "that one guy.001",
+   "frames": [
+    0.0,
+    1029.0
+   ]
+  }
+ ],
+ "frame_range": [
+  0,
+  962
+ ],
+ "fps": 60,
+ "materials": [
+  "Cam11Mtl.001",
+  "Cam12Mtl.001",
+  "Cam21Mtl.001",
+  "Dots Stroke",
+  "Material.001",
+  "OverhaulGunTrigger1Mtl",
+  "Templater61Mtl"
+ ],
+ "images": [
+  "Cam12_diff.png.001",
+  "Grid113.png.001",
+  "OverhaulGunTrigger1_diff.png",
+  "OverhaulGunTrigger1_nmap.png",
+  "OverhaulGunTrigger1_spec.png",
+  "Render Result",
+  "Templater61_diff.png",
+  "Templater61_diff.png.001"
+ ]
+}

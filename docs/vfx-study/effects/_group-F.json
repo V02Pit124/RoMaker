@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Reference 0520",
+    "element": ["other"],
+    "skillType": "technique demo (R6 melee grab/throw/slam animation reference)",
+    "description": "Animation reference, no VFX: R6 grab, wall throw, tackle, lift, ground slam and star pose, previewed in Blender on a debug rig, then looping every 3.0 s in Studio (contacts at frames 956, 1022, 1056 at 60 fps).",
+    "tags": ["reference", "animation", "r6", "combat", "grab", "throw", "slam", "wall", "choreography", "no-vfx"],
+    "bestTrick": "Rhythm wind-up 130-300 ms hold, 2-frame contact, 130 ms slam drop, then a 0.5-0.8 s victory hold: the ground-slam frame (17.60 s, f1056) is where the biggest impact VFX belongs.",
+    "score": 2,
+    "weak": "Contains no VFX at all; detector events are camera cuts and the white wall, and the Studio playback has no shake or hit-stop."
+  },
+  {
+    "name": "Ultimate Quest Extra VFX",
+    "element": ["fire"],
+    "skillType": "buff (screen-edge status overlay for an ultimate/rage mode)",
+    "description": "Looping screen-edge fire overlay: short-lived radial flame tongues (about 0.15 s) burn in from all four borders while the centre stays clear.",
+    "tags": ["fire", "screen-effect", "vignette", "overlay", "buff", "ultimate", "loop", "flame", "status", "orange"],
+    "bestTrick": "Flame tongues live only 0.12-0.20 s but respawn at roughly 60-100/s around the border, so they flicker hard while bright mass stays flat at 2-9% of the screen and luma moves only 0.374-0.410; near-white stays under 1% of pixels.",
+    "score": 4,
+    "weak": "Screen-space fire near the camera at 60-100 spawns/s is heavy overdraw on mobile, and the clip shows no start or end."
+  }
+]

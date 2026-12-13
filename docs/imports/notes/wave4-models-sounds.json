@@ -1,0 +1,500 @@
+{
+  "handguns": {
+    "title": "Handguns",
+    "author": null,
+    "category": "weapons",
+    "what": "Four pistol Tools: Glock18, Deagle, M9 and Tec-9. Realistic textured meshes at Roblox pistol scale (1.7-2.3 studs long), each a complete old-style gun kit with ammo HUD, R6 animations, sounds and muzzle particles. 695 instances, 36 scripts (4 copies of the same scripts).",
+    "how": [
+      "Visible gun = 3-4 textured MeshParts (15 in all, one TextureID per gun) plus an invisible 0.14-0.2 stud Handle. Deagle and Tec-9 also carry 31 invisible leftover brick Parts each.",
+      "Glock18/M9 join parts to 'BodyAttach' with 4 Motor6Ds; Deagle/Tec-9 use GunWeld, which chain-welds and unanchors on equip.",
+      "Configuration: FireRate 0.13 s (Deagle 0.25), Range 250, ReloadTime 2.4 s, semi-auto, Damage min/max, ammo ints. ToolNames are wrong (Glock18 says 'Beretta M9').",
+      "The classic laser-gun kit: LocalScript raycasts (deprecated FindPartOnRay), counts ammo on the client and sends InvokeServer('RayHit', {Hit, Position}); GunScript damages that part's Humanoid and tags 'creator'.",
+      "The server clones CastLaser into every other player's Backpack for tracers. Zoom Script and Script_ point at missing objects and error.",
+      "16 Animation objects (8 unique ids), uploaded by the author, R6 only ('Left Arm', 'Right Arm', Torso)."
+    ],
+    "parts": [
+      "Glock18: Slide 1.69, HandleModel, Mag (+ hidden Silencer)",
+      "Deagle: Handle 2.28, Slide 1.97, Mag, Casing (+ 31 hidden Parts)",
+      "M9: Handl, Slide 1.66, Mag; fire id 6569844325 = 'Pistol Fire' in SFX 804",
+      "Tec-9: Handle, barrel 1.90, Bolt, Mag (+ 31 hidden Parts)",
+      "Per tool: AmmoDisplay ScreenGui, 2 ParticleEmitters (Bullet, Smoke), SurfaceLight, 5-6 Sounds, 4 remotes"
+    ],
+    "needs": [
+      "No upload: meshes are on Roblox; 0 of 15 cached in RoMaker, so visible triangles are unknown.",
+      "Our own R15 animations and the RoMaker Combat damage path; the author's R6 animations will not play in the owner's games.",
+      "Unanchored welded copies, CanCollide off, Handle + Grip for the R15 RightHand."
+    ],
+    "risks": [
+      "Server trusts the client: 'RayHit' damages any Humanoid the client names, with no range, ammo or rate check, so an exploiter can kill everyone.",
+      "FireSound/ReloadSound let a client Play/Stop any Sound on the server; every 'CastLaser' call clones a script into every Backpack (spam).",
+      "Real firearm trademarks (Glock, Desert Eagle, Beretta, Tec-9): rename them.",
+      "Fire sounds at Volume 10 (the maximum) on 3 guns. No author or licence."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "review - no backdoor (no require(id), loadstring, getfenv/setfenv, InsertService, HttpService, teleports or hidden admins), but GunScript applies client-reported hits with no checks, so exploiters can kill anyone",
+    "decision": "study-only - keep the four pistol meshes as models (strip every script, the 31 hidden Parts per gun and the HUD) and rebuild firing in RoMaker Combat with server raycasts",
+    "best": [
+      "Deagle (2.28 studs): chunkiest silhouette, big pistol or boss drop",
+      "Glock18 (1.69 studs): starter sidearm",
+      "M9: police or military sidearm",
+      "Tec-9 (bolt + long barrel): machine-pistol tier",
+      "MuzzleFlash emitters (Bullet + Smoke): reusable muzzle VFX values",
+      "Configuration layout (FireRate, Range, ReloadTime, Burst, Accuracy, Ammo): data shape for RoMaker gun configs"
+    ],
+    "use": "use Handguns: the Deagle mesh as the pistol, scripts stripped",
+    "lessons": [
+      "Pistol scale: 1.7-2.3 studs long, grip 0.9-1.25 studs; the Handle can be an invisible 0.2-stud block with the meshes welded to it.",
+      "The client sends origin + direction only; the server raycasts (Range 250) and checks distance, ammo and a 0.13-0.25 s cooldown.",
+      "Build guns from 3-4 MeshParts (slide, frame, mag, bolt) so reloads can move them; 31 hidden brick Parts add 1,080 tris for nothing.",
+      "One shared gun script, not one copy per tool (here 4 x the same scripts, 3,642 lines).",
+      "Set fire-sound Volume from loudness (about 0.25 for a -14 dB gunshot), never 10."
+    ]
+  },
+  "gun-meshes": {
+    "title": "Gun Meshes",
+    "author": null,
+    "category": "weapons",
+    "what": "A place file whose 'All Guns' folder holds 50 realistic firearm meshes: 42 single MeshParts plus 5 small models (KRISS Vector x2, VSS Vintorez split into 9 parts, MP5K x2, MP-153 split into 5 parts, Honey Badger x2). Realistic style with one texture per gun. Display props only: no tools, no scripts.",
+    "how": [
+      "62 MeshParts, 62 unique meshes, 58 textures (one TextureID per gun); Plastic (VSS: Concrete/Wood); all Anchored, CanCollide on.",
+      "About 1.7x the Handguns scale: pistols 2.9-4.0 studs (Desert Eagle 3.95 vs Handguns Deagle 2.28), rifles 5.3-9.6, Mossberg 11.4, M134 7.7 x 3.6 wide.",
+      "No Handle or tool joints; pivots at mesh centres, barrels along Z.",
+      "VSS Vintorez (9 parts) and MP-153 (5 parts) are split into receiver/bolt/mag/stock/barrel: the only guns ready for animated reloads.",
+      "3 Sounds sit inside meshes (SPAS-12 'Halo CE Shotgun Fire', M4A1 'm4a1-1', Vector 'Vector_fire'); the rest of the place is an empty baseplate."
+    ],
+    "parts": [
+      "Pistols/revolvers (7): Desert Eagle, Colt Python, Raging Bull, MK23, M93R, Beretta 92FS (Worn), Tec 9",
+      "SMGs (13): UMP45, Thompson, Scorpion Evo, PP Bizon, P90, UZI, MP9, MP7, M3 Grease Gun, KRISS Vector x2, MP5K x2",
+      "Rifles (16): XM8, SCAR-H, SIG 553, M4A6-GL, M4A1, M4A1 Gripped, M16A4, L85, HK416, G36, G36K, FAMAS F1, Draco, CBJ-MS, Honey Badger x2",
+      "Shotguns (8): XM1014, Striker, SPAS-12, Mossberg 500, KSG, Double Barrel, AA12, MP-153 (5 parts)",
+      "Snipers/heavy (5): Intervention, Karabiner 98k, VSS Vintorez (9 parts), M134 minigun, Grenade Launcher; plus 1 unnamed 'MeshPart' gun"
+    ],
+    "needs": [
+      "No upload; 0 of 62 meshes cached in RoMaker, so triangles are unknown: cache before mobile use.",
+      "Per gun: unanchor, CanCollide off, Handle + Grip, scale about 0.58x to match Handguns and R15 hands.",
+      "Our own firing logic and sounds (SFX 804 Weapons_Guns)."
+    ],
+    "risks": [
+      "Meshes from many unknown Roblox creators (one credited 'By HaloAddict147'); no licence, nobody to credit.",
+      "Real firearm trademarks on almost every name: rename generically; realistic guns raise the maturity rating.",
+      "Ripped Halo/Counter-Strike sounds inside 3 meshes: delete them.",
+      "Single-mesh guns cannot animate mags or bolts."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 0 scripts; only meshes, textures, 3 Sounds and an empty baseplate",
+    "decision": "use-as-is - as a realistic gun prop and mesh source (shop walls, pickups, loot), after renaming and rescaling; not as working weapons",
+    "best": [
+      "M4A1 and Draco: generic assault rifles for shop racks",
+      "SPAS-12 and Double Barrel: readable shotguns",
+      "P90 and KRISS Vector: futuristic SMG tier",
+      "Intervention: top-tier sniper",
+      "M134 minigun: boss or legendary weapon",
+      "VSS Vintorez (9 parts) and MP-153 (5 parts): animated reloads",
+      "Desert Eagle and Colt Python: hand-cannon pistols"
+    ],
+    "use": "use Gun Meshes: an M4A1 and a SPAS-12 on the shop wall",
+    "lessons": [
+      "Scale every pack to one reference item: Handguns Deagle 2.28 studs, so these guns need about 0.58x.",
+      "Split guns into body/mag/bolt/scope only if reloads are animated; one mesh is fine for props.",
+      "Tier by silhouette: pistol < SMG < rifle < shotgun < sniper < minigun reads at a glance.",
+      "Shop props: Anchored, CanCollide, CanQuery and CastShadow off on small items."
+    ]
+  },
+  "free-katana": {
+    "title": "Free Katana",
+    "author": null,
+    "category": "weapons",
+    "what": "Two katana models in a 'katana' folder (7 KB). One has 5 parts and a single shared colour texture; the other has 4 parts with PBR SurfaceAppearance (metal blade, plastic guard, fabric wrap). Realistic style, about 5.3 and 6.2 studs long, 9 MeshParts in all.",
+    "how": [
+      "Katana A: Blade 3.85 x 0.29 x 0.016 studs, Handle 1.30, Tsuba 0.50, Habaki, pommel; along Z; one shared TextureID; Plastic.",
+      "Katana B: blade 4.56 studs along Y, Fabric grip 1.64, guard, collar; 4 SurfaceAppearances with 8 PBR images.",
+      "Names end in '_0' (Maya/Sketchfab-style export). No Tool, Handle or weld; Anchored=false with CanCollide on, so both fall apart when inserted.",
+      "No scripts, sounds or animations."
+    ],
+    "parts": [
+      "Katana A: 5 MeshParts (Blade, Handle, Tsuba, Habaki, BlackEnd)",
+      "Katana B: 4 MeshParts (blade Metal3, collar Metal3, guard Plastic, grip Fabric) with PBR"
+    ],
+    "needs": [
+      "Weld the parts to a Handle at the grip, unanchor, CanCollide off, wrap in a Tool and set the Grip for the R15 RightHand. For animated swings, use a Motor6D instead.",
+      "No upload: the 9 meshes and textures are on Roblox. None are in RoMaker's cache yet, so triangles are unknown.",
+      "Slash animations from the Animate page and RoMaker Combat hit logic."
+    ],
+    "risks": [
+      "Unknown origin: the '_0' names look like a converted Sketchfab/Maya asset that may carry a CC-BY or store licence the pack does not state.",
+      "Triangle counts unknown (9 meshes not cached). Katana B's PBR costs 4 texture maps per material.",
+      "Unanchored with CanCollide on: inserted as-is, the parts drop to the floor."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 0 scripts; meshes and textures only",
+    "decision": "use-as-is - the katana model for a sword tool once welded and given a Handle; Katana B (PBR) for close-ups and heroes, Katana A for mobile and NPCs",
+    "best": [
+      "Katana B (PBR, 6.2 studs): hero sword for anime or samurai games and lobby displays",
+      "Katana A (one texture, 5.3 studs): lighter starter katana or NPC weapon",
+      "Katana A Tsuba + Handle: reusable guard and grip for other blades"
+    ],
+    "use": "use Free Katana: the PBR katana as the samurai starter sword",
+    "lessons": [
+      "A katana reads with a handle-to-blade ratio of about 1:3 (1.3 : 3.85 studs). The blade can be 0.016-0.05 studs thick but should be at least 0.29 studs high to stay visible from afar.",
+      "Ship weapons pre-welded with a Handle, Anchored=false and CanCollide=false; loose MeshParts mean a setup step in every game.",
+      "Name parts by function (Blade, Guard, Grip, Pommel), not by DCC defaults (pCube3_Metal3_0).",
+      "One shared texture is enough for mobile-tier weapons; keep 4-map PBR for the 1-2 hero weapons the camera sees close."
+    ]
+  },
+  "medieval-maces": {
+    "title": "Medieval Maces",
+    "author": null,
+    "category": "weapons",
+    "what": "Eight medieval maces, each a single MeshPart with a full PBR SurfaceAppearance, in a realistic textured style. They are 3.2 to 5.3 studs tall with heads 0.4 to 1.4 studs wide (247 KB).",
+    "how": [
+      "8 MeshParts at the file root (no Model or folder), 8 unique meshes, Anchored, CanCollide on, Plastic base material.",
+      "Each SurfaceAppearance has 4 images (colour, normal, metalness, roughness): 32 texture images in all.",
+      "Upright along Y with the pivot at the mesh centre, so the grip is 1.5-2.5 studs below the pivot. No Handle, welds or Tool.",
+      "No scripts, sounds or animations."
+    ],
+    "parts": [
+      "Mace1 3.23 x 0.50 x 0.41 studs (smallest, one-hand)",
+      "Mace2 3.57 x 0.56",
+      "Mace4 4.33 x 0.85, Mace5 4.47 x 0.92, Mace7 4.80 x 0.84 (mid tier)",
+      "Mace3 4.59 x 1.06, Mace6 4.66 x 1.41 (widest head)",
+      "Mace8 5.29 x 0.92 (longest, two-hand)"
+    ],
+    "needs": [
+      "A Tool wrapper: Handle at the grip end (lower third), unanchor, CanCollide off, Grip set for R15.",
+      "No upload: meshes and textures are on Roblox. 0 of 8 are cached in RoMaker, so triangles are unknown.",
+      "Heavy-swing animations (soft antic, 1-2 frame strike, long settle) and RoMaker Combat hit logic."
+    ],
+    "risks": [
+      "4-map PBR on every mace (32 images): fine for 1-2 on screen, heavy if every NPC carries one on mobile.",
+      "No author or licence. Triangle counts unknown until cached."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 0 scripts; 8 meshes with SurfaceAppearance only",
+    "decision": "use-as-is - a ready 8-step progression of blunt weapons; wrap each in a Tool when a game needs it",
+    "best": [
+      "Mace1 (3.2 studs): starter weapon",
+      "Mace2 (3.6): first upgrade",
+      "Mace4 / Mace5 / Mace7 (4.3-4.8): mid tier",
+      "Mace3 (4.6, head 1.06): heavy knight mace",
+      "Mace6 (head 1.41): boss or brute weapon",
+      "Mace8 (5.3): two-handed legendary"
+    ],
+    "use": "use Medieval Maces: Mace1 as the starter weapon, Mace6 for the boss",
+    "lessons": [
+      "Build weapon tiers by size: each tier adds 0.3-0.5 studs of length and a wider head (3.2 to 5.3 studs across 8 maces).",
+      "Loose root MeshParts are hard to place; give each weapon a Model with a PrimaryPart at the grip.",
+      "Use 4-map PBR only where it is seen close; one colour map is enough for crowds on mobile.",
+      "Against a 5-stud R15 character: one-hand weapon 3-4 studs, two-hand 4.5-5.5 studs."
+    ]
+  },
+  "low-poly-mega-400": {
+    "title": "Low Poly Mega Pack 400",
+    "author": null,
+    "category": "low-poly-kit",
+    "what": "A big flat-colour low-poly simulator kit in a place file: currency (coins, coin stacks, gem piles), a crowned egg on a pedestal, a leaderboard, a top-3 podium, holder pads, icons, bees, flowers, a pickaxe and fences. It adds 8 rocks, 6 grass clumps and Parts-built city buildings. 142 top-level items: 396 Models, 1,106 MeshParts, 1,491 Parts and 393 unions.",
+    "how": [
+      "Mostly Blender meshes coloured with MeshPart.Color (Currency_*, Crown_*, 1holder_*, AssetsPack2_*); textures only on flowers and the pickaxe.",
+      "Buildings are Parts + 393 unions + 2,164 Welds (Apartment 1: 420 parts, 5,040 tris; Building 3: 256 parts, 3,072 tris); all anchored.",
+      "Almost every item is called 'Model', with no PrimaryPart; 22 PointLights, 10 Beams, 6 ParticleEmitters.",
+      "2 tiny server scripts: one bobs a part 0.05 studs x 50 steps per wait(), one spins a part -0.01 rad every 0.01 s. Harmless per-frame CFrame loops.",
+      "Items are spread over 2,651 x 1,371 x 3,570 studs."
+    ],
+    "parts": [
+      "Currency: about 63 Currency_* meshes (coins, coin stacks, cash piles, cyan gem clusters)",
+      "Simulator props: crowned egg on a pedestal (Egg/Crown/holder), leaderboard, top-3 podium, holder pads 12 x 20 studs, icons",
+      "Nature: bees (2Bees, 1,220 tris), flowers (180), tree trunk (84), plus 8 rocks and 6 grass clumps that are not in Low Poly Assets",
+      "Buildings: Apartment 1 (5,040 tris), Building 3 (3,072), 2 doors (600 each), 2 outer doors (348), outer part (948)",
+      "Props: pickaxe (Pickaxe_* meshes), wooden fence (1test)"
+    ],
+    "needs": [
+      "No upload; 491 of 541 meshes cached, the 50 missing (new rocks/grass) leave about 36 items uncounted.",
+      "Name items and set PrimaryParts before indexing; insert single items, never the whole place.",
+      "Strip the 2 scripts; float things with a client tween."
+    ],
+    "risks": [
+      "493 of its 541 meshes are the same as library/models/Low Poly Assets (superset): keep only one in prompts.",
+      "Heavy for low poly: 11 items over 5,000 tris (max 18,092); Parts buildings cost 256-420 parts each.",
+      "Unnamed items; no author or licence."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 2 short bob/spin CFrame scripts; no require(id), loadstring, getfenv, HttpService, InsertService or teleports",
+    "decision": "use-as-is - superset of Low Poly Assets (+48 meshes: rocks, grass, buildings), so prefer it over Low Poly Assets for low-poly simulator games once the items are named and the 2 scripts stripped",
+    "best": [
+      "Coin and coin-stack meshes (Currency_*): pickups and shop currency",
+      "Crowned egg on a pedestal: egg-hatch station",
+      "Leaderboard + top-3 podium: lobby centrepiece",
+      "Holder pads (12 x 20 studs): zone and upgrade pads",
+      "Cyan gem clusters: premium currency",
+      "Rocks and grass: cheap map scatter",
+      "Bees and flowers: bee or garden simulator decoration",
+      "Apartment 1 / Building 3: blocky city backdrop, kept far from the player"
+    ],
+    "use": "use Low Poly Mega Pack 400: coins, the egg pedestal and the top-3 podium for the lobby",
+    "lessons": [
+      "Low-poly props: median 1,163 tris (25th-75th percentile 508-2,522); over 5,000 is a hero piece.",
+      "Name every Model and set a PrimaryPart: 396 'Model's cannot be searched or prompted.",
+      "Make backdrops from meshes, not 256-420 welded Parts with unions.",
+      "Flat MeshPart.Color keeps a whole kit at almost zero texture memory.",
+      "Float pickups with a client TweenService loop (about 1.5 s, Sine InOut), not server CFrame loops."
+    ]
+  },
+  "free-low-poly-assets": {
+    "title": "Free Low Poly Assets",
+    "author": null,
+    "category": "low-poly-kit",
+    "what": "The same file (SHA-1 6b2eed92...) as library/models/Low Poly Assets: the flat-colour low-poly simulator kit with coins and gem piles, a crowned egg pedestal, leaderboard, top-3 podium, bees, flowers, pickaxe, holders and icons. 81 top-level items: 192 Models, 1,187 MeshParts, 500 unique meshes.",
+    "how": [
+      "Blender meshes coloured with MeshPart.Color (Currency_*, Crown_*, 1holder_*, AssetsPack2_*), almost every item named 'Model'. 22 PointLights, 10 Beams, 6 ParticleEmitters, 241 CollectionService tags.",
+      "The same 2 bob/spin server scripts as Low Poly Mega Pack 400 (identical file hashes).",
+      "498 of 500 meshes cached: 191,215 tris, median 1,174 per item, heaviest 18,092 / 15,346 / 13,246."
+    ],
+    "parts": [
+      "Currency (about 61 meshes), egg/crown pedestal, leaderboard, top-3 podium, holders, icons, bees, flowers, tree trunk, fence, pickaxe"
+    ],
+    "needs": [
+      "Nothing: the same file is already in the library as Low Poly Assets."
+    ],
+    "risks": [
+      "Duplicate of an existing pack: indexing both doubles every search hit.",
+      "Its content is a subset of Low Poly Mega Pack 400 (493 of the Mega pack's 541 meshes are shared).",
+      "28 items over 2,000 tris and 9 over 5,000."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - only the 2 bob/spin CFrame scripts",
+    "decision": "exclude - duplicate of Low Poly Assets, already in the library (and Low Poly Mega Pack 400 is its superset)",
+    "best": [
+      "Use Low Poly Mega Pack 400 (or the existing Low Poly Assets) instead: coins, egg pedestal, leaderboard, top-3 podium"
+    ],
+    "use": "use Low Poly Mega Pack 400: coins for the pickups (this copy is a duplicate)",
+    "lessons": [
+      "Hash every download before importing: this file matched an existing pack byte for byte.",
+      "When one pack is a superset of another (Mega pack), keep only the superset in prompts.",
+      "A low-poly simulator prop costs about 1,170 tris at the median; budget a lobby of 30 props at about 35k."
+    ]
+  },
+  "customizable-cartoon": {
+    "title": "Customizable Cartoon Assets",
+    "author": null,
+    "category": "props",
+    "what": "The same file (SHA-1 ede3896b...) as library/models/Cartoon Assets: 25 cartoon props in flat SmoothPlastic colours with Highlight outlines. They are 3 trees, a pine, grass, a bench, pebbles, rocks, 4 mountains, a spotlight cone, a Parts bridge and 10 glass gems: 5,670 tris in total, median about 74 per item.",
+    "how": [
+      "35 MeshParts (28 unique meshes), 54 Parts and 44 WedgeParts (the bridge). Flat colours on SmoothPlastic; gems are Glass, the spotlight cone is Neon at 0.8 transparency. 24 Highlights give the outline look.",
+      "Big scale: trees 20-28 studs tall, mountains 23-41 studs (4 copies of the same 2 meshes), bench 9.2 x 2.9 x 7.0, gems 3-7.5 studs.",
+      "The gems are unanchored and fall on insert; everything else is anchored. Lighting has ColorCorrection, Bloom, DepthOfField, SunRays, Atmosphere and a Sky.",
+      "No scripts."
+    ],
+    "parts": [
+      "Nature: Tree1 (82 tris), Tree2 with a pink canopy (1,428), Tree3 (766), PineTree (330), Grass (60), Pebbles x3 (72), Rocks x3 (48), Mountain x4 (64 each)",
+      "Props: Bench (144), SpotLight (76), Bridge of Parts and wedges (1,164)",
+      "Gems: Gem1 and Gem3-Gem11 (24-320 tris; there is no Gem2)"
+    ],
+    "needs": [
+      "Nothing: already in the library as Cartoon Assets."
+    ],
+    "risks": [
+      "Duplicate of an existing pack.",
+      "Roblox draws at most 31 Highlights at once, so one Highlight per prop breaks in a real map. Put one Highlight on a parent Model instead."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 0 scripts",
+    "decision": "exclude - duplicate of Cartoon Assets, already in the library",
+    "best": [
+      "From the existing Cartoon Assets: Tree2 (pink canopy) for a cartoon island",
+      "Mountains (2 meshes, 4 scales) as a backdrop ring",
+      "Gems (glass, 10 shapes) for currency or collectibles",
+      "Bench, Bridge, PineTree for park or obby scenery"
+    ],
+    "use": "use Cartoon Assets: pink trees and gems for the cartoon island (this copy is a duplicate)",
+    "lessons": [
+      "Cartoon props can be tiny: 24-1,428 tris, median about 74.",
+      "Outline style via Highlight is capped at 31 at once; one Highlight on a parent Model outlines all its props as one.",
+      "Reuse 2 meshes at 4 scales (mountains 23-41 studs) for variety at no extra memory."
+    ]
+  },
+  "voxel-stud-eggs": {
+    "title": "Voxel Stud Eggs",
+    "author": null,
+    "category": "eggs",
+    "what": "The same file (SHA-1 3e45815d...) as the existing library/models/Voxel Stud Eggs/Voxel Stud Egg Pack.rbxl (in the library since 2026-11-30). The new copy was saved into that same folder as 'Voxel Stud Eggs.rbxl'. The pack holds 9 voxel/stud-style pet eggs on stands, each made of 7-8 textured MeshParts with rarity attributes, 540-996 tris per egg.",
+    "how": [
+      "66 MeshParts, 66 unique meshes and 66 textures (one TextureID per part, names PP_<Egg>_00..07). Plastic, anchored, one Highlight per egg (9).",
+      "Each egg Model has the attributes DisplayName, Rarity and Tier 1-9: Common (Grass, Speckled), Uncommon (Bee, Frost), Rare (Ocean, Crystal), Epic (Lava, Storm), Legendary (Golden).",
+      "Parts are 3.3-3.7 studs wide and the shell parts 4-6.6 studs tall, so an egg on its stand stands about 6-8 studs high.",
+      "Place extras: a 388 x 438 stud baseplate, 3 Skies, 2 Atmospheres, and a transparent 'SignPart' that says 'Check out my profile for more models like this!'.",
+      "No scripts."
+    ],
+    "parts": [
+      "GrassEgg 780 tris (7 parts), SpeckledEgg 684 (7), BeeEgg 540 (7), FrostEgg 792 (8), OceanEgg 792 (8), CrystalEgg 552 (7), LavaEgg 996 (7), StormEgg 972 (8), GoldenEgg 876 (8)"
+    ],
+    "needs": [
+      "Nothing: already in the library. Use the existing Voxel Stud Egg Pack.rbxl and drop the second copy from the folder."
+    ],
+    "risks": [
+      "Duplicate: two identical .rbxl files in library/models/Voxel Stud Eggs may show the pack twice. poly-counts did not flag it because both files sit in the same folder.",
+      "The creator's promo sign ('Check out my profile...'): never insert it.",
+      "66 separate textures for 9 eggs: more texture memory than one palette atlas would need."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 0 scripts",
+    "decision": "exclude - duplicate of Voxel Stud Eggs (Voxel Stud Egg Pack.rbxl, same SHA-1), already in the library",
+    "best": [
+      "GoldenEgg (Legendary, 876 tris): top egg",
+      "LavaEgg / StormEgg (Epic, 996 / 972)",
+      "OceanEgg / CrystalEgg (Rare, 792 / 552)",
+      "BeeEgg / FrostEgg (Uncommon, 540 / 792)",
+      "GrassEgg / SpeckledEgg (Common starters, 780 / 684)"
+    ],
+    "use": "use Voxel Stud Eggs: the Grass Egg as the starter egg, the Golden Egg as the legendary",
+    "lessons": [
+      "Store rarity on the egg Model as attributes (DisplayName, Rarity, Tier), so shop and hatch code read the model and need no second table.",
+      "Five rarities with 2 eggs per tier and 1 Legendary (9 eggs) make a complete starter egg set.",
+      "Voxel egg budget: 540-1,000 tris and 7-8 parts per egg.",
+      "Hash downloads against the whole library, including files in the same folder."
+    ]
+  },
+  "nature-assets": {
+    "title": "Nature Assets",
+    "author": null,
+    "category": "nature",
+    "what": "One 'NatureAssets' Model with 51 stylised low-poly MeshParts for a mining or adventure game: 18 ore nodes and crystals, 13 trees and plants, 7 rocks, 3 mushrooms, 4 bone props, 4 props (gold chest, fireplace, scrap pile, box) and 2 portal pieces. All share one texture atlas and are 1.6-12.4 studs tall.",
+    "how": [
+      "51 MeshParts, 51 unique meshes and one shared TextureID (125333669820791, a colour atlas); Plastic material.",
+      "Everything is Anchored=false with CanCollide on: inserted as-is, the props fall and roll. Anchor them.",
+      "The Model carries an RBX_ReimportId attribute (made with Studio's 3D Importer). Pivots sit at mesh centres.",
+      "Sizes: ores 4.7-8.3 studs, trees 6.2-12.4 tall (RedOakTree 12.4, WillowTree 11.3), rocks 3.7-7.1, GoldChest 7.0 x 4.6, FirePlace 4.7 x 1.6.",
+      "No scripts."
+    ],
+    "parts": [
+      "Ores and crystals (18): Uranium01/Tier2/Tier3, Ruby/RubyTier2/RubyTier3, AzuriteTier2/3, AmethistTier2/3, Diamond, Tier2Diamond, Tier2Sulfur, CoalOre, CoalMineRocks, CystalA01, CrystalBlue, CrystalDark",
+      "Trees and plants (13): PalmTree, SnowyFirTree, PineTree01, OakLarge, RedOakTree, WillowTree, PuffyTree, DeadTree, SwampDeadTree, ToxicDeadTree, DeepSeaTree, HalucogenTree, Cactus",
+      "Rocks (7): DesertRock, Sandstone, RockLarge, HexaRock, CaveCoralRock, GhostStone, Stalactite",
+      "Mushrooms (3): MushroomPiece, Shroom, ShroomV2. Bones (4): BearPiece, BoneBitA, BoneBitB, BonePile",
+      "Props (6): GoldChest, FirePlace, ScrapPile, Box, PortalRuby, PortalUranium"
+    ],
+    "needs": [
+      "Anchor everything on insert; use CollisionFidelity Box or Hull for ores and trees.",
+      "No upload. 0 of the 51 meshes are cached in RoMaker, so triangles are unknown."
+    ],
+    "risks": [
+      "Unanchored parts fall on insert.",
+      "Triangle counts unknown until cached.",
+      "Typos in names (CystalA01, AmethistTier2/3, HalucogenTree) break name search.",
+      "No author or licence."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 0 scripts; meshes and one texture",
+    "decision": "use-as-is - a ready mining-simulator node set (ores in tiers) plus biome trees and rocks; anchor on insert",
+    "best": [
+      "Ruby / RubyTier2 / RubyTier3: 3-tier ore node progression",
+      "Uranium01 / UraniumTier2 / UraniumTier3: late-game ore",
+      "CoalOre + CoalMineRocks: starter ore",
+      "GoldChest (7.0 x 4.6 studs): reward chest",
+      "PalmTree, Cactus, DesertRock, Sandstone: desert biome",
+      "SnowyFirTree: snow biome",
+      "SwampDeadTree, ToxicDeadTree, Shroom: swamp or toxic biome",
+      "PortalRuby / PortalUranium: zone-gate pieces"
+    ],
+    "use": "use Nature Assets: Coal, Ruby and Uranium ore nodes for the mining zones",
+    "lessons": [
+      "One colour-atlas texture for 51 props means one texture in memory: the cheapest way to colour a whole kit.",
+      "Ore tiers keep the silhouette and add 5-15% size plus a new colour (UraniumTier2 6.35 to Tier3 6.73 studs).",
+      "A biome set = 2-3 trees + 2 rocks + 1 ground prop (desert, snow, swamp, cave, deep sea).",
+      "Ship world props Anchored=true; unanchored props are a bug in every map."
+    ]
+  },
+  "music-7": {
+    "title": "Music 7",
+    "author": null,
+    "category": "music",
+    "what": "7 full-length background music tracks (Music1-Music7.mp3), 3:21 to 4:47 each: 29.6 min and 54 MB in total. Genre and mood are not labelled and the files carry no title or artist tags, so each must be listened to before use.",
+    "how": [
+      "MP3, 44.1 kHz, about 250 kbps on average (6.5-8.8 MB each), re-encoded with ffmpeg (Lavf59.27 in the TSSE tag) on 2023-03-11. No ID3 title, artist or album.",
+      "Loudness (sounds.json): meanDb -19.7 to -22.1 (median -21.2), peakDb -2.4 to -6.4 (median -4.4). An even, already mastered set.",
+      "Lengths 200.7, 237.3, 243.0, 258.8, 269.5, 281.5 and 287.0 s (median 258.8 s), all within Roblox's 7 min / 20 MB per-file audio limits."
+    ],
+    "parts": [
+      "Music1 269.5 s, -21.4/-5.5 dB",
+      "Music2 281.5 s, -20.1/-4.4 dB",
+      "Music3 287.0 s, -22.1/-6.4 dB",
+      "Music4 258.8 s, -20.5/-4.4 dB",
+      "Music5 243.0 s, -19.7/-4.2 dB",
+      "Music6 200.7 s, -21.6/-2.4 dB",
+      "Music7 237.3 s, -21.2/-4.2 dB"
+    ],
+    "needs": [
+      "A listen to label each track's mood (lobby, combat, calm, shop); the names say nothing.",
+      "Upload only the 1-2 tracks a game uses. Each upload counts toward the audio quota (100 per 30 days without ID verification) and goes through Roblox moderation and the copyright check."
+    ],
+    "risks": [
+      "Unknown source and author: re-encoded with no tags or licence. If a track is commercial music, Roblox's copyright check can reject it or put a strike on the account.",
+      "4-5 minute tracks at 7-9 MB each: fine for one lobby loop, wasteful to upload all 7."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 7 audio files, no scripts or executables",
+    "decision": "study-only - unknown author and licence; listen, confirm the source, then upload at most the track a game needs",
+    "best": [
+      "Music5 (243 s, loudest at -19.7 dB): first candidate for a lobby or main loop",
+      "Music6 (200.7 s, shortest, peak -2.4): menu or shop loop",
+      "Music2 (281.5 s, -20.1): long track for a calm hub",
+      "Music3 (287.0 s, quietest at -22.1): background under gameplay"
+    ],
+    "use": "use Music 7: Music5 as the lobby loop (after a listen)",
+    "lessons": [
+      "Music sits about 10 dB under the effects: Volume about 0.15 for a -20 dB track, in a 'Music' SoundGroup.",
+      "Loops of 2-5 min avoid audible repetition; Looped=true with a 2-3 s crossfade on location change.",
+      "Check the source before uploading music: tracks from unknown sources are the biggest copyright risk in a game.",
+      "One SoundGroup per role (Music, SFX, UI, Ambience) lets one settings slider control each."
+    ]
+  },
+  "sfx-804": {
+    "title": "SFX 804",
+    "author": null,
+    "category": "sfx",
+    "what": "804 .ogg sound effects in 8 folders (100.7 MB, 88 min): Combat_Impacts 200, UI_Notifications 145, Weapons_Guns 142, Movement_Vehicles 136, SciFi_Magic_Abilities 88, Ambience_Background 51, Music_Stingers 27, Creatures_Voices 15. It is a grab-bag of sounds collected from Roblox's audio library: every file name ends with its Roblox asset id.",
+    "how": [
+      "Ogg Vorbis: 576 stereo, 223 mono; mostly 44.1/48 kHz, 18 files at 96 kHz (above Roblox's 48 kHz upload limit).",
+      "Names are '<title>_<RobloxAssetId>.ogg' (804 unique ids). 73 '(SFX)' titles come from Roblox's licensed sound library, 135 from the Roblox game Bite by Night (BBN, Springtrap, Ennard, Mimic), about 33 are named after other games.",
+      "Median 1.31 s, meanDb -20.8, peakDb -2.4; 21 files over 60 s; 306 peak above -0.5 dB (hot), 39 average below -40 dB (very quiet)."
+    ],
+    "parts": [
+      "Combat_Impacts 200: median 1.49 s, -19.9/-1.6 dB (punches, weapon hits, explosions, death lines)",
+      "UI_Notifications 145: 0.85 s, -24.1/-4.8 (clicks, menus, purchase, coins, countdowns, alarms)",
+      "Weapons_Guns 142: 0.96 s, -19.0/0.0 (fire, reload parts, bullet impacts per surface)",
+      "Movement_Vehicles 136: 0.77 s, -23.7/-5.3 (footsteps, jumps, lands, tyres, doors)",
+      "SciFi_Magic_Abilities 88: 2.54 s, -18.8/-2.5; Ambience_Background 51: 21.9 s, -25.8/-8.4 (25 loops)",
+      "Music_Stingers 27: 8.8 s, -17.5/-0.3; Creatures_Voices 15: 5.67 s, -17.7/-1.5"
+    ],
+    "needs": [
+      "Usually no upload: the id at the end of the file name is the original Roblox asset; check it plays in Studio first.",
+      "Upload only when a game needs it and the original is private (quota 100 per 30 days without ID verification); resample 96 kHz to 48 kHz.",
+      "Volume per sound from meanDb, plus SoundGroups (sounds-study.md)."
+    ],
+    "risks": [
+      "No licence; collected by an unknown person. '(SFX)' files are licensed only through their original Roblox ids: never re-upload them.",
+      "About 33 files are named after other games (CS:GO, VALORANT, Half-Life 2, Portal 2, Undertale, Mario, PvZ, Fortnite, Minecraft, Halo, FNAF 2) and 135 come from Bite by Night: never upload copies.",
+      "Loudness ranges from -6.3 to -59.1 dB mean (middle 90% spans about 29 dB): set Volume per file."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "clean - 804 Ogg Vorbis audio files only, no scripts",
+    "decision": "use-as-is - as RoMaker's sound picking library: choose here, then use the original Roblox asset id from the file name; upload only generic files a game needs, never game-named ones",
+    "best": [
+      "UI: Button Click_6042053626 (0.08 s), inside_menu_hover_91262828207828, inside_menu_enter/exit, notification_6044781309",
+      "Coin: money_pickup_3807887510 (0.65 s). Purchase: inside_menu_purchase_104198313490477 (2.26 s)",
+      "Level up: Task Completed 2_135190823318475 (3.8 s). Rebirth: Charge Up SFX_113313795928049 + Magic Circle Warp Sound_96643104586269. Big win: Audio_BIGWINS_17338158649",
+      "Hit: Punch Kit Beefy Hit 2 (SFX)_9117969687, Sword Hit_86812684303392. Swing: Whoosh Heavy Punches 1 (SFX)_9120728815",
+      "Death: Death Gasp Pained Gasps Short Inhales 1 (SFX)_9114029789; cartoon 8bit death sound_4649069508",
+      "Explosion: Explosion HD_597291504 (3.0 s, -9.5 dB)",
+      "Guns: Pistol Fire_6569844325, Shotgun Fire_3299746622, glock_clip*/slide* reload set, Audio_<surface>-impact-bullet1-4 (6 surfaces)",
+      "Movement: Walk footstep 1-3 (6563561285...), Jump Swish 1 (SFX)_9114890978, Land - Sound effect_74054153559436",
+      "Loops: Light-Rain-Loop (actually loops)_7127218501 (22.8 s), Waterfall Background Water Roar 1 (SFX)_9120549564, Sea Ambience_898059911"
+    ],
+    "use": "use SFX 804: a coin pickup, a button click and a level-up sound for the simulator",
+    "lessons": [
+      "Typical lengths: UI click 0.03-0.3 s, coin 0.6-1.4 s, hit 0.4-1.5 s, level-up 2-4 s, big win 3-11 s, ambience loops 20-185 s.",
+      "Volume = 10^((target - meanDb) / 20), targets UI -29, SFX -26, big moments -23, music -36, ambience -38 dB, peak kept under 0 dB: a -25 dB click gets 0.65, a -9.5 dB explosion 0.21.",
+      "Bullet impacts: 4 variants per surface plus random pitch 0.9-1.1.",
+      "Use the Roblox id in the file name first and upload copies last; many short effects share one atlas upload (vault-sounds).",
+      "Skip sounds named after other games, even when they fit."
+    ]
+  }
+}

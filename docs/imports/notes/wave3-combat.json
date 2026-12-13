@@ -1,0 +1,427 @@
+{
+  "fps-guns": {
+    "author": null,
+    "category": "guns",
+    "what": "A first-person Glock pistol with viewmodel arms, aim-down-sights zoom, camera sway and tilt, an ammo HUD and reload, plus a firing range with tagged targets and dummies that ragdoll and respawn. The gun is welded to the R6 right arm on spawn; it is not a Tool.",
+    "how": [
+      "Client: LMB shoot, RMB aim, R reload, W run (walk 20, run 30). It raycasts from the camera for the aim point and sends muzzle origin + unit direction in one 'Action' packet (Packet module v1.5, all arguments typed Any).",
+      "Server runs Profile[Action](Profile, Args) for any method name the client sends. Shoot itself is server-side: 0.25 s cooldown, magazine 15, origin within 18 studs of the right arm, server raycast to 700 studs, 14 damage, server tracer at 4500 studs/s.",
+      "A leftover 'Damage' packet takes a client-chosen Enemy model and applies weapon damage with no range, sight, ammo or rate check.",
+      "Camera: FOV 90, ADS 55; shoulder cycle with CameraOffset +-1.35; mouse sway and walk bob; per-shot camera shake times Recoil 3. R6 tilt script leans RootJoint/hips up to 2 degrees. NPCs ragdoll and respawn after about 3.5 s.",
+      "Overlap with RoMaker Combat: shares damage and kill flow, but Combat has no guns, raycasts or ammo, so this fills a gap."
+    ],
+    "parts": [
+      "ReplicatedStorage: Modules (Services: Loader, Packets, Hitbox, FXUtilities, Sound, CameraShake; Gameplay: WeaponController, InputController, WeaponConfig, FiringRangeController), Assets (Glock-19, Bullet, VFX)",
+      "ServerStorage/Modules (WeaponManager, DamageManager, Ragdoll); ServerScriptService: Server, OnJoin (moves characters into workspace.Alive, welds the Glock), Targets",
+      "StarterCharacterScripts: Camera, Tilting, Animate, Character, FiringRange; StarterGui: WeaponHUD, Keybinds, FiringRange; Workspace: Map, Alive",
+      "45 R6 KeyframeSequences, some unrelated melee clips (Slash, Block, Dash, Charge)"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage" },
+      { "from": "ReplicatedStorage/Assets", "to": "ReplicatedStorage" },
+      { "from": "ReplicatedFirst/PreloadAssets", "to": "ReplicatedFirst" },
+      { "from": "ServerStorage/Modules", "to": "ServerStorage" },
+      { "from": "ServerScriptService/Server, OnJoin, Targets", "to": "ServerScriptService" },
+      { "from": "StarterPlayer/StarterCharacterScripts/Camera, Tilting, Animate, Character, FiringRange", "to": "StarterPlayer/StarterCharacterScripts" },
+      { "from": "StarterPlayer/StarterPlayerScripts/Player", "to": "StarterPlayer/StarterPlayerScripts" },
+      { "from": "StarterGui/WeaponHUD, Keybinds, FiringRange", "to": "StarterGui" },
+      { "from": "Workspace/Map, Workspace/Alive", "to": "Workspace" }
+    ],
+    "needs": [
+      "R6 only: Right Arm, Torso, RootJoint and hip Motor6Ds are hard-coded",
+      "22 uploaded animation ids (re-upload from the KeyframeSequences if they fail) and 8 sound ids",
+      "Folders workspace.Alive, workspace.Map, workspace.Debris",
+      "Glock meshes (8 unique meshes)"
+    ],
+    "risks": [
+      "Damage packet: an exploiter can kill any player or NPC anywhere in one call.",
+      "Action packet calls any Profile method by name, so a client can run FiringRangeRefillMag (free reload anywhere) or AddCooldown/RemoveState with its own arguments.",
+      "Effects.Sound packet lets any client play any pack sound on any object for everyone (spam).",
+      "No touch or gamepad input; StartingAmmo 999; Packet.Any on every packet, so no type checks.",
+      "Default Animate uses LocalPlayer.Chatted for /e emotes (standard Roblox script, harmless)."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "unsafe: nothing malicious (no require ids, HTTP or loadstring), but the Damage remote applies client-chosen hits with no checks",
+    "decision": "rewrite: its server Shoot path (server raycast, server ammo and cooldown, origin check) is the right skeleton for a RoMaker R15 Guns system once the Damage packet and method-name dispatch are removed",
+    "lessons": [
+      "Client sends only origin + unit direction; server rejects an origin more than 18 studs from the hand, raycasts itself (range 700) and owns magazine (15) and cooldown (0.25 s).",
+      "ADS: FOV 90 -> 55 in 0.18 s Quad Out; walk speed x0.8 aiming and x0.65 reloading with a floor of 7.",
+      "Recoil as a short camera shake scaled per gun: 0.18 s at 0.95 hip, 0.14 s at 0.65 aimed.",
+      "Viewmodel sway: lerp mouse delta clamped to +-5 at 0.25 per frame; bob frequency 12 walking, 20 running.",
+      "Hit stop (in its Hitbox module): AdjustSpeed(0) on all playing tracks for a few frames plus a 0.03 s camera shake."
+    ]
+  },
+  "ots-guns": {
+    "title": "Over-the-Shoulder Guns (9-weapon kit)",
+    "author": null,
+    "category": "guns",
+    "what": "A third-person over-the-shoulder shooter kit with 9 StarterPack Tools (MP5, AKS-74U, M4A1, AK-101, Glock17, SPAS-12, SCAR-L and two MOD variants). Hold RMB to aim over the shoulder, Q/E swaps shoulders; it has a spreading crosshair, hitmarkers, armour, kill feed, bullet holes, tracers, dropping magazines and laser/flashlight toggles, plus 4 armoured R6 dummies.",
+    "how": [
+      "The client decides every hit: it raycasts from the muzzle with random spread (math.random(-Spread, Spread) x 10 degrees per axis) and fires HeadDamage, TorsoDamage or LimbsDamage with the hit part.",
+      "Server ServerHandler applies the Tool's damage to any target the client names: no range, sight, fire-rate or ammo check. An 'Armour' Configuration absorbs damage first.",
+      "Ammo is a Tool NumberValue: 'Reload' refills instantly, 'ShellIn' adds 1 with no cap; fire rate is a client task.wait(Delay). Hit/NoHit make the server build tracers and bullet holes at any client-sent spot.",
+      "Camera: CameraOffset (1,0.3,1) hip -> (2,0.3,1) aimed, mirrored for the left shoulder, 0.3 s tweens; FOV 70 -> 55; LockCenter mouse; a BodyGyro turns the body to the camera while aiming; walk 12.",
+      "Stats: MP5 0.06 s, 30 rds, 13/18/9 torso/head/limb; M4A1 0.09 s, 23/29/15; SCAR-L 0.12 s, 27/35/18; Glock17 17 rds, 13/17/7; SPAS-12 0.8 s, 5 pellets, spread 6.",
+      "Overlap with RoMaker Combat: its kill feed duplicates Combat.onKill; armour is new."
+    ],
+    "parts": [
+      "ReplicatedStorage/Resources: Modules (WeaponModule, CameraShaker, CrosshairService), Remotes (20), Audios, Animations, Effects",
+      "ServerScriptService/Systems/ServerHandler; StarterCharacterScripts/System/Scripts/Framework (720-line client), LoadCharacter, Animate blocker",
+      "StarterPlayer/StarterCharacter (R6) and a forked PlayerModule; StarterPack: 9 Tools; StarterGui/Weapon (crosshair, hitmarkers, kill feed)",
+      "Workspace: System (Tracers, Impacts, Misc), 4 armoured Rig dummies, Animations, ForceR6"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/Resources", "to": "ReplicatedStorage" },
+      { "from": "ServerScriptService/Systems", "to": "ServerScriptService" },
+      { "from": "StarterPlayer/StarterCharacterScripts/System, LoadCharacter, Animate", "to": "StarterPlayer/StarterCharacterScripts" },
+      { "from": "StarterPlayer/StarterCharacter", "to": "StarterPlayer" },
+      { "from": "StarterPack/MP5, AKS_74U, M4A1, AK_101, Glock17, Spas_12, M4A1 MOD, Scar_L, AKS_74U MOD", "to": "StarterPack" },
+      { "from": "StarterGui/Weapon", "to": "StarterGui" },
+      { "from": "Workspace/System", "to": "Workspace" },
+      { "from": "Workspace/Rig (x4)", "to": "Workspace" }
+    ],
+    "needs": [
+      "R6 only (StarterCharacter, 'Head'/'Torso' hit names, BodyGyro on HumanoidRootPart)",
+      "63 Animation objects on uploaded ids (its Info script says to re-save each KeyframeSequence and paste the new id) and about 269 sound ids",
+      "Workspace.System.Tracers/Impacts/Misc must exist",
+      "Mouse or gamepad; no touch controls"
+    ],
+    "risks": [
+      "HeadDamage/TorsoDamage/LimbsDamage trust the client's target: an exploiter can kill anyone on the map instantly and repeatedly.",
+      "Reload and ShellIn refill ammo instantly with no timer or cap; fire rate is client-only.",
+      "Hit/NoHit/MagOut let any client spawn unlimited tracers, bullet holes and magazines on the server (lag griefing).",
+      "Deprecated APIs: BodyGyro, wait(), .Velocity, :connect; several RenderStepped loops call task.wait inside.",
+      "Ships a forked PlayerModule that will go stale against Roblox updates."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "unsafe: nothing malicious, but every damage remote applies client-chosen hits with no server checks",
+    "decision": "study-only: client-authoritative throughout; take its OTS camera numbers, weapon stat table and hit feedback into the RoMaker Guns rewrite",
+    "lessons": [
+      "OTS aim: CameraOffset (1,0.3,1) -> (2,0.3,1) and FOV 70 -> 55 over 0.3 s; shoulder swap mirrors X; turn the body to the camera only while aiming.",
+      "Per-gun stat table: Delay, MaxAmmo, Spread, NumberOfBullets, Torso/Head/Limb damage (head about 1.3x torso, limb about 0.65x).",
+      "Crosshair feedback: shove the radius x2.1 per shot and tween back; separate hitmarkers for body, head, armour and head+armour.",
+      "Muzzle-blocked check: a 2-stud ray from the muzzle and a 3-stud ray from the head stop shots through walls and show a miss marker.",
+      "Shotgun = 5 pellets, spread 6, 0.8 s delay, reloaded shell by shell."
+    ]
+  },
+  "xsf-guns": {
+    "title": "XSF (Xypher's Shooter Framework), copy without a licence key",
+    "author": "Xypher (Beirut Sites), per its own README",
+    "category": "guns",
+    "what": "A large first-person shooter framework: 60 weapon configs (rifles, SMGs, snipers, shotguns, pistols, knives, grenades, C4, RPG), viewmodel arms, recoil, ballistics with penetration, lag compensation, downed/revive, leaning, sliding, vaulting, attachments and skins, a settings menu, touch controls and a test map.",
+    "how": [
+      "Server-authoritative firing: the Fire remote carries origin, direction, seed and client time; the server checks the equipped slot, direction length 0.5-1.5, an RPM token bucket (burst 4), its own magazine and origin distance from the head, clamps the shot time, then simulates the rounds itself with LagComp.",
+      "Licence check: Main starts License and requires Server only inside License.whenOk. License POSTs key, gameId, placeId, Studio flag, version and changed GameConfig option names to xsfshooter.vercel.app/api/license at start and every 900 s. No key = works only in Studio (on-screen notice), live weapons stay off; a cached OK lasts 3 days.",
+      "This copy's licence code is intact, not patched: Shared/Key returns an empty string (the site normally stamps a key over a 'STAMP_PENDING' placeholder), so 'NoLicense' means no key, not a crack.",
+      "The licence reply may carry a 'config' table that overrides gameplay settings (damage, walk speed) from the author's website.",
+      "SettingsStore POSTs the key, each player's UserId and their options to /api/settings on join and on every change. Main also GETs /api/versions, which ABOUT_THIS_MODEL leaves out (it claims two POSTs only).",
+      "Overlap with RoMaker Combat: none in code; its knives and grenades would duplicate Combat melee and area attacks."
+    ],
+    "parts": [
+      "XSF_Release/ReplicatedStorage/XSF: Client (40 minified modules incl. Touch, Recoil, Viewmodel), Shared (Ballistics, Projectile, Config, Key, Net), Weapons/<60>/Config + Anims (readable), Assets (gun and attachment models), GameConfig (readable)",
+      "XSF_Release/ServerScriptService/XSF: Main, License, Server (readable API), Weapons, Damage, LagComp, Downed, Explosives, Throwables, Pickups, Ownership, SettingsStore, Relay, Ragdoll",
+      "XSF_Release/StarterPlayerScripts/XSF_Boot; ServerStorage/XSF_Tools/ImportACS (edit-time ACS animation converter); Workspace/XSF_TestMap"
+    ],
+    "install": [
+      { "from": "XSF_Release/ReplicatedStorage/XSF", "to": "ReplicatedStorage" },
+      { "from": "XSF_Release/ServerScriptService/XSF", "to": "ServerScriptService" },
+      { "from": "XSF_Release/StarterPlayerScripts/XSF_Boot", "to": "StarterPlayer/StarterPlayerScripts" },
+      { "from": "XSF_Release/ServerStorage/XSF_Tools", "to": "ServerStorage" },
+      { "from": "XSF_Release/Workspace/XSF_TestMap", "to": "Workspace" }
+    ],
+    "needs": [
+      "Allow HTTP Requests and a key from the author's website for any live game",
+      "280 Animation objects and 455 sounds on uploaded ids; gun assets partly from the public ACS 2.0.1 set (its own words)",
+      "DataStores XSF_License, XSF_Settings_v1, optional XSF_Ownership",
+      "R15 and R6 test dummies; its own first-person arms"
+    ],
+    "risks": [
+      "117 of 206 scripts are minified with shortened names, so the code cannot be audited line by line or maintained.",
+      "Phones home: licence check every 15 min, version check, player UserIds with settings; the outside server can change game balance.",
+      "If the author's server disappears or revokes the key, live weapons stop after the 3-day cache.",
+      "Key entry is allowed for game.CreatorId or group rank >= 250 (no hard-coded UserIds).",
+      "No require-by-id, loadstring, getfenv, InsertService, TeleportService, purchase ids or kicks found ('Kick' hits are recoil fields); ImportACS only runs from the command bar.",
+      "Do not install: decision is study-only."
+    ],
+    "licence": "README: free with a free account key, but 'Do not reupload this model or pass the file around.' Licence check intact, key empty.",
+    "localOnly": true,
+    "safety": "review: not malicious and shots are well validated, but minified code, outside HTTP calls and player UserIds sent to a third party",
+    "decision": "study-only: the licence check is intact (not cracked) but this copy has no key, is minified, phones home and must not be passed around; never install it, learn from its readable configs and validation",
+    "lessons": [
+      "Fire-rate token bucket: refill RPM/60 tokens per second, cap 4, reject below 0.9; the server owns the magazine.",
+      "Speed-aware origin check: allow 7 studs + 0.35 x head speed from the head; clamp client shot time to [now-1.5 s, now+0.05 s] before lag-compensated re-simulation.",
+      "Big head multiplier per zone (AK47 170/68/42) and recoil as random ranges (pitch 3.2-4.2, yaw +-1.6, roll +-2) plus per-shot climb 0.55-0.8.",
+      "Shooter movement tiers: walk 12, sprint 21, aim 7.5, reload 10, crouch x0.55, lean 22 degrees.",
+      "One readable Config module per weapon plus one GameConfig listing every option with its default: a good shape for RoMaker weapon data."
+    ]
+  },
+  "bow-arrow": {
+    "author": "Skater Studios (from the zip name)",
+    "category": "ranged",
+    "what": "A bow welded to the left arm on spawn. Hold RMB (with shift-lock) to draw and release when fully drawn to shoot, or hold LMB for a quick shot timed by an animation marker. Arrows fly in an arc and deal 15 damage.",
+    "how": [
+      "Client BowClient: RMB held 0.2 s starts the draw; when the Aim clip ends it loops Hold and plays 'Ready'; releasing early cancels. LMB quick shot fires at the 'Shoot' marker of Bow Fast Shot with a 1 s cooldown kept only on the client.",
+      "Network: one 'Shoot' packet (Packet module v1.5, Any) carrying only the camera look direction.",
+      "Server BowServer spawns the arrow at HumanoidRootPart * (1,1,-2) and tweens a NumberValue for 5 s; each change sets position = start + dir*90*t + 0.5*g*(t-1)^2 with gravity starting after 1 s.",
+      "Hit detection: Arrow.Touched on an anchored, CFrame-moved part; a Humanoid that is not the shooter takes 15 damage.",
+      "Assets: 7 R6 KeyframeSequences, 4 Animation ids, 5 sounds (also as mp3 in the zip), bow model with string Motor6Ds.",
+      "Overlap with RoMaker Combat: none, Combat has no projectiles; arrow damage could feed Combat's kill credit."
+    ],
+    "parts": [
+      "Workspace: Debris folder (arrows live there, required), Bow Animations rig with AnimSaves",
+      "ReplicatedStorage/Assets: Models (Arrow, Bow), Animations (4), Modules (Packets, Flash highlight helper)",
+      "SoundService: Bow Hold, Arrow Hit, Cancel, Bow Release, Bow Ready",
+      "ServerScriptService/BowServer; StarterCharacterScripts: BowClient, Animate; StarterPlayerScripts: forked PlayerModule"
+    ],
+    "install": [
+      { "from": "[BOW & ARROW SYSTEM] Ungroup in Folders/Workspace/Debris", "to": "Workspace" },
+      { "from": "[BOW & ARROW SYSTEM] Ungroup in Folders/ReplicatedStorage/Assets", "to": "ReplicatedStorage" },
+      { "from": "[BOW & ARROW SYSTEM] Ungroup in Folders/SoundService/*", "to": "SoundService" },
+      { "from": "[BOW & ARROW SYSTEM] Ungroup in Folders/ServerScriptService/BowServer", "to": "ServerScriptService" },
+      { "from": "[BOW & ARROW SYSTEM] Ungroup in Folders/StarterCharacterScripts/BowClient, Animate", "to": "StarterPlayer/StarterCharacterScripts" },
+      { "from": "[BOW & ARROW SYSTEM] Ungroup in Folders/StarterPlayerScripts/PlayerModule", "to": "StarterPlayer/StarterPlayerScripts" }
+    ],
+    "needs": [
+      "R6 only (welds to 'Left Arm'; clips are R6)",
+      "4 uploaded animation ids and 5 sound ids (mp3s included for re-upload)",
+      "Shift-lock or locked mouse for the RMB draw; no touch input"
+    ],
+    "risks": [
+      "No server fire-rate limit: an exploiter can send Shoot many times per frame, 15 damage per arrow.",
+      "Touched on an anchored CFrame-moved part can miss or tunnel at 90 studs/s; the server moves every arrow every frame (replication cost).",
+      "Character and HumanoidRootPart are not nil-checked on the server; Sound:Remove() is deprecated.",
+      "Bow is forced on everyone at every spawn (not a Tool); aim walk speed is set on the client."
+    ],
+    "licence": "No licence text in the pack; the zip is named 'Free Bow & Arrow System'. The same studio's flashlight forbids redistribution.",
+    "safety": "review: not malicious; the direction-only remote is good but fire rate is trusted to the client",
+    "decision": "rewrite: a server-side projectile bow with a draw charge is worth a clean R15 RoMaker version with server cooldown, charge-based speed and raycast-stepped arrows",
+    "lessons": [
+      "Two-mode bow: hold 0.2 s to draw (aim clip, then hold loop, cancel if released early) and a quick shot released on an animation marker with a 1 s cooldown.",
+      "Draw feel: FOV 70 -> 40 over 0.3 s Quad Out, walk speed 1, white Highlight flash 0.1 s in / 0.3 s out when fully drawn.",
+      "Arc: 90 studs/s straight for 1 s, then gravity 1.15x workspace gravity; orient the arrow along velocity every step; 5 s lifetime.",
+      "Client sends only a direction; the server picks the origin (HumanoidRootPart * (1,1,-2)) so it cannot be spoofed."
+    ]
+  },
+  "spears-skill": {
+    "title": "Spear Volley Ability (visual only)",
+    "author": null,
+    "category": "ability",
+    "what": "Press E and seven glowing spears grow in the air around the player, turn toward the mouse and fly out one after another, exploding on impact with camera shake and blur. It is visual only: nothing takes damage.",
+    "how": [
+      "Client Mouse script sends Mouse.Hit.Position every Heartbeat when it changes (BridgeNet2 'MousePosition'); the server stores it in ReplicatedStorage.PlayerInfo.MousePositions/<Name>Mouse (Vector3Value).",
+      "StarterPlayerScripts/VFX maps E to {'Spears'} on the 'Replicator' bridge; the server relays {player, content} to every client unchecked; each client's Client script requires the ability module named in the content from ReplicatedStorage.Abilities and runs it.",
+      "Spears module (runs on each client): 7 spear meshes spawn around the caster, grow while turning to the mouse, launch 0.15 s apart and fly raycast-stepped; impact plays particles, camera shake and a short blur.",
+      "Extras: an unbound 'Colours' ability whose VFX.Colours folder is missing; cam script lerps CameraOffset to the head; Leaning script; Gloss turns the character to Glass. Libraries: BridgeNet2, BoatTween, Bezier, CameraShaker, ZonitoVFX helper.",
+      "Overlap with RoMaker Combat: Combat would supply the damage (server hitbox) and Combat_Hit for effects; this pack only supplies visuals."
+    ],
+    "parts": [
+      "ReplicatedStorage: Abilities (Spears, Colours), VFX (7 spear MeshParts, Impact), PlayerInfo/MousePositions, BridgeNet2, ZonitoVFX, Bezier",
+      "ServerScriptService: Server (Replicator relay), MouseHandler",
+      "StarterPlayerScripts: Client, Mouse, VFX (input), cam; StarterCharacterScripts: Leaning, Gloss",
+      "Workspace/Ignore folder; Lighting/ColorCorrection"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/Abilities, VFX, PlayerInfo, BridgeNet2, ZonitoVFX, Bezier", "to": "ReplicatedStorage" },
+      { "from": "ServerScriptService/Server, MouseHandler", "to": "ServerScriptService" },
+      { "from": "StarterPlayer/StarterPlayerScripts/Client, Mouse, VFX, cam", "to": "StarterPlayer/StarterPlayerScripts" },
+      { "from": "StarterPlayer/StarterCharacterScripts/Leaning", "to": "StarterPlayer/StarterCharacterScripts" },
+      { "from": "Workspace/Ignore", "to": "Workspace" }
+    ],
+    "needs": [
+      "Any rig for the spears (uses HumanoidRootPart only)",
+      "7 uploaded spear mesh ids and impact particle textures; no animations or sounds",
+      "Workspace.Ignore and ReplicatedStorage.PlayerInfo.MousePositions",
+      "Mouse and keyboard only (E, Mouse.Hit)"
+    ],
+    "risks": [
+      "The Replicator relay forwards any client content to all clients with no cooldown: spam makes every client spawn 7 spears per message (lag griefing).",
+      "Mouse position streamed to the server every Heartbeat (bandwidth) and indexed by Player.Name (errors if the value is missing).",
+      "No damage, no server cooldown; Gloss permanently changes the character's material."
+    ],
+    "licence": "No licence text in the pack; the file is titled 'Open Source Spears Skill'. The Bezier module credits bhristt.",
+    "safety": "review: not malicious; the relay remote forwards unchecked client data to every client",
+    "decision": "study-only: pure VFX choreography with no gameplay; borrow its timing for a RoMaker spear-volley ability built on Combat's server hits",
+    "lessons": [
+      "Volley telegraph: spawn N projectiles in a box around the caster (+-7 X/Z, 5-10 up), grow from size 0 over 0.65 s while aiming, launch 0.15 s apart.",
+      "Cheap projectile: move LookVector * speed * dt each Heartbeat and raycast that same step; speed 55-70 randomised, 4 s life.",
+      "Impact sell: particles + camera shake + 0.2 s blur (size 10), then shrink the stuck spear to 0 over 1 s after 1.65 s.",
+      "Play ability visuals on every client from one relayed message instead of replicating server parts."
+    ]
+  },
+  "murder-mystery": {
+    "author": null,
+    "category": "melee",
+    "what": "Murder Mystery style weapons for R15 and R6: a Knife (click to stab, hold RMB or hold a touch to charge and throw) and a Revolver (click or tap to shoot, then reload). Every hit kills instantly. Works on PC and mobile.",
+    "how": [
+      "One 'WeaponActionRequest' packet (Packet v1.5) with an action name and a Vector3 aim point; the server checks that the matching Tool is equipped, then does the hit work itself.",
+      "KnifeThrow: server debounce 0.5 s; the server flies a knife clone at 120 studs/s with a Spherecast each Heartbeat; a hit Humanoid takes MaxHealth damage.",
+      "RevolverShoot: server raycast 500 studs from the muzzle toward the aim point, MaxHealth damage, fading neon tracer; shooting is blocked until the reload sound ends.",
+      "KnifeStab: server checks a 5x5x5 box 4 studs in front of HumanoidRootPart once; no server cooldown (the client gates it with the stab animation).",
+      "Client WeaponController (RunContext Client Script in ReplicatedFirst): per-rig pullout/idle anims, alternating stabs, Charge + Charge Loop then Throw, touch support, camera shake on shots; WeldService welds per-rig weapon models to the hand.",
+      "Overlap with RoMaker Combat: the stab is exactly a Combat attack (size 5x5x5, range 4, damage = max health); throw and revolver are new. Roles and rounds would come from RoMaker Rounds."
+    ],
+    "parts": [
+      "ReplicatedFirst: WeaponController, AnimationPreloader (client-context Scripts)",
+      "ReplicatedStorage: MMR15 and MMR6 (Animations, Models), MMSounds (8), MMConfig, Packets, Janitor",
+      "ServerScriptService: Action (hit logic), WeldService",
+      "StarterPack: Knife, Revolver Tools; Workspace/Animation Rigs (R15 and R6 editing rigs with KeyframeSequences)"
+    ],
+    "install": [
+      { "from": "[R15 & R6] Custom Murder Mystery Knife and Revolver System/ReplicatedFirst/*", "to": "ReplicatedFirst" },
+      { "from": "[R15 & R6] Custom Murder Mystery Knife and Revolver System/ReplicatedStorage/*", "to": "ReplicatedStorage" },
+      { "from": "[R15 & R6] Custom Murder Mystery Knife and Revolver System/ServerScriptService/Action, WeldService", "to": "ServerScriptService" },
+      { "from": "[R15 & R6] Custom Murder Mystery Knife and Revolver System/StarterPack/Knife, Revolver", "to": "StarterPack" }
+    ],
+    "needs": [
+      "R15 or R6 (MMR15/MMR6 picked by Humanoid.RigType)",
+      "20 uploaded animation ids (10 per rig; editing rigs included) and 8 sound ids",
+      "Bundled Janitor and Packet modules"
+    ],
+    "risks": [
+      "KnifeStab has no server cooldown: an exploiter can spam it as a kill aura in front of them.",
+      "No team, role or round checks: anyone holding the tools kills anyone, NPCs included.",
+      "The aim point comes from the client (normal for aiming) with no sanity check against the camera.",
+      "One-hit kills by design; tune before using outside a murder-mystery mode."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "review: not malicious and mostly server-side; the stab action has no server cooldown",
+    "decision": "rewrite: solid knife-throw and revolver patterns worth a RoMaker version on top of Combat (cooldowns, kill credit) and Rounds (roles)",
+    "lessons": [
+      "Thrown weapon: server kinematic projectile at 120 studs/s with a Spherecast of radius 1.25 per step so thin hits are not missed; visual spin -120 degrees/s; 5 s life, 1.5 s fade.",
+      "Hitscan with a cost: one server raycast (500 studs), then lock the gun until the reload sound ends (min 1 s) instead of a fixed fire rate.",
+      "Stab: 5x5x5 box 4 studs ahead checked once; alternate two stab clips to avoid repetition.",
+      "Mobile: hold a touch 0.25 s to start the charge, release to throw at the touch point; a quick tap stabs or shoots at the tap.",
+      "Keep anims and models per rig (MMR15/MMR6) and choose by Humanoid.RigType at runtime."
+    ]
+  },
+  "boogie-woogie": {
+    "title": "Boogie Woogie Swap Ability (clap to swap places)",
+    "author": null,
+    "category": "ability",
+    "what": "A Tool based on the Jujutsu Kaisen 'Boogie Woogie' technique: click to mark two targets (players, NPCs or loose parts), press R to clap, and the two swap places with a screen flash, highlight flashes, particles and a sound.",
+    "how": [
+      "Client: a click picks the target nearest the camera ray (within 18 studs of the ray, up to 300 studs away) by scanning workspace:GetDescendants(), characters first, then any BasePart; Q or right click selects yourself; R fires remote(root1, root2).",
+      "Server script: cooldown table with COOLDOWN = 0; resolves each target to the part itself or its model's HumanoidRootPart, then swaps the two CFrames and their linear and angular velocities.",
+      "FX on the server: short clap animation, a white ScreenGui flash built in PlayerGui, AlwaysOnTop Highlight flashes on the user and both targets, ClapVFX particles, swap sounds.",
+      "Extras: R6 dynamic animation scripts (head and torso follow the camera, lean), smooth shift-lock on CTRL, sprint, a controls panel.",
+      "Overlap with RoMaker Combat: none (no damage); a rewrite would reuse Combat's cooldown attribute pattern."
+    ],
+    "parts": [
+      "StarterPack/Boogie Woogie (Tool with Client LocalScript and selection UI)",
+      "ReplicatedStorage: BoogieWoogie RemoteEvent, ClapVFX part, ClapAnimation, SwapSound, AnimationSettings",
+      "ServerScriptService/Server",
+      "StarterCharacterScripts: AnimateWork (Mainwork, Camerawork), Animate, Sprint, Customized ShiftLock",
+      "StarterGui: Gui, Controls; Workspace: Dummys, Animations (BoogieR15 and BoogieR6 KeyframeSequences)"
+    ],
+    "install": [
+      { "from": "StarterPack/Boogie Woogie", "to": "StarterPack" },
+      { "from": "ReplicatedStorage/BoogieWoogie, ClapVFX, ClapAnimation, SwapSound, AnimationSettings", "to": "ReplicatedStorage" },
+      { "from": "ServerScriptService/Server", "to": "ServerScriptService" },
+      { "from": "StarterPlayer/StarterCharacterScripts/AnimateWork, Sprint, Customized ShiftLock", "to": "StarterPlayer/StarterCharacterScripts" },
+      { "from": "StarterGui/Controls", "to": "StarterGui" }
+    ],
+    "needs": [
+      "The swap works on any rig; ClapAnimation is an uploaded id (KeyframeSequences for R15 and R6 included); the extra movement scripts are R6",
+      "1 sound id and particle textures",
+      "The Controls panel script requires ReplicatedStorage.Modules.TweenModule, which is not in the pack (it errors)",
+      "Mouse and keyboard; no touch input"
+    ],
+    "risks": [
+      "The server swaps any two BaseParts the client names, anchored map parts included, with no range, line-of-sight or cooldown: an exploiter can teleport any player into the void or onto a kill brick, or move the map.",
+      "The server builds a ScreenGui and Highlights per use; the client scans every descendant of workspace on each click (slow on big maps).",
+      "Header calls it 'FULL AAA VERSION'; AnimationSettings says much of it was written with ChatGPT."
+    ],
+    "licence": "No licence text in the pack. AnimationSettings credits DarkFire_Ninja (@AwesomePeleTDM) for the dynamic R6 animation scripts.",
+    "safety": "unsafe: not malicious, but the remote lets any client teleport any player or part anywhere",
+    "decision": "rewrite: a fun anime ability worth a RoMaker version where the server validates targets (Humanoids or tagged parts only), range and line of sight, with a real cooldown",
+    "lessons": [
+      "Swap with momentum: store both CFrames and assembly linear/angular velocities, zero them, swap the CFrames, then give each the other's velocities.",
+      "Clap timing: play the clap at speed 2 and stop it after 0.22 s with a 0.5 s fade so the swap lands on the clap.",
+      "Flash stack: white screen 0.04 s in / 0.12 s out; Highlight to 0.35 fill in 0.08 s, out in 0.15 s on caster and both targets.",
+      "Aim assist by distance from the camera ray (18 studs, max 300) instead of an exact mouse hit."
+    ]
+  },
+  "flashlight": {
+    "author": "Skater Studios (skaterstudios.com)",
+    "category": "light",
+    "what": "A handheld flashlight Tool: click toggles the light, hold RMB to focus it into a narrower, longer beam with a slight zoom. The right arm aims where the camera looks and the cone widens or narrows with distance to the surface.",
+    "how": [
+      "A server Script inside the character observes Tools tagged 'Flashlight', sets light Range 90 and flips a 'LightOn' attribute on Tool.Activated (server-side, no custom remote); every Beam, ParticleEmitter and Light follows the attribute and the LightPart colour switches.",
+      "Client: raycast from the camera; spot angle = clamp(2*atan(13 / distance) in degrees, 14, 76), lerp speed 12; RMB focus: FOV 48, angle x0.45, range x1.25, lerp 8.",
+      "Client arm aim: R6 'Right Shoulder' C0 turned toward the aim, clamped 70 degrees horizontal / 80 vertical, lerp 18, with torso compensation; camera sway walk frequency 9, roll 0.16 degrees, pitch 0.08 degrees, small aim-lag roll.",
+      "3 animations (Idle looped at Action, Equip Action2, Click Action3, fade 0.2 s) and a switch sound; Maid and Observers utilities; written in very new Luau ('const' declarations, require by string path).",
+      "Overlap with RoMaker Combat: none."
+    ],
+    "parts": [
+      "StarterCharacterScripts/skaterstudios.com Flashlight System: Client (LocalScript), Server (Script), Configuration, AssetIDs, ArmAiming, CameraSway, Util, __Index (Maid, Observers)",
+      "StarterPack/Flashlight Tool: LightPart with 3 SpotLights, Handle with Beam and particle, mesh body with SurfaceAppearance",
+      "Workspace/Flashlight Animations rig (editing only); ServerStorage/TagList (Tag Editor data)"
+    ],
+    "install": [
+      { "from": "skaterstudios.com Flashlight System - Ungroup in Folders/StarterCharacterScripts/skaterstudios.com Flashlight System", "to": "StarterPlayer/StarterCharacterScripts" },
+      { "from": "skaterstudios.com Flashlight System - Ungroup in Folders/StarterPack/Flashlight", "to": "StarterPack" }
+    ],
+    "needs": [
+      "R6 only (Torso, 'Right Shoulder', RootJoint)",
+      "3 uploaded animation ids, 1 sound id, 1 mesh with SurfaceAppearance",
+      "CollectionService tag 'Flashlight' on the Tool; a current Studio that supports const and string require"
+    ],
+    "risks": [
+      "Arm aim and beam angle are set only on the local client: other players see the default hold pose and full-width cone.",
+      "Mouse and RMB only; no touch focus button.",
+      "Three SpotLights per player can be heavy in full servers."
+    ],
+    "licence": "'You may use this in your game attribution free.' Re-selling or redistributing the system is forbidden.",
+    "localOnly": true,
+    "safety": "clean: no remotes and no HTTP; the server toggles the light from Tool.Activated",
+    "decision": "rewrite: clean and well made but R6-only and not redistributable; worth an R15 RoMaker light tool that replicates the aim and also covers lanterns",
+    "lessons": [
+      "Distance-aware cone: angle = 2*atan(spotRadius 13 / hit distance), clamped 14-76 degrees, lerped at 12/s so the spot keeps a steady size.",
+      "Focus mode: FOV 48, cone x0.45, range x1.25, eased at 8/s.",
+      "Toggle state as a Tool attribute flipped on the server in Tool.Activated: no custom remote, replicates for free.",
+      "Arm follows the camera: shoulder C0 = offset * yaw/pitch clamped 70/80 degrees, lerp 18/s, minus torso twist.",
+      "Subtle walking sway: frequency 9, roll 0.16 degrees, pitch 0.08 degrees."
+    ]
+  },
+  "lantern": {
+    "author": null,
+    "category": "light",
+    "what": "Press R to light a small lantern that hangs from the character's torso. It glows orange and turns Neon when on.",
+    "how": [
+      "Client LocalScript in StarterCharacterScripts fires WeldLantern(Character) on spawn and ToggleLantern('On'/'Off') on R, reading the 'LanternToggled' character attribute.",
+      "Server: WeldLantern clones ReplicatedStorage.Models.ClassicLantern into the model the client sent and joins MainPart to its 'Torso' with a Motor6D; ToggleLantern sets the attribute, PointLight Brightness 1/0 and Material Neon/SmoothPlastic.",
+      "Networking through the Packet module v1.5 (ToggleLantern: string, WeldLantern: Instance).",
+      "Overlap with RoMaker Combat: none."
+    ],
+    "parts": [
+      "ReplicatedStorage/Models/ClassicLantern (small part model with an orange PointLight)",
+      "ReplicatedStorage/Modules: Network/Packets, Lantern/Weld",
+      "ServerScriptService/Lantern; StarterCharacterScripts/Lantern",
+      "StarterGui/Info ('R - Lantern' hint)"
+    ],
+    "install": [
+      { "from": "ReplicatedStorage/Models", "to": "ReplicatedStorage" },
+      { "from": "ReplicatedStorage/Modules", "to": "ReplicatedStorage" },
+      { "from": "ServerScriptService/Lantern", "to": "ServerScriptService" },
+      { "from": "StarterPlayer/StarterCharacterScripts/Lantern", "to": "StarterPlayer/StarterCharacterScripts" },
+      { "from": "StarterGui/Info", "to": "StarterGui" }
+    ],
+    "needs": [
+      "R6 only (welds to 'Torso')",
+      "No animations, sounds or meshes; keyboard R only"
+    ],
+    "risks": [
+      "WeldLantern trusts a client-sent Instance: an exploiter can spam lanterns into any model, or park server threads on WaitForChild('Torso').",
+      "Every WeldLantern call clones another lantern; ToggleLantern errors if the lantern is missing.",
+      "No touch button."
+    ],
+    "licence": "No licence text in the pack",
+    "safety": "review: not malicious; WeldLantern accepts any instance from the client",
+    "decision": "exclude: too small to keep; fold a hip-lantern mode into the RoMaker light-tool rewrite (see flashlight)",
+    "lessons": [
+      "Body-worn light: Motor6D to the torso, toggled by a character attribute that the client reads for its key prompt.",
+      "Sell 'on' with a material swap (SmoothPlastic -> Neon) plus PointLight brightness 0 -> 1 in warm orange.",
+      "Never take a Character from the client; use Player.Character on the server."
+    ]
+  }
+}

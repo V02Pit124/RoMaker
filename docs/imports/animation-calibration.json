@@ -1,0 +1,3520 @@
+{
+  "measuredAt": "2026-12-10",
+  "clips": 974,
+  "counts": {
+    "hit": 31,
+    "sprint": 39,
+    "emote": 41,
+    "block": 55,
+    "attack": 190,
+    "equip": 27,
+    "special": 3,
+    "cast": 54,
+    "idle": 48,
+    "interact": 11,
+    "walk": 19,
+    "dodge": 28,
+    "death": 3,
+    "jump": 26,
+    "grab": 40,
+    "other": 140,
+    "land": 1,
+    "punch": 15,
+    "dance": 190,
+    "kick": 8,
+    "fly": 5
+  },
+  "types": {
+    "hit": {
+      "clips": 31,
+      "packs": [
+        "Ultimate RPG R6",
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Boss Fight R15",
+        "Magic Casting R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.3,
+        "median": 0.5,
+        "p90": 2.2
+      },
+      "keysPerSecond": 60.6,
+      "loopShare": 6.5,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          12.7,
+          17.9,
+          6.7
+        ],
+        "UpperTorso": [
+          11.9,
+          10.9,
+          6.9
+        ],
+        "Head": [
+          28.1,
+          14.8,
+          5.2
+        ],
+        "RightUpperArm": [
+          38.1,
+          45.6,
+          54.5
+        ],
+        "RightLowerArm": [
+          78.5,
+          0,
+          0
+        ],
+        "RightHand": [
+          9.4,
+          8.4,
+          5.8
+        ],
+        "LeftUpperArm": [
+          29.2,
+          59.7,
+          34.4
+        ],
+        "LeftLowerArm": [
+          68.8,
+          0,
+          0
+        ],
+        "LeftHand": [
+          19.2,
+          6.2,
+          10.5
+        ],
+        "RightUpperLeg": [
+          41.9,
+          28.5,
+          20.3
+        ],
+        "RightLowerLeg": [
+          62.6,
+          0,
+          0
+        ],
+        "RightFoot": [
+          21.5,
+          0,
+          16.9
+        ],
+        "LeftUpperLeg": [
+          41.5,
+          29.3,
+          22.9
+        ],
+        "LeftLowerLeg": [
+          72.4,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          34.5,
+          0,
+          17.2
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          48.8,
+          36,
+          10
+        ],
+        "UpperTorso": [
+          14.2,
+          21.2,
+          8.3
+        ],
+        "Head": [
+          76.9,
+          51.5,
+          18.4
+        ],
+        "RightUpperArm": [
+          57.3,
+          105.3,
+          114.5
+        ],
+        "RightLowerArm": [
+          90.2,
+          5.7,
+          11
+        ],
+        "RightHand": [
+          20.1,
+          10,
+          15.6
+        ],
+        "LeftUpperArm": [
+          50.1,
+          82.1,
+          113.1
+        ],
+        "LeftLowerArm": [
+          100.5,
+          11.1,
+          10.9
+        ],
+        "LeftHand": [
+          28,
+          13.5,
+          17.1
+        ],
+        "RightUpperLeg": [
+          55.4,
+          30.2,
+          41.3
+        ],
+        "RightLowerLeg": [
+          96.3,
+          3.4,
+          5.4
+        ],
+        "RightFoot": [
+          59.8,
+          0,
+          29.6
+        ],
+        "LeftUpperLeg": [
+          44.4,
+          30.2,
+          39.3
+        ],
+        "LeftLowerLeg": [
+          88.7,
+          10.4,
+          11.1
+        ],
+        "LeftFoot": [
+          43.8,
+          0,
+          24
+        ]
+      },
+      "markers": [
+        "FallPause 1",
+        "Check 1",
+        "Kick 1"
+      ],
+      "examples": [
+        "Monster Slayer R6/Upward Launch Reaction",
+        "Monster Slayer R6/Sliding Blade - Hit Recovery",
+        "Monster Slayer R6/Diagonal Launch Reaction",
+        "Monster Slayer R6/Heavy Recoil Reaction",
+        "Monster Slayer R6/Sliding Blade - Miss Recovery"
+      ]
+    },
+    "sprint": {
+      "clips": 39,
+      "packs": [
+        "Ultimate RPG R6",
+        "Hammer and Greatsword R15",
+        "Boss Fight R15",
+        "200 Dances",
+        "Anime Energy Combat R15",
+        "Weapon Locomotion R15"
+      ],
+      "length": {
+        "p10": 0.5,
+        "median": 0.6,
+        "p90": 0.9
+      },
+      "keysPerSecond": 27.1,
+      "loopShare": 100,
+      "bounce": 0.36,
+      "joints": {
+        "LowerTorso": [
+          12.9,
+          7.9,
+          7
+        ],
+        "UpperTorso": [
+          15.9,
+          14.1,
+          8.8
+        ],
+        "Head": [
+          22.8,
+          24.4,
+          6
+        ],
+        "RightUpperArm": [
+          23.1,
+          40.8,
+          28.2
+        ],
+        "RightLowerArm": [
+          60.1,
+          0.1,
+          0.3
+        ],
+        "RightHand": [
+          19.9,
+          20.5,
+          6.4
+        ],
+        "LeftUpperArm": [
+          52.8,
+          57.3,
+          29.6
+        ],
+        "LeftLowerArm": [
+          85.2,
+          0.2,
+          0.3
+        ],
+        "LeftHand": [
+          3.2,
+          0.1,
+          0.7
+        ],
+        "RightUpperLeg": [
+          80.3,
+          60.9,
+          34.1
+        ],
+        "RightLowerLeg": [
+          119,
+          0,
+          0
+        ],
+        "RightFoot": [
+          44,
+          10.9,
+          9.3
+        ],
+        "LeftUpperLeg": [
+          77.5,
+          96.7,
+          37.2
+        ],
+        "LeftLowerLeg": [
+          124.9,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          46.9,
+          12.1,
+          5.7
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          46.4,
+          54.3,
+          8.8
+        ],
+        "UpperTorso": [
+          19.7,
+          37.9,
+          21.4
+        ],
+        "Head": [
+          32.5,
+          56.6,
+          15.2
+        ],
+        "RightUpperArm": [
+          85.6,
+          86.8,
+          86.6
+        ],
+        "RightLowerArm": [
+          110.9,
+          12.5,
+          18.3
+        ],
+        "RightHand": [
+          58.4,
+          65.9,
+          24.6
+        ],
+        "LeftUpperArm": [
+          73.4,
+          85.3,
+          85.6
+        ],
+        "LeftLowerArm": [
+          105.1,
+          29,
+          31.1
+        ],
+        "LeftHand": [
+          19.4,
+          14.3,
+          21.5
+        ],
+        "RightUpperLeg": [
+          86.7,
+          161.8,
+          152.8
+        ],
+        "RightLowerLeg": [
+          127.5,
+          0.1,
+          0.1
+        ],
+        "RightFoot": [
+          50.2,
+          22.5,
+          20.9
+        ],
+        "LeftUpperLeg": [
+          167.8,
+          179.8,
+          178.6
+        ],
+        "LeftLowerLeg": [
+          132.4,
+          0.5,
+          0.5
+        ],
+        "LeftFoot": [
+          53.1,
+          18.7,
+          15.6
+        ]
+      },
+      "markers": [
+        "Step 2"
+      ],
+      "examples": [
+        "Boss Fight R15/Battlestaff - Battle Run",
+        "Boss Fight R15/Greatblade - Battle Run",
+        "Boss Fight R15/War Scythe - Battle Run",
+        "Weapon Locomotion R15/Pistol RunRight",
+        "Weapon Locomotion R15/Pistol RunLeft"
+      ]
+    },
+    "emote": {
+      "clips": 41,
+      "packs": [
+        "Ultimate RPG R6",
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "R6 Emote Pack",
+        "Emote Pack 32",
+        "Boss Fight R15",
+        "200 Dances",
+        "Magic Casting R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.8,
+        "median": 4,
+        "p90": 10.4
+      },
+      "keysPerSecond": 30.1,
+      "loopShare": 58.5,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          6.8,
+          2.6,
+          2.3
+        ],
+        "UpperTorso": [
+          12.4,
+          0,
+          1.7
+        ],
+        "Head": [
+          21.1,
+          23.2,
+          10.9
+        ],
+        "RightUpperArm": [
+          35,
+          35.5,
+          76.2
+        ],
+        "RightLowerArm": [
+          5.7,
+          0,
+          0
+        ],
+        "RightHand": [
+          7.2,
+          0,
+          0
+        ],
+        "LeftUpperArm": [
+          51.9,
+          55.3,
+          38.2
+        ],
+        "LeftLowerArm": [
+          35.1,
+          0,
+          0
+        ],
+        "LeftHand": [
+          7.5,
+          0,
+          0.1
+        ],
+        "RightUpperLeg": [
+          45.2,
+          38.4,
+          17.1
+        ],
+        "RightLowerLeg": [
+          47.1,
+          0,
+          0
+        ],
+        "RightFoot": [
+          10,
+          0,
+          5.8
+        ],
+        "LeftUpperLeg": [
+          47.5,
+          37.4,
+          15.5
+        ],
+        "LeftLowerLeg": [
+          50.1,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          10.3,
+          0.1,
+          3.8
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          24,
+          81.5,
+          15
+        ],
+        "UpperTorso": [
+          24.5,
+          18,
+          11.1
+        ],
+        "Head": [
+          40.7,
+          68.6,
+          26.7
+        ],
+        "RightUpperArm": [
+          67.6,
+          172.3,
+          154.9
+        ],
+        "RightLowerArm": [
+          95.9,
+          1.9,
+          45.2
+        ],
+        "RightHand": [
+          71.8,
+          112.3,
+          40.4
+        ],
+        "LeftUpperArm": [
+          68.3,
+          94.2,
+          110.7
+        ],
+        "LeftLowerArm": [
+          95.7,
+          2.7,
+          7.3
+        ],
+        "LeftHand": [
+          30.6,
+          45.9,
+          48.5
+        ],
+        "RightUpperLeg": [
+          90,
+          63.5,
+          40.1
+        ],
+        "RightLowerLeg": [
+          101.8,
+          6.2,
+          9.7
+        ],
+        "RightFoot": [
+          35,
+          14.2,
+          18.8
+        ],
+        "LeftUpperLeg": [
+          116.9,
+          76.2,
+          40.4
+        ],
+        "LeftLowerLeg": [
+          122.1,
+          3.7,
+          3.3
+        ],
+        "LeftFoot": [
+          29.1,
+          20.6,
+          27.9
+        ]
+      },
+      "markers": [],
+      "examples": [
+        "Magic Casting R15/Candy Spiral Wave",
+        "R6 Emote Pack/Jumpstyle",
+        "Boss Fight R15/War Spear - First Point",
+        "R6 Emote Pack/Bro",
+        "200 Dances/HustleEmote"
+      ]
+    },
+    "block": {
+      "clips": 55,
+      "packs": [
+        "Ultimate RPG R6",
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Boss Fight R15",
+        "Magic Casting R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.3,
+        "median": 0.5,
+        "p90": 2
+      },
+      "keysPerSecond": 60.6,
+      "loopShare": 21.8,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          33.3,
+          29.8,
+          6.7
+        ],
+        "UpperTorso": [
+          36.9,
+          22.9,
+          10.5
+        ],
+        "Head": [
+          17.9,
+          46,
+          4.4
+        ],
+        "RightUpperArm": [
+          38.1,
+          70.5,
+          90.3
+        ],
+        "RightLowerArm": [
+          103.5,
+          4.5,
+          7.4
+        ],
+        "RightHand": [
+          0,
+          0,
+          0
+        ],
+        "LeftUpperArm": [
+          38.6,
+          93.9,
+          97.8
+        ],
+        "LeftLowerArm": [
+          63.3,
+          51.3,
+          41.5
+        ],
+        "LeftHand": [
+          0,
+          0,
+          0
+        ],
+        "RightUpperLeg": [
+          53,
+          25.4,
+          19.3
+        ],
+        "RightLowerLeg": [
+          106.7,
+          0,
+          0
+        ],
+        "RightFoot": [
+          0,
+          0,
+          0
+        ],
+        "LeftUpperLeg": [
+          41.5,
+          17.7,
+          18.1
+        ],
+        "LeftLowerLeg": [
+          71.3,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          33.5,
+          0.4,
+          3.5
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          48.3,
+          88.4,
+          22.7
+        ],
+        "UpperTorso": [
+          47.8,
+          50.2,
+          25
+        ],
+        "Head": [
+          31.2,
+          71.2,
+          18.3
+        ],
+        "RightUpperArm": [
+          56.6,
+          135.9,
+          160.1
+        ],
+        "RightLowerArm": [
+          122.1,
+          64.3,
+          53.5
+        ],
+        "RightHand": [
+          54.9,
+          28.1,
+          25.9
+        ],
+        "LeftUpperArm": [
+          75,
+          140.1,
+          157.2
+        ],
+        "LeftLowerArm": [
+          101.8,
+          51.3,
+          66.5
+        ],
+        "LeftHand": [
+          48.8,
+          24.3,
+          35.3
+        ],
+        "RightUpperLeg": [
+          78,
+          49.6,
+          79.8
+        ],
+        "RightLowerLeg": [
+          131.8,
+          5.5,
+          1.2
+        ],
+        "RightFoot": [
+          21.5,
+          17,
+          30.5
+        ],
+        "LeftUpperLeg": [
+          67.8,
+          31.7,
+          50.3
+        ],
+        "LeftLowerLeg": [
+          105.8,
+          17.7,
+          12.5
+        ],
+        "LeftFoot": [
+          39.9,
+          16.8,
+          27.2
+        ]
+      },
+      "markers": [
+        "BarrageHit 2",
+        "FinalHit 1",
+        "Hit 1"
+      ],
+      "examples": [
+        "Anime Energy Combat R15/Wide Open Guard",
+        "Boss Fight R15/Arming Sword - Guard Break",
+        "Monster Slayer R6/Turning Guard Slash",
+        "Anime Energy Combat R15/Quick Parry 1",
+        "Anime Energy Combat R15/Quick Parry 4"
+      ]
+    },
+    "attack": {
+      "clips": 190,
+      "packs": [
+        "Ultimate RPG R6",
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Emote Pack 32",
+        "Hammer and Greatsword R15",
+        "Boss Fight R15",
+        "200 Dances",
+        "Magic Casting R15",
+        "Anime Energy Combat R15",
+        "M1 Combat Animations"
+      ],
+      "length": {
+        "p10": 0.5,
+        "median": 1,
+        "p90": 2.7
+      },
+      "keysPerSecond": 60.7,
+      "loopShare": 9.5,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          24.2,
+          82.1,
+          16.5
+        ],
+        "UpperTorso": [
+          28.1,
+          42.6,
+          14.3
+        ],
+        "Head": [
+          29.5,
+          69.3,
+          17.1
+        ],
+        "RightUpperArm": [
+          61.7,
+          113.6,
+          127.8
+        ],
+        "RightLowerArm": [
+          67.3,
+          0,
+          0
+        ],
+        "RightHand": [
+          47.9,
+          61.8,
+          37.8
+        ],
+        "LeftUpperArm": [
+          47.2,
+          84.6,
+          97.5
+        ],
+        "LeftLowerArm": [
+          80,
+          0,
+          0
+        ],
+        "LeftHand": [
+          19,
+          19,
+          12.7
+        ],
+        "RightUpperLeg": [
+          69.9,
+          71.7,
+          55
+        ],
+        "RightLowerLeg": [
+          104.7,
+          0,
+          0
+        ],
+        "RightFoot": [
+          40.2,
+          21.1,
+          32.3
+        ],
+        "LeftUpperLeg": [
+          75.5,
+          65.9,
+          66.7
+        ],
+        "LeftLowerLeg": [
+          96.2,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          39.7,
+          17.4,
+          28.7
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          69.2,
+          178.1,
+          64.1
+        ],
+        "UpperTorso": [
+          48.2,
+          72.1,
+          36.2
+        ],
+        "Head": [
+          57.4,
+          95.9,
+          33.5
+        ],
+        "RightUpperArm": [
+          169,
+          178.8,
+          179
+        ],
+        "RightLowerArm": [
+          133.3,
+          148.2,
+          138.2
+        ],
+        "RightHand": [
+          87.9,
+          152.6,
+          98.3
+        ],
+        "LeftUpperArm": [
+          78.6,
+          162.7,
+          171.9
+        ],
+        "LeftLowerArm": [
+          129.6,
+          110.8,
+          124.9
+        ],
+        "LeftHand": [
+          46.8,
+          42.7,
+          39.7
+        ],
+        "RightUpperLeg": [
+          151.9,
+          178.9,
+          179.3
+        ],
+        "RightLowerLeg": [
+          135.8,
+          32.5,
+          32.4
+        ],
+        "RightFoot": [
+          60.5,
+          179.2,
+          49.5
+        ],
+        "LeftUpperLeg": [
+          160.4,
+          179.6,
+          178.3
+        ],
+        "LeftLowerLeg": [
+          127.2,
+          95.6,
+          95.9
+        ],
+        "LeftFoot": [
+          62.5,
+          178.1,
+          44.7
+        ]
+      },
+      "markers": [
+        "Hit 22",
+        "hit 13",
+        "next 13",
+        "Swing 9",
+        "HitBase 5",
+        "Action 5"
+      ],
+      "examples": [
+        "Hammer and Greatsword R15/Giant Hammer - Combo Strike 4",
+        "Magic Casting R15/Relentless Rush",
+        "Hammer and Greatsword R15/Greatsword - Combo Strike 4",
+        "Magic Casting R15/Spiral Thrust",
+        "Magic Casting R15/Rolling Impact"
+      ]
+    },
+    "equip": {
+      "clips": 27,
+      "packs": [
+        "Ultimate RPG R6",
+        "Hammer and Greatsword R15",
+        "Boss Fight R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.7,
+        "median": 1.3,
+        "p90": 2
+      },
+      "keysPerSecond": 60.5,
+      "loopShare": 77.8,
+      "bounce": 0.2,
+      "joints": {
+        "LowerTorso": [
+          6.3,
+          40.9,
+          4
+        ],
+        "UpperTorso": [
+          9.9,
+          18.3,
+          5.6
+        ],
+        "Head": [
+          11.1,
+          46.1,
+          3.4
+        ],
+        "RightUpperArm": [
+          25.5,
+          26.2,
+          35
+        ],
+        "RightLowerArm": [
+          56.6,
+          0,
+          0
+        ],
+        "RightHand": [
+          17.9,
+          14.9,
+          6.1
+        ],
+        "LeftUpperArm": [
+          25.8,
+          27.8,
+          22.4
+        ],
+        "LeftLowerArm": [
+          40.2,
+          0,
+          0
+        ],
+        "LeftHand": [
+          11.2,
+          10.4,
+          6
+        ],
+        "RightUpperLeg": [
+          25.7,
+          5.5,
+          23
+        ],
+        "RightLowerLeg": [
+          43.1,
+          0,
+          0
+        ],
+        "RightFoot": [
+          15.8,
+          6.7,
+          26.3
+        ],
+        "LeftUpperLeg": [
+          40.5,
+          14.4,
+          34.2
+        ],
+        "LeftLowerLeg": [
+          50.7,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          13.1,
+          3.2,
+          16.4
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          21.2,
+          59.3,
+          16.1
+        ],
+        "UpperTorso": [
+          20.9,
+          30.4,
+          8.7
+        ],
+        "Head": [
+          23.1,
+          76,
+          8.2
+        ],
+        "RightUpperArm": [
+          119.4,
+          129.2,
+          86.8
+        ],
+        "RightLowerArm": [
+          73,
+          21.2,
+          27.2
+        ],
+        "RightHand": [
+          37.6,
+          42.7,
+          21.7
+        ],
+        "LeftUpperArm": [
+          44.6,
+          79.5,
+          63.9
+        ],
+        "LeftLowerArm": [
+          87.8,
+          5.9,
+          22.4
+        ],
+        "LeftHand": [
+          37.4,
+          58.7,
+          25.8
+        ],
+        "RightUpperLeg": [
+          42.3,
+          21.8,
+          39.9
+        ],
+        "RightLowerLeg": [
+          59.6,
+          3.1,
+          3.1
+        ],
+        "RightFoot": [
+          41,
+          12.1,
+          32.4
+        ],
+        "LeftUpperLeg": [
+          79,
+          88.2,
+          123.4
+        ],
+        "LeftLowerLeg": [
+          67.4,
+          4.3,
+          9.6
+        ],
+        "LeftFoot": [
+          23.6,
+          10.8,
+          26.8
+        ]
+      },
+      "markers": [],
+      "examples": [
+        "Boss Fight R15/Saber - First Draw",
+        "Boss Fight R15/War Spear - Ready Stance",
+        "Boss Fight R15/Spellwand - Ready Stance",
+        "Boss Fight R15/Saber - Ready Stance",
+        "Boss Fight R15/Twin Blades - Ready Stance"
+      ]
+    },
+    "special": {
+      "clips": 3,
+      "packs": [
+        "Ultimate RPG R6",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 1,
+        "median": 1.3,
+        "p90": 5
+      },
+      "keysPerSecond": 7.7,
+      "loopShare": 0,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          162.7,
+          86.2,
+          79.8
+        ],
+        "UpperTorso": [
+          152.1,
+          34,
+          15.7
+        ],
+        "Head": [
+          32.6,
+          16.3,
+          1.7
+        ],
+        "RightUpperArm": [
+          15.1,
+          99.2,
+          90.2
+        ],
+        "RightLowerArm": [
+          66.2,
+          160.7,
+          128.7
+        ],
+        "LeftUpperArm": [
+          120.3,
+          95.1,
+          96
+        ],
+        "LeftLowerArm": [
+          57.2,
+          115,
+          113.8
+        ],
+        "RightUpperLeg": [
+          165.4,
+          172.4,
+          177.1
+        ],
+        "RightLowerLeg": [
+          116.1,
+          21.6,
+          25.2
+        ],
+        "RightFoot": [
+          2.6,
+          6.6,
+          2.5
+        ],
+        "LeftUpperLeg": [
+          136.5,
+          179.3,
+          176.4
+        ],
+        "LeftLowerLeg": [
+          101.7,
+          54,
+          42
+        ],
+        "LeftFoot": [
+          13.8,
+          4.6,
+          28.5
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          162.7,
+          86.2,
+          79.8
+        ],
+        "UpperTorso": [
+          152.1,
+          34,
+          15.7
+        ],
+        "Head": [
+          82.7,
+          53.5,
+          18.6
+        ],
+        "RightUpperArm": [
+          15.1,
+          99.2,
+          90.2
+        ],
+        "RightLowerArm": [
+          66.2,
+          160.7,
+          128.7
+        ],
+        "LeftUpperArm": [
+          120.3,
+          95.1,
+          96
+        ],
+        "LeftLowerArm": [
+          57.2,
+          115,
+          113.8
+        ],
+        "RightUpperLeg": [
+          165.4,
+          172.4,
+          177.1
+        ],
+        "RightLowerLeg": [
+          116.1,
+          21.6,
+          25.2
+        ],
+        "RightFoot": [
+          2.6,
+          6.6,
+          2.5
+        ],
+        "LeftUpperLeg": [
+          136.5,
+          179.3,
+          176.4
+        ],
+        "LeftLowerLeg": [
+          101.7,
+          54,
+          42
+        ],
+        "LeftFoot": [
+          13.8,
+          4.6,
+          28.5
+        ]
+      },
+      "markers": [
+        "Swing 1"
+      ],
+      "examples": [
+        "Anime Energy Combat R15/Overhead Ground Slam",
+        "Ultimate RPG R6/Drill - Special Strike",
+        "Ultimate RPG R6/Bow - Special Shot"
+      ]
+    },
+    "cast": {
+      "clips": 54,
+      "packs": [
+        "Ultimate RPG R6",
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Boss Fight R15",
+        "Magic Casting R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.5,
+        "median": 2,
+        "p90": 4
+      },
+      "keysPerSecond": 60.4,
+      "loopShare": 9.3,
+      "bounce": 0.4,
+      "joints": {
+        "LowerTorso": [
+          21.6,
+          46.4,
+          9.2
+        ],
+        "UpperTorso": [
+          32.9,
+          25.7,
+          9.1
+        ],
+        "Head": [
+          30.6,
+          45.7,
+          13.7
+        ],
+        "RightUpperArm": [
+          53.1,
+          80.3,
+          101.8
+        ],
+        "RightLowerArm": [
+          83.1,
+          0,
+          0
+        ],
+        "RightHand": [
+          29.3,
+          19.8,
+          16
+        ],
+        "LeftUpperArm": [
+          47.9,
+          70.9,
+          71
+        ],
+        "LeftLowerArm": [
+          96.7,
+          0,
+          0
+        ],
+        "LeftHand": [
+          18.6,
+          14,
+          11.6
+        ],
+        "RightUpperLeg": [
+          64.2,
+          47.8,
+          31.2
+        ],
+        "RightLowerLeg": [
+          88.5,
+          0,
+          0
+        ],
+        "RightFoot": [
+          20.6,
+          12.3,
+          12.6
+        ],
+        "LeftUpperLeg": [
+          69,
+          40.6,
+          38.7
+        ],
+        "LeftLowerLeg": [
+          86.4,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          26.6,
+          7.2,
+          11.9
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          38.5,
+          87.4,
+          22.8
+        ],
+        "UpperTorso": [
+          54.2,
+          60.7,
+          22
+        ],
+        "Head": [
+          59.1,
+          92.6,
+          28.5
+        ],
+        "RightUpperArm": [
+          166.5,
+          172.3,
+          173.5
+        ],
+        "RightLowerArm": [
+          161.5,
+          175.3,
+          170.6
+        ],
+        "RightHand": [
+          86.8,
+          51.5,
+          54.5
+        ],
+        "LeftUpperArm": [
+          70.4,
+          130.8,
+          131.3
+        ],
+        "LeftLowerArm": [
+          154.5,
+          174.1,
+          169.1
+        ],
+        "LeftHand": [
+          40.1,
+          35.2,
+          51.6
+        ],
+        "RightUpperLeg": [
+          100.1,
+          179.5,
+          175.1
+        ],
+        "RightLowerLeg": [
+          126,
+          21.6,
+          25.2
+        ],
+        "RightFoot": [
+          42.8,
+          177,
+          28.8
+        ],
+        "LeftUpperLeg": [
+          103.5,
+          179.3,
+          108.7
+        ],
+        "LeftLowerLeg": [
+          125.7,
+          37.8,
+          35
+        ],
+        "LeftFoot": [
+          41.5,
+          178.7,
+          27.5
+        ]
+      },
+      "markers": [
+        "Blast 7",
+        "Ready 7",
+        "Charge 6",
+        "Swing 4",
+        "Zvanish 3",
+        "Hit 1"
+      ],
+      "examples": [
+        "Magic Casting R15/Forked Bolt",
+        "Magic Casting R15/Ground Ripple",
+        "Magic Casting R15/Whiteout Cast",
+        "Magic Casting R15/Polar Light Beam",
+        "Boss Fight R15/Forward Burst"
+      ]
+    },
+    "idle": {
+      "clips": 48,
+      "packs": [
+        "Ultimate RPG R6",
+        "Soul Sword R6",
+        "Emote Pack 32",
+        "Hammer and Greatsword R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 1.3,
+        "median": 3.6,
+        "p90": 6.4
+      },
+      "keysPerSecond": 25.5,
+      "loopShare": 89.6,
+      "bounce": 0.29,
+      "joints": {
+        "LowerTorso": [
+          12.4,
+          14.7,
+          3.4
+        ],
+        "UpperTorso": [
+          0,
+          0,
+          0
+        ],
+        "Head": [
+          17.9,
+          15.1,
+          3.4
+        ],
+        "RightUpperArm": [
+          64.7,
+          51.3,
+          68.5
+        ],
+        "RightLowerArm": [
+          0,
+          0,
+          0
+        ],
+        "RightHand": [
+          0,
+          0,
+          0
+        ],
+        "LeftUpperArm": [
+          42.3,
+          53.5,
+          41.9
+        ],
+        "LeftLowerArm": [
+          0,
+          0,
+          0
+        ],
+        "LeftHand": [
+          0,
+          0,
+          0
+        ],
+        "RightUpperLeg": [
+          29,
+          28.6,
+          16.8
+        ],
+        "RightLowerLeg": [
+          0,
+          0,
+          0
+        ],
+        "RightFoot": [
+          0,
+          0,
+          0
+        ],
+        "LeftUpperLeg": [
+          32.6,
+          23.2,
+          19.1
+        ],
+        "LeftLowerLeg": [
+          0,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          0,
+          0,
+          0
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          47.8,
+          92.6,
+          24.2
+        ],
+        "UpperTorso": [
+          5.7,
+          5.5,
+          1.4
+        ],
+        "Head": [
+          61.4,
+          60.3,
+          34.1
+        ],
+        "RightUpperArm": [
+          179.9,
+          178.3,
+          179.8
+        ],
+        "RightLowerArm": [
+          66.9,
+          0,
+          0
+        ],
+        "RightHand": [
+          15,
+          0,
+          0
+        ],
+        "LeftUpperArm": [
+          176,
+          179.1,
+          178.8
+        ],
+        "LeftLowerArm": [
+          51,
+          0,
+          0
+        ],
+        "LeftHand": [
+          1.5,
+          0,
+          0
+        ],
+        "RightUpperLeg": [
+          75.8,
+          66.4,
+          72.1
+        ],
+        "RightLowerLeg": [
+          44,
+          0,
+          0
+        ],
+        "RightFoot": [
+          8.8,
+          9.9,
+          9.8
+        ],
+        "LeftUpperLeg": [
+          74.3,
+          64.5,
+          57.5
+        ],
+        "LeftLowerLeg": [
+          45.1,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          10.2,
+          10,
+          11.2
+        ]
+      },
+      "markers": [],
+      "examples": [
+        "Emote Pack 32/Breakdance R15 Idle",
+        "Emote Pack 32/Zombie Dance R15 Idle",
+        "Emote Pack 32/The Star Emote R15 Idle",
+        "Anime Energy Combat R15/Challenger Stance",
+        "Emote Pack 32/Boogie Down R15 Idle"
+      ]
+    },
+    "interact": {
+      "clips": 11,
+      "packs": [
+        "Ultimate RPG R6",
+        "Boss Fight R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.8,
+        "median": 1,
+        "p90": 5
+      },
+      "keysPerSecond": 20.2,
+      "loopShare": 9.1,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          0,
+          0,
+          0
+        ],
+        "UpperTorso": [
+          41.2,
+          12.3,
+          34.4
+        ],
+        "Head": [
+          24.7,
+          9.7,
+          4.7
+        ],
+        "RightUpperArm": [
+          22.1,
+          28.4,
+          37
+        ],
+        "RightLowerArm": [
+          64.4,
+          43.8,
+          61.5
+        ],
+        "RightHand": [
+          27.2,
+          13.5,
+          46.1
+        ],
+        "LeftUpperArm": [
+          88.9,
+          156.1,
+          143.6
+        ],
+        "LeftLowerArm": [
+          36.3,
+          17.3,
+          88
+        ],
+        "LeftHand": [
+          24.2,
+          23.5,
+          46.5
+        ],
+        "RightUpperLeg": [
+          41.5,
+          119.8,
+          95.1
+        ],
+        "RightLowerLeg": [
+          106,
+          12.9,
+          10.8
+        ],
+        "LeftUpperLeg": [
+          144,
+          54.6,
+          63.9
+        ],
+        "LeftLowerLeg": [
+          105.5,
+          32.8,
+          55.1
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          0,
+          0,
+          0
+        ],
+        "UpperTorso": [
+          41.2,
+          12.3,
+          34.4
+        ],
+        "Head": [
+          36.4,
+          29.9,
+          12.5
+        ],
+        "RightUpperArm": [
+          22.1,
+          28.4,
+          37
+        ],
+        "RightLowerArm": [
+          64.4,
+          43.8,
+          61.5
+        ],
+        "RightHand": [
+          27.2,
+          13.5,
+          46.1
+        ],
+        "LeftUpperArm": [
+          88.9,
+          156.1,
+          143.6
+        ],
+        "LeftLowerArm": [
+          36.3,
+          17.3,
+          88
+        ],
+        "LeftHand": [
+          24.2,
+          23.5,
+          46.5
+        ],
+        "RightUpperLeg": [
+          41.5,
+          119.8,
+          95.1
+        ],
+        "RightLowerLeg": [
+          106,
+          12.9,
+          10.8
+        ],
+        "LeftUpperLeg": [
+          144,
+          54.6,
+          63.9
+        ],
+        "LeftLowerLeg": [
+          105.5,
+          32.8,
+          55.1
+        ]
+      },
+      "markers": [
+        "Sit 1"
+      ],
+      "examples": [
+        "Ultimate RPG R6/Repair - Work on Generator",
+        "Ultimate RPG R6/Fishing - Lift the Catch",
+        "Ultimate RPG R6/Fruit - Use Item",
+        "Boss Fight R15/Angler Reel In",
+        "Ultimate RPG R6/Fishing - Reel In"
+      ]
+    },
+    "walk": {
+      "clips": 19,
+      "packs": [
+        "Ultimate RPG R6",
+        "Soul Sword R6",
+        "R6 Emote Pack",
+        "200 Dances",
+        "Anime Energy Combat R15",
+        "Weapon Locomotion R15"
+      ],
+      "length": {
+        "p10": 0.5,
+        "median": 1,
+        "p90": 2.3
+      },
+      "keysPerSecond": 26,
+      "loopShare": 100,
+      "bounce": 1.11,
+      "joints": {
+        "LowerTorso": [
+          4.9,
+          18,
+          2.9
+        ],
+        "UpperTorso": [
+          7.8,
+          2.8,
+          6.8
+        ],
+        "Head": [
+          10,
+          22.5,
+          4.5
+        ],
+        "RightUpperArm": [
+          50.2,
+          45.3,
+          11.9
+        ],
+        "RightLowerArm": [
+          65.7,
+          0.1,
+          0.4
+        ],
+        "RightHand": [
+          5.7,
+          1.7,
+          15.9
+        ],
+        "LeftUpperArm": [
+          45.3,
+          18.3,
+          8
+        ],
+        "LeftLowerArm": [
+          66.7,
+          0.1,
+          0.3
+        ],
+        "LeftHand": [
+          3.2,
+          0.1,
+          21.5
+        ],
+        "RightUpperLeg": [
+          139,
+          102.2,
+          136.1
+        ],
+        "RightLowerLeg": [
+          133.8,
+          0,
+          0
+        ],
+        "RightFoot": [
+          34.2,
+          19,
+          22.4
+        ],
+        "LeftUpperLeg": [
+          120,
+          84.4,
+          54
+        ],
+        "LeftLowerLeg": [
+          141.5,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          40.3,
+          18.1,
+          24.5
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          8.3,
+          25,
+          5.8
+        ],
+        "UpperTorso": [
+          10,
+          13.9,
+          8.8
+        ],
+        "Head": [
+          23.5,
+          34.6,
+          10.8
+        ],
+        "RightUpperArm": [
+          85.9,
+          83.6,
+          134.3
+        ],
+        "RightLowerArm": [
+          95.5,
+          17.9,
+          45.8
+        ],
+        "RightHand": [
+          17.2,
+          5,
+          20
+        ],
+        "LeftUpperArm": [
+          51.9,
+          84.4,
+          107.7
+        ],
+        "LeftLowerArm": [
+          105.8,
+          0.3,
+          0.4
+        ],
+        "LeftHand": [
+          4.8,
+          4.9,
+          21.5
+        ],
+        "RightUpperLeg": [
+          148.3,
+          170.2,
+          176.2
+        ],
+        "RightLowerLeg": [
+          149.8,
+          0,
+          0
+        ],
+        "RightFoot": [
+          77.7,
+          62.7,
+          64.6
+        ],
+        "LeftUpperLeg": [
+          177,
+          177.5,
+          179.5
+        ],
+        "LeftLowerLeg": [
+          150.1,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          70.7,
+          48.3,
+          49.6
+        ]
+      },
+      "markers": [
+        "Step 2"
+      ],
+      "examples": [
+        "Weapon Locomotion R15/Rifle CrouchBackward",
+        "200 Dances/Marsh Walk",
+        "Weapon Locomotion R15/Rifle CrouchForward",
+        "Weapon Locomotion R15/Pistol CrouchBackward",
+        "Weapon Locomotion R15/Rifle CrouchLeft"
+      ]
+    },
+    "dodge": {
+      "clips": 28,
+      "packs": [
+        "Ultimate RPG R6",
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Emote Pack 32",
+        "Boss Fight R15",
+        "200 Dances",
+        "Magic Casting R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.4,
+        "median": 0.5,
+        "p90": 1.1
+      },
+      "keysPerSecond": 61,
+      "loopShare": 7.1,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          47.9,
+          34.1,
+          19
+        ],
+        "UpperTorso": [
+          0.8,
+          33.3,
+          6.4
+        ],
+        "Head": [
+          32.8,
+          38.1,
+          11.9
+        ],
+        "RightUpperArm": [
+          53.7,
+          105.1,
+          114.2
+        ],
+        "RightLowerArm": [
+          72.2,
+          0,
+          0
+        ],
+        "RightHand": [
+          0,
+          0,
+          0
+        ],
+        "LeftUpperArm": [
+          53.7,
+          93.9,
+          81.8
+        ],
+        "LeftLowerArm": [
+          69.2,
+          0,
+          0
+        ],
+        "LeftHand": [
+          0,
+          0,
+          0
+        ],
+        "RightUpperLeg": [
+          77.4,
+          44.8,
+          45.2
+        ],
+        "RightLowerLeg": [
+          92.3,
+          0,
+          0
+        ],
+        "RightFoot": [
+          8.4,
+          12.1,
+          2.8
+        ],
+        "LeftUpperLeg": [
+          87.1,
+          43.7,
+          52.9
+        ],
+        "LeftLowerLeg": [
+          103.2,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          38.7,
+          12,
+          3.5
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          53.1,
+          86.3,
+          36.1
+        ],
+        "UpperTorso": [
+          36.9,
+          47.9,
+          33
+        ],
+        "Head": [
+          55.5,
+          70.5,
+          28
+        ],
+        "RightUpperArm": [
+          67.4,
+          167,
+          145.9
+        ],
+        "RightLowerArm": [
+          127.7,
+          27.9,
+          13.7
+        ],
+        "RightHand": [
+          32.2,
+          4.1,
+          3.9
+        ],
+        "LeftUpperArm": [
+          95.3,
+          177.8,
+          176.3
+        ],
+        "LeftLowerArm": [
+          128.7,
+          51.3,
+          66.5
+        ],
+        "LeftHand": [
+          0.9,
+          2.9,
+          4
+        ],
+        "RightUpperLeg": [
+          128.5,
+          172.4,
+          179.3
+        ],
+        "RightLowerLeg": [
+          113,
+          8.5,
+          1.3
+        ],
+        "RightFoot": [
+          48.9,
+          91.6,
+          35.7
+        ],
+        "LeftUpperLeg": [
+          179.1,
+          172.4,
+          177.1
+        ],
+        "LeftLowerLeg": [
+          142.3,
+          17.7,
+          12.5
+        ],
+        "LeftFoot": [
+          49.2,
+          48.2,
+          48.7
+        ]
+      },
+      "markers": [],
+      "examples": [
+        "Magic Casting R15/Cinder Dash",
+        "200 Dances/switch step",
+        "Anime Energy Combat R15/Burst Dash",
+        "Ultimate RPG R6/Evasion - Backward Dash",
+        "Monster Slayer R6/Retreat Dash - Alternate"
+      ]
+    },
+    "death": {
+      "clips": 3,
+      "packs": [
+        "Ultimate RPG R6",
+        "Soul Sword R6"
+      ],
+      "length": {
+        "p10": 1,
+        "median": 1.2,
+        "p90": 3
+      },
+      "keysPerSecond": 35.2,
+      "loopShare": 0,
+      "bounce": 0,
+      "joints": {
+        "Head": [
+          24.8,
+          43.1,
+          13.9
+        ]
+      },
+      "jointsP90": {
+        "Head": [
+          61.9,
+          56.5,
+          17
+        ]
+      },
+      "markers": [
+        "FallGround 1",
+        "VanishingStart 1",
+        "VanishingEnd 1"
+      ],
+      "examples": [
+        "Soul Sword R6/DeathStrideStomp",
+        "Soul Sword R6/DeathStrideThrow",
+        "Ultimate RPG R6/Goblin Boss - Defeat"
+      ]
+    },
+    "jump": {
+      "clips": 26,
+      "packs": [
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Emote Pack 32",
+        "Boss Fight R15",
+        "Magic Casting R15",
+        "Anime Energy Combat R15",
+        "Weapon Locomotion R15"
+      ],
+      "length": {
+        "p10": 0.3,
+        "median": 1,
+        "p90": 3.1
+      },
+      "keysPerSecond": 28.6,
+      "loopShare": 26.9,
+      "bounce": 0.63,
+      "joints": {
+        "LowerTorso": [
+          19.2,
+          13.6,
+          5.6
+        ],
+        "UpperTorso": [
+          16.5,
+          6.3,
+          5.9
+        ],
+        "Head": [
+          25.5,
+          22.4,
+          11.7
+        ],
+        "RightUpperArm": [
+          42.5,
+          27.7,
+          34.1
+        ],
+        "RightLowerArm": [
+          88,
+          1.1,
+          1
+        ],
+        "RightHand": [
+          26.1,
+          16.9,
+          12.6
+        ],
+        "LeftUpperArm": [
+          48.4,
+          56.9,
+          36.2
+        ],
+        "LeftLowerArm": [
+          81.6,
+          3.8,
+          4
+        ],
+        "LeftHand": [
+          3.2,
+          0.1,
+          3.7
+        ],
+        "RightUpperLeg": [
+          66.1,
+          45.5,
+          35.9
+        ],
+        "RightLowerLeg": [
+          98.3,
+          0,
+          0
+        ],
+        "RightFoot": [
+          46.1,
+          9.6,
+          23.4
+        ],
+        "LeftUpperLeg": [
+          74.1,
+          49.7,
+          31.6
+        ],
+        "LeftLowerLeg": [
+          101.4,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          29.2,
+          9.8,
+          13.5
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          90,
+          88.2,
+          48.5
+        ],
+        "UpperTorso": [
+          46.3,
+          54.3,
+          22.8
+        ],
+        "Head": [
+          66,
+          80,
+          33
+        ],
+        "RightUpperArm": [
+          170.2,
+          87.9,
+          125.9
+        ],
+        "RightLowerArm": [
+          111.2,
+          23.5,
+          24.1
+        ],
+        "RightHand": [
+          57.4,
+          53.7,
+          26
+        ],
+        "LeftUpperArm": [
+          133.9,
+          117.9,
+          170.4
+        ],
+        "LeftLowerArm": [
+          111.6,
+          81.6,
+          72.3
+        ],
+        "LeftHand": [
+          32.4,
+          8.7,
+          29.2
+        ],
+        "RightUpperLeg": [
+          127.2,
+          113,
+          98.9
+        ],
+        "RightLowerLeg": [
+          129.1,
+          17,
+          2.8
+        ],
+        "RightFoot": [
+          64.1,
+          37.9,
+          45.8
+        ],
+        "LeftUpperLeg": [
+          109,
+          145.8,
+          158.3
+        ],
+        "LeftLowerLeg": [
+          132.4,
+          0.6,
+          4.5
+        ],
+        "LeftFoot": [
+          49.5,
+          21.5,
+          32.6
+        ]
+      },
+      "markers": [
+        "Jump 2",
+        "Down 1",
+        "Hit 1",
+        "InAir 1",
+        "Slam 1",
+        "Swing 1"
+      ],
+      "examples": [
+        "Magic Casting R15/Prowler Leap",
+        "Magic Casting R15/Falling Shale",
+        "Soul Sword R6/Blitz Rush Air User",
+        "Magic Casting R15/Falling Comet Fist",
+        "Boss Fight R15/War Spear - Standard Fall"
+      ]
+    },
+    "grab": {
+      "clips": 40,
+      "packs": [
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.9,
+        "median": 2.2,
+        "p90": 3.9
+      },
+      "keysPerSecond": 60.3,
+      "loopShare": 7.5,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          49.1,
+          11.9,
+          0.2
+        ],
+        "UpperTorso": [
+          28,
+          18.1,
+          5.7
+        ],
+        "Head": [
+          50,
+          36.9,
+          24.4
+        ],
+        "RightUpperArm": [
+          52,
+          55.3,
+          72.3
+        ],
+        "RightLowerArm": [
+          66.2,
+          0,
+          50.8
+        ],
+        "RightHand": [
+          8.5,
+          0,
+          0
+        ],
+        "LeftUpperArm": [
+          37.8,
+          44.7,
+          55.3
+        ],
+        "LeftLowerArm": [
+          104.2,
+          9.6,
+          39.1
+        ],
+        "LeftHand": [
+          13.2,
+          0,
+          0
+        ],
+        "RightUpperLeg": [
+          55.2,
+          13.3,
+          21.6
+        ],
+        "RightLowerLeg": [
+          95.3,
+          0,
+          0
+        ],
+        "RightFoot": [
+          8.1,
+          0,
+          0
+        ],
+        "LeftUpperLeg": [
+          63.9,
+          5.5,
+          20.3
+        ],
+        "LeftLowerLeg": [
+          86.4,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          18.6,
+          4.6,
+          2.8
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          90,
+          141.1,
+          24.3
+        ],
+        "UpperTorso": [
+          69.4,
+          49.1,
+          31.9
+        ],
+        "Head": [
+          70.1,
+          90.3,
+          38.7
+        ],
+        "RightUpperArm": [
+          63.9,
+          107.1,
+          134.2
+        ],
+        "RightLowerArm": [
+          89.5,
+          107.9,
+          95
+        ],
+        "RightHand": [
+          8.5,
+          0.3,
+          0.2
+        ],
+        "LeftUpperArm": [
+          52.8,
+          104.6,
+          91.4
+        ],
+        "LeftLowerArm": [
+          136.9,
+          152.5,
+          176.4
+        ],
+        "LeftHand": [
+          13.2,
+          0,
+          0
+        ],
+        "RightUpperLeg": [
+          126.6,
+          62.1,
+          44
+        ],
+        "RightLowerLeg": [
+          122.9,
+          21.6,
+          25.2
+        ],
+        "RightFoot": [
+          11.6,
+          6.6,
+          2.5
+        ],
+        "LeftUpperLeg": [
+          102.2,
+          41.7,
+          36
+        ],
+        "LeftLowerLeg": [
+          117.7,
+          37.8,
+          35
+        ],
+        "LeftFoot": [
+          39.8,
+          5.1,
+          4.6
+        ]
+      },
+      "markers": [
+        "Hit 5",
+        "Grabbed 3",
+        "Throw 3",
+        "Grab 3",
+        "Swing 3",
+        "InArm 2"
+      ],
+      "examples": [
+        "Monster Slayer R6/Sliding Blade - Target Release",
+        "Monster Slayer R6/Plunging Strike - Target Reaction",
+        "Monster Slayer R6/Braced Thrust - Attacker",
+        "Monster Slayer R6/Hunter Sequence Three - Attacker",
+        "Monster Slayer R6/Sliding Blade - Target Catch"
+      ]
+    },
+    "other": {
+      "clips": 140,
+      "packs": [
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Boss Fight R15",
+        "Magic Casting R15",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.4,
+        "median": 1.2,
+        "p90": 2.5
+      },
+      "keysPerSecond": 60.7,
+      "loopShare": 5.7,
+      "bounce": 0.24,
+      "joints": {
+        "LowerTorso": [
+          20.8,
+          64,
+          10.5
+        ],
+        "UpperTorso": [
+          16.5,
+          34.8,
+          12
+        ],
+        "Head": [
+          33.3,
+          58.5,
+          16.6
+        ],
+        "RightUpperArm": [
+          64.2,
+          114.1,
+          127
+        ],
+        "RightLowerArm": [
+          72.6,
+          0,
+          0
+        ],
+        "RightHand": [
+          41.2,
+          34.7,
+          28.2
+        ],
+        "LeftUpperArm": [
+          51.6,
+          110.9,
+          95.7
+        ],
+        "LeftLowerArm": [
+          81.3,
+          0,
+          0
+        ],
+        "LeftHand": [
+          25,
+          13.7,
+          18.7
+        ],
+        "RightUpperLeg": [
+          69.5,
+          70.6,
+          49.8
+        ],
+        "RightLowerLeg": [
+          89.5,
+          0,
+          0
+        ],
+        "RightFoot": [
+          35.6,
+          18.2,
+          24.8
+        ],
+        "LeftUpperLeg": [
+          73,
+          56.7,
+          48.6
+        ],
+        "LeftLowerLeg": [
+          87.1,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          34.1,
+          12.4,
+          25.5
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          52.1,
+          177.9,
+          24.5
+        ],
+        "UpperTorso": [
+          46.6,
+          56.5,
+          20.4
+        ],
+        "Head": [
+          54.8,
+          92.6,
+          37.1
+        ],
+        "RightUpperArm": [
+          171.6,
+          178,
+          178.8
+        ],
+        "RightLowerArm": [
+          108.5,
+          0,
+          0
+        ],
+        "RightHand": [
+          82.3,
+          78.9,
+          72
+        ],
+        "LeftUpperArm": [
+          84.8,
+          165.4,
+          169.9
+        ],
+        "LeftLowerArm": [
+          108.9,
+          0,
+          0
+        ],
+        "LeftHand": [
+          47.7,
+          38.5,
+          41.9
+        ],
+        "RightUpperLeg": [
+          160.5,
+          179.6,
+          178.5
+        ],
+        "RightLowerLeg": [
+          120.5,
+          0,
+          0
+        ],
+        "RightFoot": [
+          67.7,
+          180,
+          41.4
+        ],
+        "LeftUpperLeg": [
+          106.6,
+          179.9,
+          142.6
+        ],
+        "LeftLowerLeg": [
+          123.5,
+          0,
+          0
+        ],
+        "LeftFoot": [
+          60,
+          179.8,
+          36.8
+        ]
+      },
+      "markers": [
+        "Shot 20",
+        "Hit 11",
+        "AirShot 9",
+        "Start 7",
+        "Beep 5",
+        "Shot2 4"
+      ],
+      "examples": [
+        "Magic Casting R15/Maul Tempest",
+        "Magic Casting R15/Spore Spring",
+        "Magic Casting R15/Magma Upheaval",
+        "Magic Casting R15/Tremor Roots",
+        "Magic Casting R15/Winter Offering"
+      ]
+    },
+    "land": {
+      "clips": 1,
+      "packs": [
+        "Monster Slayer R6"
+      ],
+      "length": {
+        "p10": 0.8,
+        "median": 0.8,
+        "p90": 0.8
+      },
+      "keysPerSecond": 61.2,
+      "loopShare": 0,
+      "bounce": 0,
+      "joints": {
+        "Head": [
+          19.8,
+          34.1,
+          8
+        ]
+      },
+      "jointsP90": {
+        "Head": [
+          19.8,
+          34.1,
+          8
+        ]
+      },
+      "markers": [],
+      "examples": [
+        "Monster Slayer R6/Diving Claw - Landing"
+      ]
+    },
+    "punch": {
+      "clips": 15,
+      "packs": [
+        "Monster Slayer R6",
+        "Soul Sword R6",
+        "Anime Energy Combat R15",
+        "M1 Combat Animations"
+      ],
+      "length": {
+        "p10": 0.1,
+        "median": 1.3,
+        "p90": 3
+      },
+      "keysPerSecond": 35.3,
+      "loopShare": 26.7,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          18,
+          94.6,
+          29.3
+        ],
+        "UpperTorso": [
+          46.3,
+          28.1,
+          25.8
+        ],
+        "Head": [
+          21.1,
+          41.2,
+          16
+        ],
+        "RightUpperArm": [
+          13.1,
+          29.9,
+          63.8
+        ],
+        "RightLowerArm": [
+          122.9,
+          109.6,
+          128.6
+        ],
+        "LeftUpperArm": [
+          49.2,
+          56.9,
+          89
+        ],
+        "LeftLowerArm": [
+          144.9,
+          174.1,
+          169.1
+        ],
+        "RightUpperLeg": [
+          100.3,
+          75.3,
+          103
+        ],
+        "RightLowerLeg": [
+          102.8,
+          28.8,
+          38.4
+        ],
+        "RightFoot": [
+          2.6,
+          6.6,
+          2.5
+        ],
+        "LeftUpperLeg": [
+          61.8,
+          53,
+          27.7
+        ],
+        "LeftLowerLeg": [
+          109.1,
+          37.8,
+          35
+        ],
+        "LeftFoot": [
+          39.8,
+          5.6,
+          12.9
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          51.8,
+          94.6,
+          29.3
+        ],
+        "UpperTorso": [
+          74.2,
+          28.1,
+          40
+        ],
+        "Head": [
+          38.7,
+          115.6,
+          44.7
+        ],
+        "RightUpperArm": [
+          52.8,
+          78.5,
+          63.8
+        ],
+        "RightLowerArm": [
+          134.2,
+          173.9,
+          166
+        ],
+        "LeftUpperArm": [
+          71.7,
+          69.4,
+          158.2
+        ],
+        "LeftLowerArm": [
+          164.3,
+          176.7,
+          179.2
+        ],
+        "RightUpperLeg": [
+          173.1,
+          172.4,
+          177.1
+        ],
+        "RightLowerLeg": [
+          133.4,
+          28.8,
+          38.4
+        ],
+        "RightFoot": [
+          2.6,
+          6.6,
+          2.5
+        ],
+        "LeftUpperLeg": [
+          145.9,
+          179.3,
+          176.4
+        ],
+        "LeftLowerLeg": [
+          109.1,
+          37.8,
+          35
+        ],
+        "LeftFoot": [
+          39.8,
+          5.6,
+          12.9
+        ]
+      },
+      "markers": [
+        "Swing 3",
+        "Start 1",
+        "Slash1 1",
+        "PreHit 1",
+        "FinalHit 1"
+      ],
+      "examples": [
+        "Anime Energy Combat R15/Ascending Hook",
+        "Monster Slayer R6/Weighty Cross Slash",
+        "Soul Sword R6/BarrageCuts",
+        "Anime Energy Combat R15/Driving Power Punch",
+        "Soul Sword R6/BalaBarrage"
+      ]
+    },
+    "dance": {
+      "clips": 190,
+      "packs": [
+        "R6 Emote Pack",
+        "200 Dances",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.8,
+        "median": 4.8,
+        "p90": 9.4
+      },
+      "keysPerSecond": 30,
+      "loopShare": 96.3,
+      "bounce": 0.44,
+      "joints": {
+        "LowerTorso": [
+          10.8,
+          13.8,
+          6.9
+        ],
+        "UpperTorso": [
+          16.2,
+          13.7,
+          4.7
+        ],
+        "Head": [
+          23.8,
+          28.4,
+          9.9
+        ],
+        "RightUpperArm": [
+          77.7,
+          116.4,
+          120.2
+        ],
+        "RightLowerArm": [
+          94.2,
+          0,
+          0
+        ],
+        "RightHand": [
+          0,
+          0,
+          0
+        ],
+        "LeftUpperArm": [
+          77.8,
+          105.4,
+          113.5
+        ],
+        "LeftLowerArm": [
+          99.2,
+          0,
+          0
+        ],
+        "LeftHand": [
+          0,
+          0,
+          0.5
+        ],
+        "RightUpperLeg": [
+          71.5,
+          50.9,
+          42.1
+        ],
+        "RightLowerLeg": [
+          107.7,
+          7.4,
+          11.2
+        ],
+        "RightFoot": [
+          34.2,
+          15.5,
+          16.3
+        ],
+        "LeftUpperLeg": [
+          65.8,
+          45.1,
+          45.5
+        ],
+        "LeftLowerLeg": [
+          93.3,
+          7.9,
+          9.3
+        ],
+        "LeftFoot": [
+          30.8,
+          11.3,
+          17.2
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          27.6,
+          175.1,
+          17.7
+        ],
+        "UpperTorso": [
+          41.8,
+          34.4,
+          12.1
+        ],
+        "Head": [
+          52.7,
+          61,
+          26.8
+        ],
+        "RightUpperArm": [
+          179.8,
+          179.5,
+          179.1
+        ],
+        "RightLowerArm": [
+          135.5,
+          88.1,
+          88.1
+        ],
+        "RightHand": [
+          36.1,
+          90.6,
+          61.9
+        ],
+        "LeftUpperArm": [
+          178.2,
+          178.2,
+          179.7
+        ],
+        "LeftLowerArm": [
+          139,
+          154.4,
+          155
+        ],
+        "LeftHand": [
+          33.5,
+          91,
+          58.3
+        ],
+        "RightUpperLeg": [
+          135,
+          174.9,
+          164
+        ],
+        "RightLowerLeg": [
+          167.8,
+          180,
+          180
+        ],
+        "RightFoot": [
+          53.9,
+          44.6,
+          40.9
+        ],
+        "LeftUpperLeg": [
+          130,
+          147.7,
+          157
+        ],
+        "LeftLowerLeg": [
+          146,
+          176.7,
+          177.4
+        ],
+        "LeftFoot": [
+          53.4,
+          40.9,
+          41.3
+        ]
+      },
+      "markers": [],
+      "examples": [
+        "200 Dances/Its Time To Code",
+        "200 Dances/Macarena Dance",
+        "200 Dances/Macarena",
+        "200 Dances/Free Flow 2",
+        "200 Dances/free flow"
+      ]
+    },
+    "kick": {
+      "clips": 8,
+      "packs": [
+        "R6 Emote Pack",
+        "Emote Pack 32",
+        "200 Dances",
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 1.1,
+        "median": 5.8,
+        "p90": 6
+      },
+      "keysPerSecond": 30.1,
+      "loopShare": 62.5,
+      "bounce": 0.6,
+      "joints": {
+        "LowerTorso": [
+          32.2,
+          51.8,
+          51.6
+        ],
+        "UpperTorso": [
+          24.6,
+          28.2,
+          6.5
+        ],
+        "Head": [
+          40.5,
+          35.6,
+          9.1
+        ],
+        "RightUpperArm": [
+          77.9,
+          100.1,
+          95.3
+        ],
+        "RightLowerArm": [
+          66.2,
+          0,
+          0
+        ],
+        "RightHand": [
+          0,
+          0,
+          0
+        ],
+        "LeftUpperArm": [
+          77.1,
+          133.9,
+          144.2
+        ],
+        "LeftLowerArm": [
+          90.7,
+          0,
+          0
+        ],
+        "LeftHand": [
+          0,
+          0,
+          0.4
+        ],
+        "RightUpperLeg": [
+          65.1,
+          44.6,
+          42.4
+        ],
+        "RightLowerLeg": [
+          118,
+          21.6,
+          25.2
+        ],
+        "RightFoot": [
+          2.6,
+          6.6,
+          2.5
+        ],
+        "LeftUpperLeg": [
+          65.4,
+          52,
+          53.5
+        ],
+        "LeftLowerLeg": [
+          106.4,
+          45.6,
+          42.7
+        ],
+        "LeftFoot": [
+          13.8,
+          4.6,
+          3.6
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          76.2,
+          110.9,
+          77.1
+        ],
+        "UpperTorso": [
+          76.4,
+          37.1,
+          37.4
+        ],
+        "Head": [
+          62.8,
+          41,
+          20.3
+        ],
+        "RightUpperArm": [
+          112,
+          143.3,
+          153.4
+        ],
+        "RightLowerArm": [
+          76,
+          107.9,
+          95
+        ],
+        "RightHand": [
+          10.1,
+          62.4,
+          27.8
+        ],
+        "LeftUpperArm": [
+          167.9,
+          170.5,
+          178.1
+        ],
+        "LeftLowerArm": [
+          129.6,
+          108.1,
+          124.9
+        ],
+        "LeftHand": [
+          6.1,
+          73.3,
+          24.8
+        ],
+        "RightUpperLeg": [
+          93.5,
+          60.1,
+          56.8
+        ],
+        "RightLowerLeg": [
+          135.1,
+          30.8,
+          42.7
+        ],
+        "RightFoot": [
+          36.3,
+          6.6,
+          3.1
+        ],
+        "LeftUpperLeg": [
+          93.2,
+          60.2,
+          85.5
+        ],
+        "LeftLowerLeg": [
+          134.6,
+          69.9,
+          72.4
+        ],
+        "LeftFoot": [
+          40.2,
+          12.6,
+          17.8
+        ]
+      },
+      "markers": [
+        "Swing 3"
+      ],
+      "examples": [
+        "Anime Energy Combat R15/Rush Kick",
+        "200 Dances/[UPDATED!] Kazotsky Kick",
+        "Anime Energy Combat R15/Turning Roundhouse",
+        "200 Dances/[NEW!]Heel Toe Toprock",
+        "Anime Energy Combat R15/Rising Heel Kick"
+      ]
+    },
+    "fly": {
+      "clips": 5,
+      "packs": [
+        "Anime Energy Combat R15"
+      ],
+      "length": {
+        "p10": 0.1,
+        "median": 0.1,
+        "p90": 6
+      },
+      "keysPerSecond": 10,
+      "loopShare": 100,
+      "bounce": 0,
+      "joints": {
+        "LowerTorso": [
+          11,
+          2.7,
+          1.3
+        ],
+        "UpperTorso": [
+          9.6,
+          5.3,
+          0.3
+        ],
+        "Head": [
+          10.1,
+          0.3,
+          0.5
+        ],
+        "RightUpperArm": [
+          11.9,
+          9.6,
+          11.1
+        ],
+        "RightLowerArm": [
+          39.1,
+          8.4,
+          8
+        ],
+        "RightHand": [
+          1.5,
+          0.3,
+          0.1
+        ],
+        "LeftUpperArm": [
+          13.5,
+          15.6,
+          13.2
+        ],
+        "LeftLowerArm": [
+          48.1,
+          8.9,
+          4.3
+        ],
+        "LeftHand": [
+          1,
+          1.1,
+          0.5
+        ],
+        "RightUpperLeg": [
+          14.5,
+          5.2,
+          2.4
+        ],
+        "RightLowerLeg": [
+          25.2,
+          3.4,
+          2.8
+        ],
+        "RightFoot": [
+          23.1,
+          1.4,
+          5.1
+        ],
+        "LeftUpperLeg": [
+          14.5,
+          6.2,
+          3.2
+        ],
+        "LeftLowerLeg": [
+          24.8,
+          0.6,
+          2.6
+        ],
+        "LeftFoot": [
+          23.1,
+          0.2,
+          0.9
+        ]
+      },
+      "jointsP90": {
+        "LowerTorso": [
+          88.5,
+          7.3,
+          1.6
+        ],
+        "UpperTorso": [
+          72.4,
+          6.3,
+          3.2
+        ],
+        "Head": [
+          51.4,
+          0.8,
+          1.7
+        ],
+        "RightUpperArm": [
+          42,
+          52.4,
+          55.9
+        ],
+        "RightLowerArm": [
+          72.3,
+          23.1,
+          21.7
+        ],
+        "RightHand": [
+          1.5,
+          0.3,
+          0.1
+        ],
+        "LeftUpperArm": [
+          57.3,
+          36.9,
+          31.7
+        ],
+        "LeftLowerArm": [
+          83.8,
+          37.1,
+          16.5
+        ],
+        "LeftHand": [
+          1,
+          1.1,
+          0.5
+        ],
+        "RightUpperLeg": [
+          23,
+          9.2,
+          5.1
+        ],
+        "RightLowerLeg": [
+          88.3,
+          47.9,
+          44
+        ],
+        "RightFoot": [
+          39.4,
+          3.7,
+          7.5
+        ],
+        "LeftUpperLeg": [
+          54.8,
+          7,
+          5
+        ],
+        "LeftLowerLeg": [
+          104.3,
+          2.5,
+          4.5
+        ],
+        "LeftFoot": [
+          33.3,
+          1.9,
+          5.4
+        ]
+      },
+      "markers": [],
+      "examples": [
+        "Anime Energy Combat R15/Reverse Flight",
+        "Anime Energy Combat R15/Vertical Flight Rise",
+        "Anime Energy Combat R15/High-Speed Flight",
+        "Anime Energy Combat R15/Hover Idle",
+        "Anime Energy Combat R15/Relaxed Flight Idle"
+      ]
+    }
+  }
+}
